@@ -1,0 +1,11 @@
+# Fichiers produits par Maven (recréés à chaque build)
+target/
+
+# Configuration locale avec le mot de passe MySQL (jamais sur GitHub)
+src/main/resources/config.properties
+
+# Fichiers des éditeurs / extensions
+.vscode/
+.idea/
+*.iml
+.github/modernize/
