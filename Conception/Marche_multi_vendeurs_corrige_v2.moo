@@ -1711,28 +1711,6 @@ SOURCE 0 Arial,8,N</a:FontList>
 <o:Association Ref="o23"/>
 </c:Object>
 </o:AssociationSymbol>
-<o:AssociationSymbol Id="o24">
-<a:CreationDate>1796606322</a:CreationDate>
-<a:ModificationDate>1796706495</a:ModificationDate>
-<a:Rect>((1825,-9792), (32046,-7175))</a:Rect>
-<a:ListOfPoints>((31646,-8842),(2525,-8842),(2525,-7575))</a:ListOfPoints>
-<a:CornerStyle>1</a:CornerStyle>
-<a:ArrowStyle>8</a:ArrowStyle>
-<a:LineColor>16744448</a:LineColor>
-<a:ShadowColor>12632256</a:ShadowColor>
-<a:FontList>CENTER 0 Arial,8,N
-SOURCE 0 Arial,8,N</a:FontList>
-<a:AutomaticRoutingState>4</a:AutomaticRoutingState>
-<c:SourceSymbol>
-<o:ClassSymbol Ref="o25"/>
-</c:SourceSymbol>
-<c:DestinationSymbol>
-<o:ClassSymbol Ref="o15"/>
-</c:DestinationSymbol>
-<c:Object>
-<o:Association Ref="o26"/>
-</c:Object>
-</o:AssociationSymbol>
 <o:AssociationSymbol Id="o27">
 <a:CreationDate>1796607273</a:CreationDate>
 <a:ModificationDate>1796607273</a:ModificationDate>
@@ -2074,28 +2052,6 @@ SOURCE 0 Arial,8,N</a:FontList>
 <o:Realization Ref="o71"/>
 </c:Object>
 </o:GeneralizationSymbol>
-<o:AssociationSymbol Id="o72">
-<a:CreationDate>1796713990</a:CreationDate>
-<a:ModificationDate>1796716727</a:ModificationDate>
-<a:Rect>((-9452,37510), (19724,41611))</a:Rect>
-<a:ListOfPoints>((-9052,41211),(3725,41211),(3725,37910),(19324,37910))</a:ListOfPoints>
-<a:CornerStyle>1</a:CornerStyle>
-<a:ArrowStyle>8</a:ArrowStyle>
-<a:LineColor>16744448</a:LineColor>
-<a:ShadowColor>12632256</a:ShadowColor>
-<a:FontList>CENTER 0 Arial,8,N
-SOURCE 0 Arial,8,N</a:FontList>
-<a:AutomaticRoutingState>3</a:AutomaticRoutingState>
-<c:SourceSymbol>
-<o:ClassSymbol Ref="o19"/>
-</c:SourceSymbol>
-<c:DestinationSymbol>
-<o:ClassSymbol Ref="o73"/>
-</c:DestinationSymbol>
-<c:Object>
-<o:Association Ref="o74"/>
-</c:Object>
-</o:AssociationSymbol>
 <o:AssociationSymbol Id="o77">
 <a:CreationDate>1796716739</a:CreationDate>
 <a:ModificationDate>1796716747</a:ModificationDate>
@@ -3417,31 +3373,18 @@ SOURCE 0 Arial,8,N</a:FontList>
 <a:DataType>String</a:DataType>
 <a:Attribute.Visibility>-</a:Attribute.Visibility>
 </o:Attribute>
+<o:Attribute Id="o563">
+<a:ObjectID>BE268AE9-9A69-472B-9126-A21DF103C387</a:ObjectID>
+<a:Name>sel</a:Name>
+<a:Code>sel</a:Code>
+<a:CreationDate>1796900366</a:CreationDate>
+<a:Creator>Baba</a:Creator>
+<a:ModificationDate>1796900366</a:ModificationDate>
+<a:Modifier>Baba</a:Modifier>
+<a:DataType>String</a:DataType>
+<a:Attribute.Visibility>-</a:Attribute.Visibility>
+</o:Attribute>
 </c:Attributes>
-<c:Operations>
-<o:Operation Id="o159">
-<a:ObjectID>0614E593-BEFF-4C4A-9B4F-81F7C64558F3</a:ObjectID>
-<a:Name>sInscrire</a:Name>
-<a:Code>sInscrire</a:Code>
-<a:CreationDate>1796601385</a:CreationDate>
-<a:Creator>HP</a:Creator>
-<a:ModificationDate>1796601476</a:ModificationDate>
-<a:Modifier>HP</a:Modifier>
-<a:ReturnType>boolean</a:ReturnType>
-<a:TemplateBody>%DefaultBody%</a:TemplateBody>
-</o:Operation>
-<o:Operation Id="o160">
-<a:ObjectID>67DED3DC-DAFA-4249-801E-415DDB4A542D</a:ObjectID>
-<a:Name>seConnecter</a:Name>
-<a:Code>seConnecter</a:Code>
-<a:CreationDate>1796601385</a:CreationDate>
-<a:Creator>HP</a:Creator>
-<a:ModificationDate>1796601476</a:ModificationDate>
-<a:Modifier>HP</a:Modifier>
-<a:ReturnType>boolean</a:ReturnType>
-<a:TemplateBody>%DefaultBody%</a:TemplateBody>
-</o:Operation>
-</c:Operations>
 </o:Class>
 <o:Class Id="o106">
 <a:ObjectID>AB164B41-C7B2-4BE0-B3B5-B7CB1F548FE6</a:ObjectID>
@@ -3554,13 +3497,13 @@ SOURCE 0 Arial,8,N</a:FontList>
 <a:Creator>HP</a:Creator>
 <a:ModificationDate>1796602148</a:ModificationDate>
 <a:Modifier>HP</a:Modifier>
+<a:Stereotype>enumeration</a:Stereotype>
 <a:UseParentNamespace>0</a:UseParentNamespace>
-<a:PersistentCode>&lt;&lt;enumeration&gt;&gt;</a:PersistentCode>
 <c:Attributes>
 <o:Attribute Id="o167">
 <a:ObjectID>A9133EC5-926B-4E68-BEEF-C39849C3564C</a:ObjectID>
 <a:Name>EN_ATTENTE</a:Name>
-<a:Code>enAttente</a:Code>
+<a:Code>EN_ATTENTE</a:Code>
 <a:CreationDate>1796601873</a:CreationDate>
 <a:Creator>HP</a:Creator>
 <a:ModificationDate>1796602148</a:ModificationDate>
@@ -3569,7 +3512,7 @@ SOURCE 0 Arial,8,N</a:FontList>
 <o:Attribute Id="o168">
 <a:ObjectID>CFAC13B1-9CD6-46F4-8F16-1AA1018DAEA7</a:ObjectID>
 <a:Name>VALIDEE</a:Name>
-<a:Code>validee</a:Code>
+<a:Code>VALIDEE</a:Code>
 <a:CreationDate>1796602078</a:CreationDate>
 <a:Creator>HP</a:Creator>
 <a:ModificationDate>1796602148</a:ModificationDate>
@@ -3578,7 +3521,7 @@ SOURCE 0 Arial,8,N</a:FontList>
 <o:Attribute Id="o169">
 <a:ObjectID>ED24EF6C-E899-414A-A069-FB1829D7AA0C</a:ObjectID>
 <a:Name>SUSPENDUE</a:Name>
-<a:Code>suspendue</a:Code>
+<a:Code>SUSPENDUE</a:Code>
 <a:CreationDate>1796602078</a:CreationDate>
 <a:Creator>HP</a:Creator>
 <a:ModificationDate>1796602148</a:ModificationDate>
@@ -3708,6 +3651,19 @@ SOURCE 0 Arial,8,N</a:FontList>
 <a:Modifier>HP</a:Modifier>
 <a:ReturnType>void</a:ReturnType>
 <a:TemplateBody>%DefaultBody%</a:TemplateBody>
+<c:Parameters>
+<o:Parameter Id="o559">
+<a:ObjectID>D77C3EFB-E571-4A7B-9FFA-4802C69D49D4</a:ObjectID>
+<a:Name>boutique</a:Name>
+<a:Code>boutique</a:Code>
+<a:CreationDate>1796900366</a:CreationDate>
+<a:Creator>Baba</a:Creator>
+<a:ModificationDate>1796900366</a:ModificationDate>
+<a:Modifier>Baba</a:Modifier>
+<a:Parameter.DataType>Boutique</a:Parameter.DataType>
+<a:ParameterType>I</a:ParameterType>
+</o:Parameter>
+</c:Parameters>
 </o:Operation>
 <o:Operation Id="o179">
 <a:ObjectID>C3A72937-504A-4946-A1FF-EB31D25FBE32</a:ObjectID>
@@ -3719,6 +3675,19 @@ SOURCE 0 Arial,8,N</a:FontList>
 <a:Modifier>HP</a:Modifier>
 <a:ReturnType>void</a:ReturnType>
 <a:TemplateBody>%DefaultBody%</a:TemplateBody>
+<c:Parameters>
+<o:Parameter Id="o560">
+<a:ObjectID>BED35F11-C7AF-4523-BE9E-EAEEDD73BD50</a:ObjectID>
+<a:Name>boutique</a:Name>
+<a:Code>boutique</a:Code>
+<a:CreationDate>1796900366</a:CreationDate>
+<a:Creator>Baba</a:Creator>
+<a:ModificationDate>1796900366</a:ModificationDate>
+<a:Modifier>Baba</a:Modifier>
+<a:Parameter.DataType>Boutique</a:Parameter.DataType>
+<a:ParameterType>I</a:ParameterType>
+</o:Parameter>
+</c:Parameters>
 </o:Operation>
 <o:Operation Id="o180">
 <a:ObjectID>7F5EAAE2-A97D-405A-8DF8-BCC5CB0ECD7E</a:ObjectID>
@@ -3730,6 +3699,19 @@ SOURCE 0 Arial,8,N</a:FontList>
 <a:Modifier>HP</a:Modifier>
 <a:ReturnType>void</a:ReturnType>
 <a:TemplateBody>%DefaultBody%</a:TemplateBody>
+<c:Parameters>
+<o:Parameter Id="o561">
+<a:ObjectID>439F280F-EC52-4070-8DF3-2CE10CFF9390</a:ObjectID>
+<a:Name>boutique</a:Name>
+<a:Code>boutique</a:Code>
+<a:CreationDate>1796900366</a:CreationDate>
+<a:Creator>Baba</a:Creator>
+<a:ModificationDate>1796900366</a:ModificationDate>
+<a:Modifier>Baba</a:Modifier>
+<a:Parameter.DataType>Boutique</a:Parameter.DataType>
+<a:ParameterType>I</a:ParameterType>
+</o:Parameter>
+</c:Parameters>
 </o:Operation>
 </c:Operations>
 </o:Class>
@@ -3789,52 +3771,6 @@ SOURCE 0 Arial,8,N</a:FontList>
 <a:Attribute.Visibility>-</a:Attribute.Visibility>
 </o:Attribute>
 </c:Attributes>
-<c:Operations>
-<o:Operation Id="o184">
-<a:ObjectID>D39ECB34-390B-491E-93AE-374BD63E8C94</a:ObjectID>
-<a:Name>creerCategorie</a:Name>
-<a:Code>creerCategorie</a:Code>
-<a:CreationDate>1796605572</a:CreationDate>
-<a:Creator>HP</a:Creator>
-<a:ModificationDate>1796605871</a:ModificationDate>
-<a:Modifier>HP</a:Modifier>
-<a:ReturnType>String</a:ReturnType>
-<a:TemplateBody>%DefaultBody%</a:TemplateBody>
-</o:Operation>
-<o:Operation Id="o185">
-<a:ObjectID>769A4526-C7B4-4B00-8853-03BF6FC2507B</a:ObjectID>
-<a:Name>creerSousCategorie</a:Name>
-<a:Code>creerSousCategorie</a:Code>
-<a:CreationDate>1796605572</a:CreationDate>
-<a:Creator>HP</a:Creator>
-<a:ModificationDate>1796605972</a:ModificationDate>
-<a:Modifier>HP</a:Modifier>
-<a:ReturnType>String</a:ReturnType>
-<a:TemplateBody>%DefaultBody%</a:TemplateBody>
-</o:Operation>
-<o:Operation Id="o186">
-<a:ObjectID>7FF24DC5-EE5E-4CE1-BC20-87714B1B9FEF</a:ObjectID>
-<a:Name>supprimerCategorie</a:Name>
-<a:Code>supprimerCategorie</a:Code>
-<a:CreationDate>1796605878</a:CreationDate>
-<a:Creator>HP</a:Creator>
-<a:ModificationDate>1796605972</a:ModificationDate>
-<a:Modifier>HP</a:Modifier>
-<a:ReturnType>void</a:ReturnType>
-<a:TemplateBody>%DefaultBody%</a:TemplateBody>
-</o:Operation>
-<o:Operation Id="o187">
-<a:ObjectID>2AE9E837-576A-4230-981A-07B07F57039C</a:ObjectID>
-<a:Name>deplacerCategorie</a:Name>
-<a:Code>deplacerCategorie</a:Code>
-<a:CreationDate>1796605878</a:CreationDate>
-<a:Creator>HP</a:Creator>
-<a:ModificationDate>1796605972</a:ModificationDate>
-<a:Modifier>HP</a:Modifier>
-<a:ReturnType>void</a:ReturnType>
-<a:TemplateBody>%DefaultBody%</a:TemplateBody>
-</o:Operation>
-</c:Operations>
 </o:Class>
 <o:Class Id="o112">
 <a:ObjectID>5799EC57-EE50-4976-B1A3-B458750E3F8A</a:ObjectID>
@@ -4025,8 +3961,20 @@ SOURCE 0 Arial,8,N</a:FontList>
 <a:ModificationDate>1796610350</a:ModificationDate>
 <a:Modifier>HP</a:Modifier>
 <a:ReturnType>void</a:ReturnType>
-<a:Event>quantite</a:Event>
 <a:TemplateBody>%DefaultBody%</a:TemplateBody>
+<c:Parameters>
+<o:Parameter Id="o546">
+<a:ObjectID>588DBE07-015B-4FC7-AA95-C15B36588464</a:ObjectID>
+<a:Name>quantite</a:Name>
+<a:Code>quantite</a:Code>
+<a:CreationDate>1796900366</a:CreationDate>
+<a:Creator>Baba</a:Creator>
+<a:ModificationDate>1796900366</a:ModificationDate>
+<a:Modifier>Baba</a:Modifier>
+<a:Parameter.DataType>int</a:Parameter.DataType>
+<a:ParameterType>I</a:ParameterType>
+</o:Parameter>
+</c:Parameters>
 </o:Operation>
 <o:Operation Id="o201">
 <a:ObjectID>63C77AF5-7ABA-4276-BD9B-E98FB92ECB3E</a:ObjectID>
@@ -4037,8 +3985,20 @@ SOURCE 0 Arial,8,N</a:FontList>
 <a:ModificationDate>1796646010</a:ModificationDate>
 <a:Modifier>HP</a:Modifier>
 <a:ReturnType>void</a:ReturnType>
-<a:Event>quantite</a:Event>
 <a:TemplateBody>%DefaultBody%</a:TemplateBody>
+<c:Parameters>
+<o:Parameter Id="o547">
+<a:ObjectID>6E7D323B-7C9A-46B9-BD42-479289B578E2</a:ObjectID>
+<a:Name>quantite</a:Name>
+<a:Code>quantite</a:Code>
+<a:CreationDate>1796900366</a:CreationDate>
+<a:Creator>Baba</a:Creator>
+<a:ModificationDate>1796900366</a:ModificationDate>
+<a:Modifier>Baba</a:Modifier>
+<a:Parameter.DataType>int</a:Parameter.DataType>
+<a:ParameterType>I</a:ParameterType>
+</o:Parameter>
+</c:Parameters>
 </o:Operation>
 <o:Operation Id="o202">
 <a:ObjectID>BC865EDF-EF15-4561-B727-082F99B26C25</a:ObjectID>
@@ -4049,8 +4009,20 @@ SOURCE 0 Arial,8,N</a:FontList>
 <a:ModificationDate>1796610391</a:ModificationDate>
 <a:Modifier>HP</a:Modifier>
 <a:ReturnType>void</a:ReturnType>
-<a:Event>quantite</a:Event>
 <a:TemplateBody>%DefaultBody%</a:TemplateBody>
+<c:Parameters>
+<o:Parameter Id="o548">
+<a:ObjectID>BAEF4383-5C10-49E6-A3FE-0464D5178DFA</a:ObjectID>
+<a:Name>quantite</a:Name>
+<a:Code>quantite</a:Code>
+<a:CreationDate>1796900366</a:CreationDate>
+<a:Creator>Baba</a:Creator>
+<a:ModificationDate>1796900366</a:ModificationDate>
+<a:Modifier>Baba</a:Modifier>
+<a:Parameter.DataType>int</a:Parameter.DataType>
+<a:ParameterType>I</a:ParameterType>
+</o:Parameter>
+</c:Parameters>
 </o:Operation>
 <o:Operation Id="o203">
 <a:ObjectID>9695C09F-025E-4065-A8D7-3029D18A2B59</a:ObjectID>
@@ -4061,7 +4033,6 @@ SOURCE 0 Arial,8,N</a:FontList>
 <a:ModificationDate>1796646010</a:ModificationDate>
 <a:Modifier>HP</a:Modifier>
 <a:ReturnType>void</a:ReturnType>
-<a:Event>quantite</a:Event>
 <a:TemplateBody>%DefaultBody%</a:TemplateBody>
 </o:Operation>
 <o:Operation Id="o204">
@@ -4096,12 +4067,13 @@ SOURCE 0 Arial,8,N</a:FontList>
 <a:Creator>HP</a:Creator>
 <a:ModificationDate>1796607185</a:ModificationDate>
 <a:Modifier>HP</a:Modifier>
+<a:Stereotype>enumeration</a:Stereotype>
 <a:UseParentNamespace>0</a:UseParentNamespace>
 <c:Attributes>
 <o:Attribute Id="o206">
 <a:ObjectID>3952A2EF-DEC1-41ED-AF34-3F3B4A18724E</a:ObjectID>
 <a:Name>NEUF</a:Name>
-<a:Code>neuf</a:Code>
+<a:Code>NEUF</a:Code>
 <a:CreationDate>1796607133</a:CreationDate>
 <a:Creator>HP</a:Creator>
 <a:ModificationDate>1796607185</a:ModificationDate>
@@ -4111,7 +4083,7 @@ SOURCE 0 Arial,8,N</a:FontList>
 <o:Attribute Id="o207">
 <a:ObjectID>EE35F16F-A14B-4D5E-8555-A8C215555AFE</a:ObjectID>
 <a:Name>OCCASION</a:Name>
-<a:Code>occasion</a:Code>
+<a:Code>OCCASION</a:Code>
 <a:CreationDate>1796607133</a:CreationDate>
 <a:Creator>HP</a:Creator>
 <a:ModificationDate>1796607185</a:ModificationDate>
@@ -4196,12 +4168,13 @@ SOURCE 0 Arial,8,N</a:FontList>
 <a:Creator>HP</a:Creator>
 <a:ModificationDate>1796609710</a:ModificationDate>
 <a:Modifier>HP</a:Modifier>
+<a:Stereotype>enumeration</a:Stereotype>
 <a:UseParentNamespace>0</a:UseParentNamespace>
 <c:Attributes>
 <o:Attribute Id="o213">
 <a:ObjectID>285C29B9-4DD6-4BFC-B1C6-19F355FDE57F</a:ObjectID>
 <a:Name>ENTREE</a:Name>
-<a:Code>entree</a:Code>
+<a:Code>ENTREE</a:Code>
 <a:CreationDate>1796609543</a:CreationDate>
 <a:Creator>HP</a:Creator>
 <a:ModificationDate>1796609710</a:ModificationDate>
@@ -4211,7 +4184,7 @@ SOURCE 0 Arial,8,N</a:FontList>
 <o:Attribute Id="o214">
 <a:ObjectID>CA253BE1-C3A5-4E28-9FFD-3309469A04E7</a:ObjectID>
 <a:Name>SORTIE</a:Name>
-<a:Code>sortie</a:Code>
+<a:Code>SORTIE</a:Code>
 <a:CreationDate>1796609543</a:CreationDate>
 <a:Creator>HP</a:Creator>
 <a:ModificationDate>1796609710</a:ModificationDate>
@@ -4221,7 +4194,7 @@ SOURCE 0 Arial,8,N</a:FontList>
 <o:Attribute Id="o215">
 <a:ObjectID>72A5A673-C7A1-458F-8B05-3961958740CE</a:ObjectID>
 <a:Name>RESERVATION</a:Name>
-<a:Code>reservation</a:Code>
+<a:Code>RESERVATION</a:Code>
 <a:CreationDate>1796609543</a:CreationDate>
 <a:Creator>HP</a:Creator>
 <a:ModificationDate>1796609710</a:ModificationDate>
@@ -4231,7 +4204,7 @@ SOURCE 0 Arial,8,N</a:FontList>
 <o:Attribute Id="o216">
 <a:ObjectID>E02A9A28-CB9E-4F42-9719-B5C674B7C07A</a:ObjectID>
 <a:Name>LIBERATION</a:Name>
-<a:Code>liberation</a:Code>
+<a:Code>LIBERATION</a:Code>
 <a:CreationDate>1796609543</a:CreationDate>
 <a:Creator>HP</a:Creator>
 <a:ModificationDate>1796609710</a:ModificationDate>
@@ -4241,7 +4214,7 @@ SOURCE 0 Arial,8,N</a:FontList>
 <o:Attribute Id="o217">
 <a:ObjectID>BCF3F7A8-AC0B-470C-8FBF-F1468F5F6304</a:ObjectID>
 <a:Name>AJUSTEMENT</a:Name>
-<a:Code>ajustement</a:Code>
+<a:Code>AJUSTEMENT</a:Code>
 <a:CreationDate>1796609543</a:CreationDate>
 <a:Creator>HP</a:Creator>
 <a:ModificationDate>1796609710</a:ModificationDate>
@@ -4282,6 +4255,19 @@ SOURCE 0 Arial,8,N</a:FontList>
 <a:Modifier>HP</a:Modifier>
 <a:ReturnType>boolean</a:ReturnType>
 <a:TemplateBody>%DefaultBody%</a:TemplateBody>
+<c:Parameters>
+<o:Parameter Id="o558">
+<a:ObjectID>23B3A1FA-5179-4A67-853F-7BFFDC7D0C15</a:ObjectID>
+<a:Name>commande</a:Name>
+<a:Code>commande</a:Code>
+<a:CreationDate>1796900366</a:CreationDate>
+<a:Creator>Baba</a:Creator>
+<a:ModificationDate>1796900366</a:ModificationDate>
+<a:Modifier>Baba</a:Modifier>
+<a:Parameter.DataType>Commande</a:Parameter.DataType>
+<a:ParameterType>I</a:ParameterType>
+</o:Parameter>
+</c:Parameters>
 </o:Operation>
 </c:Operations>
 </o:Class>
@@ -4330,6 +4316,30 @@ SOURCE 0 Arial,8,N</a:FontList>
 <a:Modifier>HP</a:Modifier>
 <a:ReturnType>void</a:ReturnType>
 <a:TemplateBody>%DefaultBody%</a:TemplateBody>
+<c:Parameters>
+<o:Parameter Id="o549">
+<a:ObjectID>3A2F0A40-507B-403F-B69F-0E784C8D8892</a:ObjectID>
+<a:Name>offre</a:Name>
+<a:Code>offre</a:Code>
+<a:CreationDate>1796900366</a:CreationDate>
+<a:Creator>Baba</a:Creator>
+<a:ModificationDate>1796900366</a:ModificationDate>
+<a:Modifier>Baba</a:Modifier>
+<a:Parameter.DataType>Offre</a:Parameter.DataType>
+<a:ParameterType>I</a:ParameterType>
+</o:Parameter>
+<o:Parameter Id="o550">
+<a:ObjectID>43A4C070-49DB-4AF9-A18F-90FA45313EE5</a:ObjectID>
+<a:Name>quantite</a:Name>
+<a:Code>quantite</a:Code>
+<a:CreationDate>1796900366</a:CreationDate>
+<a:Creator>Baba</a:Creator>
+<a:ModificationDate>1796900366</a:ModificationDate>
+<a:Modifier>Baba</a:Modifier>
+<a:Parameter.DataType>int</a:Parameter.DataType>
+<a:ParameterType>I</a:ParameterType>
+</o:Parameter>
+</c:Parameters>
 </o:Operation>
 <o:Operation Id="o223">
 <a:ObjectID>BA1A5DF1-F043-4140-BDB1-06FE653D45C1</a:ObjectID>
@@ -4341,6 +4351,30 @@ SOURCE 0 Arial,8,N</a:FontList>
 <a:Modifier>HP</a:Modifier>
 <a:ReturnType>void</a:ReturnType>
 <a:TemplateBody>%DefaultBody%</a:TemplateBody>
+<c:Parameters>
+<o:Parameter Id="o551">
+<a:ObjectID>59A54556-ABF6-4BA1-9E16-708C47F7C17B</a:ObjectID>
+<a:Name>offre</a:Name>
+<a:Code>offre</a:Code>
+<a:CreationDate>1796900366</a:CreationDate>
+<a:Creator>Baba</a:Creator>
+<a:ModificationDate>1796900366</a:ModificationDate>
+<a:Modifier>Baba</a:Modifier>
+<a:Parameter.DataType>Offre</a:Parameter.DataType>
+<a:ParameterType>I</a:ParameterType>
+</o:Parameter>
+<o:Parameter Id="o552">
+<a:ObjectID>AD341568-BA24-4EAD-B672-8E51AD27A818</a:ObjectID>
+<a:Name>quantite</a:Name>
+<a:Code>quantite</a:Code>
+<a:CreationDate>1796900366</a:CreationDate>
+<a:Creator>Baba</a:Creator>
+<a:ModificationDate>1796900366</a:ModificationDate>
+<a:Modifier>Baba</a:Modifier>
+<a:Parameter.DataType>int</a:Parameter.DataType>
+<a:ParameterType>I</a:ParameterType>
+</o:Parameter>
+</c:Parameters>
 </o:Operation>
 <o:Operation Id="o224">
 <a:ObjectID>142E74C1-6066-4B3C-BEF7-0F914A101EE4</a:ObjectID>
@@ -4352,6 +4386,19 @@ SOURCE 0 Arial,8,N</a:FontList>
 <a:Modifier>HP</a:Modifier>
 <a:ReturnType>void</a:ReturnType>
 <a:TemplateBody>%DefaultBody%</a:TemplateBody>
+<c:Parameters>
+<o:Parameter Id="o553">
+<a:ObjectID>5B03EA4D-D4A3-471C-94C2-9EAF55EFC071</a:ObjectID>
+<a:Name>offre</a:Name>
+<a:Code>offre</a:Code>
+<a:CreationDate>1796900366</a:CreationDate>
+<a:Creator>Baba</a:Creator>
+<a:ModificationDate>1796900366</a:ModificationDate>
+<a:Modifier>Baba</a:Modifier>
+<a:Parameter.DataType>Offre</a:Parameter.DataType>
+<a:ParameterType>I</a:ParameterType>
+</o:Parameter>
+</c:Parameters>
 </o:Operation>
 <o:Operation Id="o225">
 <a:ObjectID>54B36CFD-1D9A-4DC7-8BBE-AE99BBF149C6</a:ObjectID>
@@ -4421,6 +4468,17 @@ SOURCE 0 Arial,8,N</a:FontList>
 <a:ModificationDate>1796642825</a:ModificationDate>
 <a:Modifier>HP</a:Modifier>
 <a:DataType>Long</a:DataType>
+<a:Attribute.Visibility>-</a:Attribute.Visibility>
+</o:Attribute>
+<o:Attribute Id="o562">
+<a:ObjectID>D6A0F956-3661-4877-9D40-761FA61E597E</a:ObjectID>
+<a:Name>numero</a:Name>
+<a:Code>numero</a:Code>
+<a:CreationDate>1796900366</a:CreationDate>
+<a:Creator>Baba</a:Creator>
+<a:ModificationDate>1796900366</a:ModificationDate>
+<a:Modifier>Baba</a:Modifier>
+<a:DataType>String</a:DataType>
 <a:Attribute.Visibility>-</a:Attribute.Visibility>
 </o:Attribute>
 <o:Attribute Id="o229">
@@ -4512,6 +4570,19 @@ SOURCE 0 Arial,8,N</a:FontList>
 <a:Modifier>HP</a:Modifier>
 <a:ReturnType>boolean</a:ReturnType>
 <a:TemplateBody>%DefaultBody%</a:TemplateBody>
+<c:Parameters>
+<o:Parameter Id="o554">
+<a:ObjectID>7F836FB9-A073-4691-BE4A-C212EDFA5974</a:ObjectID>
+<a:Name>maintenant</a:Name>
+<a:Code>maintenant</a:Code>
+<a:CreationDate>1796900366</a:CreationDate>
+<a:Creator>Baba</a:Creator>
+<a:ModificationDate>1796900366</a:ModificationDate>
+<a:Modifier>Baba</a:Modifier>
+<a:Parameter.DataType>LocalDateTime</a:Parameter.DataType>
+<a:ParameterType>I</a:ParameterType>
+</o:Parameter>
+</c:Parameters>
 </o:Operation>
 <o:Operation Id="o509">
 <a:ObjectID>305BF4BD-CD47-4442-88E6-C89DDD042CA1</a:ObjectID>
@@ -4593,6 +4664,19 @@ SOURCE 0 Arial,8,N</a:FontList>
 <a:Modifier>HP</a:Modifier>
 <a:ReturnType>void</a:ReturnType>
 <a:TemplateBody>%DefaultBody%</a:TemplateBody>
+<c:Parameters>
+<o:Parameter Id="o555">
+<a:ObjectID>277D2132-F860-4B3C-BE98-D09B7C6C5579</a:ObjectID>
+<a:Name>nouveauStatut</a:Name>
+<a:Code>nouveauStatut</a:Code>
+<a:CreationDate>1796900366</a:CreationDate>
+<a:Creator>Baba</a:Creator>
+<a:ModificationDate>1796900366</a:ModificationDate>
+<a:Modifier>Baba</a:Modifier>
+<a:Parameter.DataType>StatutSousCommande</a:Parameter.DataType>
+<a:ParameterType>I</a:ParameterType>
+</o:Parameter>
+</c:Parameters>
 </o:Operation>
 <o:Operation Id="o512">
 <a:ObjectID>3ADE2540-C2D0-4966-924C-3C90F3AC1507</a:ObjectID>
@@ -4604,6 +4688,19 @@ SOURCE 0 Arial,8,N</a:FontList>
 <a:Modifier>HP</a:Modifier>
 <a:ReturnType>boolean</a:ReturnType>
 <a:TemplateBody>%DefaultBody%</a:TemplateBody>
+<c:Parameters>
+<o:Parameter Id="o556">
+<a:ObjectID>88E6FDC6-C29F-47E3-B939-30A937E551FD</a:ObjectID>
+<a:Name>nouveauStatut</a:Name>
+<a:Code>nouveauStatut</a:Code>
+<a:CreationDate>1796900366</a:CreationDate>
+<a:Creator>Baba</a:Creator>
+<a:ModificationDate>1796900366</a:ModificationDate>
+<a:Modifier>Baba</a:Modifier>
+<a:Parameter.DataType>StatutSousCommande</a:Parameter.DataType>
+<a:ParameterType>I</a:ParameterType>
+</o:Parameter>
+</c:Parameters>
 </o:Operation>
 </c:Operations>
 </o:Class>
@@ -4729,12 +4826,13 @@ SOURCE 0 Arial,8,N</a:FontList>
 <a:Creator>HP</a:Creator>
 <a:ModificationDate>1796643389</a:ModificationDate>
 <a:Modifier>HP</a:Modifier>
+<a:Stereotype>enumeration</a:Stereotype>
 <a:UseParentNamespace>0</a:UseParentNamespace>
 <c:Attributes>
 <o:Attribute Id="o246">
 <a:ObjectID>4A95065E-9A7E-4DC6-A21C-CB9602420ED7</a:ObjectID>
 <a:Name>EN_ATTENTE</a:Name>
-<a:Code>enAttente</a:Code>
+<a:Code>EN_ATTENTE</a:Code>
 <a:CreationDate>1796643213</a:CreationDate>
 <a:Creator>HP</a:Creator>
 <a:ModificationDate>1796643389</a:ModificationDate>
@@ -4744,7 +4842,7 @@ SOURCE 0 Arial,8,N</a:FontList>
 <o:Attribute Id="o247">
 <a:ObjectID>098EEAB2-822D-4955-89A4-0165F9DBB6EA</a:ObjectID>
 <a:Name>PAYEE</a:Name>
-<a:Code>payee</a:Code>
+<a:Code>PAYEE</a:Code>
 <a:CreationDate>1796643213</a:CreationDate>
 <a:Creator>HP</a:Creator>
 <a:ModificationDate>1796643389</a:ModificationDate>
@@ -4754,7 +4852,7 @@ SOURCE 0 Arial,8,N</a:FontList>
 <o:Attribute Id="o248">
 <a:ObjectID>F53E933A-635D-482F-AF25-C0514D06244B</a:ObjectID>
 <a:Name>EN_PREPARATION</a:Name>
-<a:Code>enPreparation</a:Code>
+<a:Code>EN_PREPARATION</a:Code>
 <a:CreationDate>1796643213</a:CreationDate>
 <a:Creator>HP</a:Creator>
 <a:ModificationDate>1796643389</a:ModificationDate>
@@ -4764,7 +4862,7 @@ SOURCE 0 Arial,8,N</a:FontList>
 <o:Attribute Id="o249">
 <a:ObjectID>193F2F9D-C0A9-4D8A-9712-A4B613C5FF60</a:ObjectID>
 <a:Name>EXPEDIEE</a:Name>
-<a:Code>expediee</a:Code>
+<a:Code>EXPEDIEE</a:Code>
 <a:CreationDate>1796643213</a:CreationDate>
 <a:Creator>HP</a:Creator>
 <a:ModificationDate>1796643389</a:ModificationDate>
@@ -4774,12 +4872,21 @@ SOURCE 0 Arial,8,N</a:FontList>
 <o:Attribute Id="o250">
 <a:ObjectID>78A2AA43-3F83-4CCC-8781-74DD82EBEF75</a:ObjectID>
 <a:Name>LIVREE</a:Name>
-<a:Code>livree</a:Code>
+<a:Code>LIVREE</a:Code>
 <a:CreationDate>1796643213</a:CreationDate>
 <a:Creator>HP</a:Creator>
 <a:ModificationDate>1796643389</a:ModificationDate>
 <a:Modifier>HP</a:Modifier>
 <a:Attribute.Visibility>-</a:Attribute.Visibility>
+</o:Attribute>
+<o:Attribute Id="o564">
+<a:ObjectID>3764DB0C-0117-4C02-90D1-3EC67B410F3C</a:ObjectID>
+<a:Name>ANNULEE</a:Name>
+<a:Code>ANNULEE</a:Code>
+<a:CreationDate>1796900366</a:CreationDate>
+<a:Creator>Baba</a:Creator>
+<a:ModificationDate>1796900366</a:ModificationDate>
+<a:Modifier>Baba</a:Modifier>
 </o:Attribute>
 </c:Attributes>
 </o:Class>
@@ -4905,12 +5012,13 @@ SOURCE 0 Arial,8,N</a:FontList>
 <a:Creator>HP</a:Creator>
 <a:ModificationDate>1796707751</a:ModificationDate>
 <a:Modifier>HP</a:Modifier>
+<a:Stereotype>enumeration</a:Stereotype>
 <a:UseParentNamespace>0</a:UseParentNamespace>
 <c:Attributes>
 <o:Attribute Id="o260">
 <a:ObjectID>3F24CE36-F98C-434D-BC34-72506546E50F</a:ObjectID>
 <a:Name>EN_ATTENTE</a:Name>
-<a:Code>enAttente</a:Code>
+<a:Code>EN_ATTENTE</a:Code>
 <a:CreationDate>1796707650</a:CreationDate>
 <a:Creator>HP</a:Creator>
 <a:ModificationDate>1796707751</a:ModificationDate>
@@ -4920,7 +5028,7 @@ SOURCE 0 Arial,8,N</a:FontList>
 <o:Attribute Id="o261">
 <a:ObjectID>AFF4123D-16DA-4403-B607-37E65616B67B</a:ObjectID>
 <a:Name>REUSSI</a:Name>
-<a:Code>reussi</a:Code>
+<a:Code>REUSSI</a:Code>
 <a:CreationDate>1796707650</a:CreationDate>
 <a:Creator>HP</a:Creator>
 <a:ModificationDate>1796707751</a:ModificationDate>
@@ -4930,7 +5038,7 @@ SOURCE 0 Arial,8,N</a:FontList>
 <o:Attribute Id="o262">
 <a:ObjectID>10D92C2A-77AA-4589-8FD2-301F901C2DF3</a:ObjectID>
 <a:Name>ECHOUE</a:Name>
-<a:Code>echoue</a:Code>
+<a:Code>ECHOUE</a:Code>
 <a:CreationDate>1796707650</a:CreationDate>
 <a:Creator>HP</a:Creator>
 <a:ModificationDate>1796707751</a:ModificationDate>
@@ -4940,7 +5048,7 @@ SOURCE 0 Arial,8,N</a:FontList>
 <o:Attribute Id="o263">
 <a:ObjectID>30A0817F-73F8-42B7-B27D-25FA5FF7FAD3</a:ObjectID>
 <a:Name>REMBOURSE</a:Name>
-<a:Code>rembourse</a:Code>
+<a:Code>REMBOURSE</a:Code>
 <a:CreationDate>1796707650</a:CreationDate>
 <a:Creator>HP</a:Creator>
 <a:ModificationDate>1796707751</a:ModificationDate>
@@ -5108,6 +5216,19 @@ SOURCE 0 Arial,8,N</a:FontList>
 <a:Modifier>HP</a:Modifier>
 <a:ReturnType>void</a:ReturnType>
 <a:TemplateBody>%DefaultBody%</a:TemplateBody>
+<c:Parameters>
+<o:Parameter Id="o557">
+<a:ObjectID>7700F6B7-DBEF-4244-9B2A-A7D3FDDCEAFF</a:ObjectID>
+<a:Name>evenement</a:Name>
+<a:Code>evenement</a:Code>
+<a:CreationDate>1796900366</a:CreationDate>
+<a:Creator>Baba</a:Creator>
+<a:ModificationDate>1796900366</a:ModificationDate>
+<a:Modifier>Baba</a:Modifier>
+<a:Parameter.DataType>EvenementSuivi</a:Parameter.DataType>
+<a:ParameterType>I</a:ParameterType>
+</o:Parameter>
+</c:Parameters>
 </o:Operation>
 <o:Operation Id="o276">
 <a:ObjectID>EA8D72C4-4C19-4DCA-9AD4-1D6B24F17038</a:ObjectID>
@@ -5209,12 +5330,13 @@ SOURCE 0 Arial,8,N</a:FontList>
 <a:Creator>HP</a:Creator>
 <a:ModificationDate>1796734751</a:ModificationDate>
 <a:Modifier>HP</a:Modifier>
+<a:Stereotype>enumeration</a:Stereotype>
 <a:UseParentNamespace>0</a:UseParentNamespace>
 <c:Attributes>
 <o:Attribute Id="o283">
 <a:ObjectID>4B19E39E-6DAE-4A12-8A89-1275A4055F44</a:ObjectID>
 <a:Name>PREPAREE</a:Name>
-<a:Code>preparee</a:Code>
+<a:Code>PREPAREE</a:Code>
 <a:CreationDate>1796734685</a:CreationDate>
 <a:Creator>HP</a:Creator>
 <a:ModificationDate>1796734751</a:ModificationDate>
@@ -5224,7 +5346,7 @@ SOURCE 0 Arial,8,N</a:FontList>
 <o:Attribute Id="o284">
 <a:ObjectID>5E5D6DC5-4FBC-4D00-8D4B-5436906C018E</a:ObjectID>
 <a:Name>EXPEDIEE</a:Name>
-<a:Code>expediee</a:Code>
+<a:Code>EXPEDIEE</a:Code>
 <a:CreationDate>1796734685</a:CreationDate>
 <a:Creator>HP</a:Creator>
 <a:ModificationDate>1796734751</a:ModificationDate>
@@ -5234,7 +5356,7 @@ SOURCE 0 Arial,8,N</a:FontList>
 <o:Attribute Id="o285">
 <a:ObjectID>ED19CD41-0EBD-4E05-9972-E33BC5E97DE5</a:ObjectID>
 <a:Name>EN_TRANSIT</a:Name>
-<a:Code>enTransit</a:Code>
+<a:Code>EN_TRANSIT</a:Code>
 <a:CreationDate>1796734685</a:CreationDate>
 <a:Creator>HP</a:Creator>
 <a:ModificationDate>1796734751</a:ModificationDate>
@@ -5244,7 +5366,7 @@ SOURCE 0 Arial,8,N</a:FontList>
 <o:Attribute Id="o286">
 <a:ObjectID>93743509-9AE7-436E-88DF-4A3CF5098E80</a:ObjectID>
 <a:Name>LIVREE</a:Name>
-<a:Code>livree</a:Code>
+<a:Code>LIVREE</a:Code>
 <a:CreationDate>1796734685</a:CreationDate>
 <a:Creator>HP</a:Creator>
 <a:ModificationDate>1796734751</a:ModificationDate>
@@ -5254,7 +5376,7 @@ SOURCE 0 Arial,8,N</a:FontList>
 <o:Attribute Id="o513">
 <a:ObjectID>E9F16E2B-4DD9-4F10-9F09-781D7642680C</a:ObjectID>
 <a:Name>ECHEC</a:Name>
-<a:Code>echec</a:Code>
+<a:Code>ECHEC</a:Code>
 <a:CreationDate>1796746000</a:CreationDate>
 <a:Creator>HP</a:Creator>
 <a:ModificationDate>1796746000</a:ModificationDate>
@@ -5503,12 +5625,13 @@ SOURCE 0 Arial,8,N</a:FontList>
 <a:Creator>HP</a:Creator>
 <a:ModificationDate>1796737496</a:ModificationDate>
 <a:Modifier>HP</a:Modifier>
+<a:Stereotype>enumeration</a:Stereotype>
 <a:UseParentNamespace>0</a:UseParentNamespace>
 <c:Attributes>
 <o:Attribute Id="o300">
 <a:ObjectID>D7B3C897-58E5-4425-BFD1-8DEBFDAD3AEA</a:ObjectID>
 <a:Name>PERTINENCE</a:Name>
-<a:Code>pertinence</a:Code>
+<a:Code>PERTINENCE</a:Code>
 <a:CreationDate>1796737395</a:CreationDate>
 <a:Creator>HP</a:Creator>
 <a:ModificationDate>1796737496</a:ModificationDate>
@@ -5518,7 +5641,7 @@ SOURCE 0 Arial,8,N</a:FontList>
 <o:Attribute Id="o301">
 <a:ObjectID>E66BE206-8DAE-46BF-8FFE-CBEEE5AF5AF9</a:ObjectID>
 <a:Name>PRIX_CROISSANT</a:Name>
-<a:Code>prixCroissant</a:Code>
+<a:Code>PRIX_CROISSANT</a:Code>
 <a:CreationDate>1796737395</a:CreationDate>
 <a:Creator>HP</a:Creator>
 <a:ModificationDate>1796737496</a:ModificationDate>
@@ -5528,7 +5651,7 @@ SOURCE 0 Arial,8,N</a:FontList>
 <o:Attribute Id="o302">
 <a:ObjectID>B33EB7F8-6D5C-4686-866B-4F33168D9F45</a:ObjectID>
 <a:Name>PRIX_DECROISSANT</a:Name>
-<a:Code>prixDecroissant</a:Code>
+<a:Code>PRIX_DECROISSANT</a:Code>
 <a:CreationDate>1796737395</a:CreationDate>
 <a:Creator>HP</a:Creator>
 <a:ModificationDate>1796737496</a:ModificationDate>
@@ -5538,7 +5661,7 @@ SOURCE 0 Arial,8,N</a:FontList>
 <o:Attribute Id="o303">
 <a:ObjectID>AE67C3F9-4113-4FDC-8CC5-C5F4891D7D0A</a:ObjectID>
 <a:Name>NOUVEAUTE</a:Name>
-<a:Code>nouveaute</a:Code>
+<a:Code>NOUVEAUTE</a:Code>
 <a:CreationDate>1796737395</a:CreationDate>
 <a:Creator>HP</a:Creator>
 <a:ModificationDate>1796737496</a:ModificationDate>
@@ -5732,12 +5855,13 @@ SOURCE 0 Arial,8,N</a:FontList>
 <a:Creator>HP</a:Creator>
 <a:ModificationDate>1796746000</a:ModificationDate>
 <a:Modifier>HP</a:Modifier>
+<a:Stereotype>enumeration</a:Stereotype>
 <a:UseParentNamespace>0</a:UseParentNamespace>
 <c:Attributes>
 <o:Attribute Id="o523">
 <a:ObjectID>2B366381-391D-4A66-A228-255904B1601A</a:ObjectID>
 <a:Name>EN_ATTENTE</a:Name>
-<a:Code>enAttente</a:Code>
+<a:Code>EN_ATTENTE</a:Code>
 <a:CreationDate>1796746000</a:CreationDate>
 <a:Creator>HP</a:Creator>
 <a:ModificationDate>1796746000</a:ModificationDate>
@@ -5746,7 +5870,7 @@ SOURCE 0 Arial,8,N</a:FontList>
 <o:Attribute Id="o524">
 <a:ObjectID>7AACE4CA-94C8-4977-B45D-8C35D4A777E5</a:ObjectID>
 <a:Name>PAYEE</a:Name>
-<a:Code>payee</a:Code>
+<a:Code>PAYEE</a:Code>
 <a:CreationDate>1796746000</a:CreationDate>
 <a:Creator>HP</a:Creator>
 <a:ModificationDate>1796746000</a:ModificationDate>
@@ -5755,7 +5879,7 @@ SOURCE 0 Arial,8,N</a:FontList>
 <o:Attribute Id="o525">
 <a:ObjectID>D00B8E6A-1E9C-4E6B-B8A6-3CD1C0393E68</a:ObjectID>
 <a:Name>EXPIREE</a:Name>
-<a:Code>expiree</a:Code>
+<a:Code>EXPIREE</a:Code>
 <a:CreationDate>1796746000</a:CreationDate>
 <a:Creator>HP</a:Creator>
 <a:ModificationDate>1796746000</a:ModificationDate>
@@ -5764,7 +5888,7 @@ SOURCE 0 Arial,8,N</a:FontList>
 <o:Attribute Id="o526">
 <a:ObjectID>826AD6BE-925B-4D0B-93A6-61891E1E5D70</a:ObjectID>
 <a:Name>ANNULEE</a:Name>
-<a:Code>annulee</a:Code>
+<a:Code>ANNULEE</a:Code>
 <a:CreationDate>1796746000</a:CreationDate>
 <a:Creator>HP</a:Creator>
 <a:ModificationDate>1796746000</a:ModificationDate>
@@ -5773,7 +5897,7 @@ SOURCE 0 Arial,8,N</a:FontList>
 <o:Attribute Id="o527">
 <a:ObjectID>ECA758D9-2F98-4ED7-8743-F3F6E3B2B143</a:ObjectID>
 <a:Name>LIVREE</a:Name>
-<a:Code>livree</a:Code>
+<a:Code>LIVREE</a:Code>
 <a:CreationDate>1796746000</a:CreationDate>
 <a:Creator>HP</a:Creator>
 <a:ModificationDate>1796746000</a:ModificationDate>
@@ -5965,28 +6089,6 @@ SOURCE 0 Arial,8,N</a:FontList>
 </c:Object1>
 <c:Object2>
 <o:Class Ref="o109"/>
-</c:Object2>
-</o:Association>
-<o:Association Id="o26">
-<a:ObjectID>71D500A6-A73A-43FA-8AD1-68EA714DB7B1</a:ObjectID>
-<a:Name>Association_6</a:Name>
-<a:Code>association6</a:Code>
-<a:CreationDate>1796606322</a:CreationDate>
-<a:Creator>HP</a:Creator>
-<a:ModificationDate>1796606322</a:ModificationDate>
-<a:Modifier>HP</a:Modifier>
-<a:RoleAMultiplicity>0..1</a:RoleAMultiplicity>
-<a:RoleBMultiplicity>0..*</a:RoleBMultiplicity>
-<a:ExtendedAttributesText>{0DEDDB90-46E2-45A0-886E-411709DA0DC9},Java,224={72FA5C48-5524-4DF7-8187-ABB19AB5AF9E},roleAContainer,6=&lt;None&gt;
-{F6FFC71C-C472-4261-A710-B0BCC0BF4D58},roleAImplementationClass,6=&lt;None&gt;
-{C11C9F66-6453-43A2-8824-6654518CF65A},roleBImplementationClass,17=java.util.HashSet
-
-</a:ExtendedAttributesText>
-<c:Object1>
-<o:Class Ref="o109"/>
-</c:Object1>
-<c:Object2>
-<o:Class Ref="o112"/>
 </c:Object2>
 </o:Association>
 <o:Association Id="o29">
@@ -6278,28 +6380,6 @@ SOURCE 0 Arial,8,N</a:FontList>
 </c:Object1>
 <c:Object2>
 <o:Class Ref="o127"/>
-</c:Object2>
-</o:Association>
-<o:Association Id="o74">
-<a:ObjectID>C07336B0-3BFA-405F-AA9A-EC87BE14421A</a:ObjectID>
-<a:Name>Association_22</a:Name>
-<a:Code>association22</a:Code>
-<a:CreationDate>1796713990</a:CreationDate>
-<a:Creator>HP</a:Creator>
-<a:ModificationDate>1796713990</a:ModificationDate>
-<a:Modifier>HP</a:Modifier>
-<a:RoleAMultiplicity>0..*</a:RoleAMultiplicity>
-<a:RoleBMultiplicity>0..*</a:RoleBMultiplicity>
-<a:ExtendedAttributesText>{0DEDDB90-46E2-45A0-886E-411709DA0DC9},Java,224={72FA5C48-5524-4DF7-8187-ABB19AB5AF9E},roleAContainer,6=&lt;None&gt;
-{F6FFC71C-C472-4261-A710-B0BCC0BF4D58},roleAImplementationClass,6=&lt;None&gt;
-{C11C9F66-6453-43A2-8824-6654518CF65A},roleBImplementationClass,17=java.util.HashSet
-
-</a:ExtendedAttributesText>
-<c:Object1>
-<o:Class Ref="o111"/>
-</c:Object1>
-<c:Object2>
-<o:Class Ref="o110"/>
 </c:Object2>
 </o:Association>
 <o:Association Id="o79">

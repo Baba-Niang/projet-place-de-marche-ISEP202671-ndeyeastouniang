@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<?PowerDesigner AppLocale="UTF16" ID="{294E5455-5C45-4CC7-8F7A-9BB37D92C54B}" Label="" LastModificationDate="1796603548" Name="projet_java" Objects="151" Symbols="36" Target="Java" TargetLink="Reference" Type="{18112060-1A4B-11D1-83D9-444553540000}" signature="CLD_OBJECT_MODEL" version="16.7.1.6488"?>
+<?PowerDesigner AppLocale="UTF16" ID="{294E5455-5C45-4CC7-8F7A-9BB37D92C54B}" Label="" LastModificationDate="1796603548" Name="Place de marché - cas d'utilisation" Objects="151" Symbols="36" Target="Java" TargetLink="Reference" Type="{18112060-1A4B-11D1-83D9-444553540000}" signature="CLD_OBJECT_MODEL" version="16.7.1.6488"?>
 <!-- Veuillez ne pas modifier ce fichier -->
 
 <Model xmlns:a="attribute" xmlns:c="collection" xmlns:o="object">
@@ -9,8 +9,8 @@
 <c:Children>
 <o:Model Id="o2">
 <a:ObjectID>294E5455-5C45-4CC7-8F7A-9BB37D92C54B</a:ObjectID>
-<a:Name>projet_java</a:Name>
-<a:Code>projet_java</a:Code>
+<a:Name>Place de marché - cas d&#39;utilisation</a:Name>
+<a:Code>place_de_marche_cas_utilisation</a:Code>
 <a:CreationDate>1796514383</a:CreationDate>
 <a:Creator>HP</a:Creator>
 <a:ModificationDate>1796603512</a:ModificationDate>
@@ -1015,8 +1015,8 @@ ColnFKNameUse=No</a:ModelOptionsText>
 <c:UseCaseDiagrams>
 <o:UseCaseDiagram Id="o5">
 <a:ObjectID>73302057-BF19-4E63-94FC-10255218DE81</a:ObjectID>
-<a:Name>projet_java</a:Name>
-<a:Code>projet_java</a:Code>
+<a:Name>Visiteur et Client</a:Name>
+<a:Code>visiteur_et_client</a:Code>
 <a:CreationDate>1796514383</a:CreationDate>
 <a:Creator>HP</a:Creator>
 <a:ModificationDate>1796603512</a:ModificationDate>
@@ -1419,7 +1419,7 @@ Shadow=0</a:DisplayPreferences>
 <a:PaperSource>15</a:PaperSource>
 <c:Symbols>
 <o:RectangleSymbol Id="o6">
-<a:Text>paserelle de paiement
+<a:Text>Passerelle de paiement
 </a:Text>
 <a:CreationDate>1796516128</a:CreationDate>
 <a:ModificationDate>1796516180</a:ModificationDate>
@@ -1705,170 +1705,6 @@ LABL 0 Arial,8,N</a:FontList>
 <a:GradientEndColor>11396853</a:GradientEndColor>
 <a:ManuallyResized>1</a:ManuallyResized>
 <c:SubSymbols>
-<o:DependencySymbol Id="o46">
-<a:CreationDate>1796603512</a:CreationDate>
-<a:ModificationDate>1796603512</a:ModificationDate>
-<a:Rect>((-10176,12128), (850,21200))</a:Rect>
-<a:ListOfPoints>((-1575,20800),(-1575,12974),(-9776,12974))</a:ListOfPoints>
-<a:CornerStyle>1</a:CornerStyle>
-<a:ArrowStyle>8</a:ArrowStyle>
-<a:LineColor>16744576</a:LineColor>
-<a:ShadowColor>12632256</a:ShadowColor>
-<a:FontList>CENTER 0 Arial,8,N</a:FontList>
-<c:SourceSymbol>
-<o:UseCaseSymbol Ref="o47"/>
-</c:SourceSymbol>
-<c:DestinationSymbol>
-<o:UseCaseSymbol Ref="o10"/>
-</c:DestinationSymbol>
-<c:Object>
-<o:Dependency Ref="o48"/>
-</c:Object>
-</o:DependencySymbol>
-<o:DependencySymbol Id="o49">
-<a:CreationDate>1796603511</a:CreationDate>
-<a:ModificationDate>1796603511</a:ModificationDate>
-<a:Rect>((-14325,14100), (-9475,21800))</a:Rect>
-<a:ListOfPoints>((-11900,21400),(-11900,14500))</a:ListOfPoints>
-<a:CornerStyle>1</a:CornerStyle>
-<a:ArrowStyle>8</a:ArrowStyle>
-<a:LineColor>16744576</a:LineColor>
-<a:ShadowColor>12632256</a:ShadowColor>
-<a:FontList>CENTER 0 Arial,8,N</a:FontList>
-<c:SourceSymbol>
-<o:UseCaseSymbol Ref="o50"/>
-</c:SourceSymbol>
-<c:DestinationSymbol>
-<o:UseCaseSymbol Ref="o10"/>
-</c:DestinationSymbol>
-<c:Object>
-<o:Dependency Ref="o51"/>
-</c:Object>
-</o:DependencySymbol>
-<o:DependencySymbol Id="o52">
-<a:CreationDate>1796603509</a:CreationDate>
-<a:ModificationDate>1796603509</a:ModificationDate>
-<a:Rect>((-23500,12124), (-14559,21450))</a:Rect>
-<a:ListOfPoints>((-21075,21050),(-21075,12974),(-14959,12974))</a:ListOfPoints>
-<a:CornerStyle>1</a:CornerStyle>
-<a:ArrowStyle>8</a:ArrowStyle>
-<a:LineColor>16744576</a:LineColor>
-<a:ShadowColor>12632256</a:ShadowColor>
-<a:FontList>CENTER 0 Arial,8,N</a:FontList>
-<c:SourceSymbol>
-<o:UseCaseSymbol Ref="o53"/>
-</c:SourceSymbol>
-<c:DestinationSymbol>
-<o:UseCaseSymbol Ref="o10"/>
-</c:DestinationSymbol>
-<c:Object>
-<o:Dependency Ref="o54"/>
-</c:Object>
-</o:DependencySymbol>
-<o:DependencySymbol Id="o55">
-<a:CreationDate>1796555894</a:CreationDate>
-<a:ModificationDate>1796603495</a:ModificationDate>
-<a:Rect>((-9276,-19948), (8925,8978))</a:Rect>
-<a:ListOfPoints>((-8876,-17124),(-8876,-19473),(8225,-19473),(8225,8578))</a:ListOfPoints>
-<a:CornerStyle>1</a:CornerStyle>
-<a:ArrowStyle>8</a:ArrowStyle>
-<a:LineColor>16744576</a:LineColor>
-<a:ShadowColor>12632256</a:ShadowColor>
-<a:FontList>CENTER 0 Arial,8,N</a:FontList>
-<a:AutomaticRoutingState>4</a:AutomaticRoutingState>
-<c:SourceSymbol>
-<o:UseCaseSymbol Ref="o19"/>
-</c:SourceSymbol>
-<c:DestinationSymbol>
-<o:UseCaseSymbol Ref="o32"/>
-</c:DestinationSymbol>
-<c:Object>
-<o:Dependency Ref="o56"/>
-</c:Object>
-</o:DependencySymbol>
-<o:DependencySymbol Id="o57">
-<a:CreationDate>1796555892</a:CreationDate>
-<a:ModificationDate>1796603495</a:ModificationDate>
-<a:Rect>((-6875,-10046), (9525,11677))</a:Rect>
-<a:ListOfPoints>((-6475,-9024),(7025,-9024),(7025,11277))</a:ListOfPoints>
-<a:CornerStyle>1</a:CornerStyle>
-<a:ArrowStyle>8</a:ArrowStyle>
-<a:LineColor>16744576</a:LineColor>
-<a:ShadowColor>12632256</a:ShadowColor>
-<a:FontList>CENTER 0 Arial,8,N</a:FontList>
-<c:SourceSymbol>
-<o:UseCaseSymbol Ref="o22"/>
-</c:SourceSymbol>
-<c:DestinationSymbol>
-<o:UseCaseSymbol Ref="o32"/>
-</c:DestinationSymbol>
-<c:Object>
-<o:Dependency Ref="o58"/>
-</c:Object>
-</o:DependencySymbol>
-<o:DependencySymbol Id="o59">
-<a:CreationDate>1796555889</a:CreationDate>
-<a:ModificationDate>1796603495</a:ModificationDate>
-<a:Rect>((-3943,-2783), (8125,11239))</a:Rect>
-<a:ListOfPoints>((-3543,-1761),(5625,-1761),(5625,10839))</a:ListOfPoints>
-<a:CornerStyle>1</a:CornerStyle>
-<a:ArrowStyle>8</a:ArrowStyle>
-<a:LineColor>16744576</a:LineColor>
-<a:ShadowColor>12632256</a:ShadowColor>
-<a:FontList>CENTER 0 Arial,8,N</a:FontList>
-<a:AutomaticRoutingState>4</a:AutomaticRoutingState>
-<c:SourceSymbol>
-<o:UseCaseSymbol Ref="o16"/>
-</c:SourceSymbol>
-<c:DestinationSymbol>
-<o:UseCaseSymbol Ref="o32"/>
-</c:DestinationSymbol>
-<c:Object>
-<o:Dependency Ref="o60"/>
-</c:Object>
-</o:DependencySymbol>
-<o:DependencySymbol Id="o61">
-<a:CreationDate>1796555886</a:CreationDate>
-<a:ModificationDate>1796603498</a:ModificationDate>
-<a:Rect>((-2944,10877), (7453,31669))</a:Rect>
-<a:ListOfPoints>((-2544,31025),(4953,31025),(4953,11277))</a:ListOfPoints>
-<a:CornerStyle>1</a:CornerStyle>
-<a:ArrowStyle>8</a:ArrowStyle>
-<a:LineColor>16744576</a:LineColor>
-<a:ShadowColor>12632256</a:ShadowColor>
-<a:FontList>CENTER 0 Arial,8,N</a:FontList>
-<a:AutomaticRoutingState>4</a:AutomaticRoutingState>
-<c:SourceSymbol>
-<o:UseCaseSymbol Ref="o13"/>
-</c:SourceSymbol>
-<c:DestinationSymbol>
-<o:UseCaseSymbol Ref="o32"/>
-</c:DestinationSymbol>
-<c:Object>
-<o:Dependency Ref="o62"/>
-</c:Object>
-</o:DependencySymbol>
-<o:DependencySymbol Id="o63">
-<a:CreationDate>1796555882</a:CreationDate>
-<a:ModificationDate>1796603495</a:ModificationDate>
-<a:Rect>((-10176,5723), (5325,14699))</a:Rect>
-<a:ListOfPoints>((-9776,14299),(-9776,6575),(4625,6575),(4625,11278))</a:ListOfPoints>
-<a:CornerStyle>1</a:CornerStyle>
-<a:ArrowStyle>8</a:ArrowStyle>
-<a:LineColor>16744576</a:LineColor>
-<a:ShadowColor>12632256</a:ShadowColor>
-<a:FontList>CENTER 0 Arial,8,N</a:FontList>
-<a:AutomaticRoutingState>4</a:AutomaticRoutingState>
-<c:SourceSymbol>
-<o:UseCaseSymbol Ref="o10"/>
-</c:SourceSymbol>
-<c:DestinationSymbol>
-<o:UseCaseSymbol Ref="o32"/>
-</c:DestinationSymbol>
-<c:Object>
-<o:Dependency Ref="o64"/>
-</c:Object>
-</o:DependencySymbol>
 <o:DependencySymbol Id="o65">
 <a:CreationDate>1796541115</a:CreationDate>
 <a:ModificationDate>1796603498</a:ModificationDate>
@@ -2080,63 +1916,6 @@ LABL 0 Arial,8,N</a:FontList>
 <o:UseCase Ref="o76"/>
 </c:Object>
 </o:UseCaseSymbol>
-<o:UseCaseSymbol Id="o53">
-<a:CreationDate>1796603346</a:CreationDate>
-<a:ModificationDate>1796603512</a:ModificationDate>
-<a:IconMode>-1</a:IconMode>
-<a:Rect>((-24675,21050), (-17476,26449))</a:Rect>
-<a:LineColor>16744448</a:LineColor>
-<a:LineWidth>1</a:LineWidth>
-<a:FillColor>16777152</a:FillColor>
-<a:ShadowColor>12632256</a:ShadowColor>
-<a:FontList>STRN 0 Arial,8,N
-DISPNAME 0 Arial,8,N
-LABL 0 Arial,8,N</a:FontList>
-<a:BrushStyle>6</a:BrushStyle>
-<a:GradientFillMode>65</a:GradientFillMode>
-<a:GradientEndColor>16777215</a:GradientEndColor>
-<c:Object>
-<o:UseCase Ref="o77"/>
-</c:Object>
-</o:UseCaseSymbol>
-<o:UseCaseSymbol Id="o50">
-<a:CreationDate>1796603347</a:CreationDate>
-<a:ModificationDate>1796603512</a:ModificationDate>
-<a:IconMode>-1</a:IconMode>
-<a:Rect>((-14875,19100), (-7676,24499))</a:Rect>
-<a:LineColor>16744448</a:LineColor>
-<a:LineWidth>1</a:LineWidth>
-<a:FillColor>16777152</a:FillColor>
-<a:ShadowColor>12632256</a:ShadowColor>
-<a:FontList>STRN 0 Arial,8,N
-DISPNAME 0 Arial,8,N
-LABL 0 Arial,8,N</a:FontList>
-<a:BrushStyle>6</a:BrushStyle>
-<a:GradientFillMode>65</a:GradientFillMode>
-<a:GradientEndColor>16777215</a:GradientEndColor>
-<c:Object>
-<o:UseCase Ref="o78"/>
-</c:Object>
-</o:UseCaseSymbol>
-<o:UseCaseSymbol Id="o47">
-<a:CreationDate>1796603348</a:CreationDate>
-<a:ModificationDate>1796603512</a:ModificationDate>
-<a:IconMode>-1</a:IconMode>
-<a:Rect>((-5175,20800), (2024,26199))</a:Rect>
-<a:LineColor>16744448</a:LineColor>
-<a:LineWidth>1</a:LineWidth>
-<a:FillColor>16777152</a:FillColor>
-<a:ShadowColor>12632256</a:ShadowColor>
-<a:FontList>STRN 0 Arial,8,N
-DISPNAME 0 Arial,8,N
-LABL 0 Arial,8,N</a:FontList>
-<a:BrushStyle>6</a:BrushStyle>
-<a:GradientFillMode>65</a:GradientFillMode>
-<a:GradientEndColor>16777215</a:GradientEndColor>
-<c:Object>
-<o:UseCase Ref="o79"/>
-</c:Object>
-</o:UseCaseSymbol>
 </c:SubSymbols>
 <c:Object>
 <o:Area Ref="o80"/>
@@ -2201,6 +1980,1304 @@ DISPNAME 0 Arial,8,N</a:FontList>
 </o:ActorSymbol>
 </c:Symbols>
 </o:UseCaseDiagram>
+<o:UseCaseDiagram Id="o1005">
+<a:ObjectID>8DBD245F-3850-46D8-B818-7F2B7DFA6A78</a:ObjectID>
+<a:Name>Vendeur, Administrateur et Transporteur</a:Name>
+<a:Code>vendeur_administrateur_transporteur</a:Code>
+<a:CreationDate>1796541192</a:CreationDate>
+<a:Creator>HP</a:Creator>
+<a:ModificationDate>1796607708</a:ModificationDate>
+<a:Modifier>HP</a:Modifier>
+<a:DisplayPreferences>[DisplayPreferences]
+
+[DisplayPreferences\UCD]
+
+[DisplayPreferences\General]
+Adjust to text=Yes
+Snap Grid=No
+Constrain Labels=Yes
+Display Grid=No
+Show Page Delimiter=Yes
+Show Links intersections=Yes
+Activate automatic link routing=Yes
+Grid size=800
+Graphic unit=2
+Window color=255 255 255
+Background image=
+Background mode=8
+Watermark image=
+Watermark mode=8
+Show watermark on screen=No
+Gradient mode=0
+Gradient end color=255 255 255
+Show Swimlane=No
+SwimlaneVert=Yes
+TreeVert=No
+CompDark=0
+
+[DisplayPreferences\Object]
+Show Icon=No
+Mode=2
+Trunc Length=40
+Word Length=40
+Word Text=!&quot;#$%&amp;&#39;)*+,-./:;=&gt;?@\]^_`|}~
+Shortcut IntIcon=Yes
+Shortcut IntLoct=Yes
+Shortcut IntFullPath=No
+Shortcut IntLastPackage=Yes
+Shortcut ExtIcon=Yes
+Shortcut ExtLoct=No
+Shortcut ExtFullPath=No
+Shortcut ExtLastPackage=Yes
+Shortcut ExtIncludeModl=Yes
+Area.IconPicture=Yes
+Area.Stereotype=Yes
+Area.Comment=No
+Area.TextStyle=No
+Area.SubSymbols=Yes
+Area_SymbolLayout=&lt;Form&gt;[CRLF] &lt;StandardAttribute Name=&quot;Icône&quot; Attribute=&quot;IconPicture&quot; Prefix=&quot;&quot; Suffix=&quot;&quot; Alignment=&quot;CNTR&quot; Caption=&quot;&quot; Mandatory=&quot;Yes&quot; /&gt;[CRLF] &lt;StandardAttribute Name=&quot;Stéréotype&quot; Attribute=&quot;Stereotype&quot; Prefix=&quot;&amp;lt;&amp;lt;&quot; Suffix=&quot;&amp;gt;&amp;gt;&quot; Alignment=&quot;CNTR&quot; Caption=&quot;&quot; Mandatory=&quot;No&quot; /&gt;[CRLF] &lt;StandardAttribute Name=&quot;Nom de zone&quot; Attribute=&quot;DisplayName&quot; Prefix=&quot;&quot; Suffix=&quot;&quot; Alignment=&quot;CNTR&quot; Caption=&quot;&quot; Mandatory=&quot;Yes&quot; /&gt;[CRLF] &lt;Separator Name=&quot;Séparateur&quot; /&gt;[CRLF] &lt;StandardAttribute Name=&quot;Commentaire&quot; Attribute=&quot;Comment&quot; Prefix=&quot;&quot; Suffix=&quot;&quot; Alignment=&quot;LEFT&quot; Caption=&quot;&quot; Mandatory=&quot;No&quot; /&gt;[CRLF] &lt;StandardAttribute Name=&quot;Forcer l&amp;#39;alignement en haut&quot; Attribute=&quot;TextStyle&quot; Prefix=&quot;&quot; Suffix=&quot;&quot; Alignment=&quot;CNTR&quot; Caption=&quot;&quot; Mandatory=&quot;Yes&quot; /&gt;[CRLF]&lt;/Form&gt;
+EObjShowStrn=Yes
+ExtendedObject.Comment=No
+ExtendedObject.IconPicture=No
+ExtendedObject.TextStyle=No
+ExtendedObject_SymbolLayout=&lt;Form&gt;[CRLF] &lt;StandardAttribute Name=&quot;Stéréotype&quot; Attribute=&quot;Stereotype&quot; Prefix=&quot;&amp;lt;&amp;lt;&quot; Suffix=&quot;&amp;gt;&amp;gt;&quot; Alignment=&quot;CNTR&quot; Caption=&quot;&quot; Mandatory=&quot;No&quot; /&gt;[CRLF] &lt;StandardAttribute Name=&quot;Nom de l&amp;#39;objet&quot; Attribute=&quot;DisplayName&quot; Prefix=&quot;&quot; Suffix=&quot;&quot; Alignment=&quot;CNTR&quot; Caption=&quot;&quot; Mandatory=&quot;Yes&quot; /&gt;[CRLF] &lt;Separator Name=&quot;Séparateur&quot; /&gt;[CRLF] &lt;StandardAttribute Name=&quot;Commentaire&quot; Attribute=&quot;Comment&quot; Prefix=&quot;&quot; Suffix=&quot;&quot; Alignment=&quot;LEFT&quot; Caption=&quot;&quot; Mandatory=&quot;No&quot; /&gt;[CRLF] &lt;StandardAttribute Name=&quot;Icône&quot; Attribute=&quot;IconPicture&quot; Prefix=&quot;&quot; Suffix=&quot;&quot; Alignment=&quot;CNTR&quot; Caption=&quot;&quot; Mandatory=&quot;Yes&quot; /&gt;[CRLF] &lt;StandardAttribute Name=&quot;Forcer l&amp;#39;alignement en haut&quot; Attribute=&quot;TextStyle&quot; Prefix=&quot;&quot; Suffix=&quot;&quot; Alignment=&quot;CNTR&quot; Caption=&quot;&quot; Mandatory=&quot;Yes&quot; /&gt;[CRLF]&lt;/Form&gt;
+ELnkShowStrn=Yes
+ELnkShowName=Yes
+ExtendedLink_SymbolLayout=&lt;Form&gt;[CRLF] &lt;Form Name=&quot;Centre&quot; &gt;[CRLF]  &lt;StandardAttribute Name=&quot;Stéréotype&quot; Attribute=&quot;Stereotype&quot; Prefix=&quot;&amp;lt;&amp;lt;&quot; Suffix=&quot;&amp;gt;&amp;gt;&quot; Caption=&quot;&quot; Mandatory=&quot;No&quot; /&gt;[CRLF]  &lt;StandardAttribute Name=&quot;Nom&quot; Attribute=&quot;DisplayName&quot; Prefix=&quot;&quot; Suffix=&quot;&quot; Caption=&quot;&quot; Mandatory=&quot;No&quot; /&gt;[CRLF] &lt;/Form&gt;[CRLF] &lt;Form Name=&quot;Source&quot; &gt;[CRLF] &lt;/Form&gt;[CRLF] &lt;Form Name=&quot;Destination&quot; &gt;[CRLF] &lt;/Form&gt;[CRLF]&lt;/Form&gt;
+ExtDpdShowStrn=Yes
+ExtendedDependency_SymbolLayout=&lt;Form&gt;[CRLF] &lt;Form Name=&quot;Centre&quot; &gt;[CRLF]  &lt;StandardAttribute Name=&quot;Stéréotype&quot; Attribute=&quot;Stereotype&quot; Prefix=&quot;&amp;lt;&amp;lt;&quot; Suffix=&quot;&amp;gt;&amp;gt;&quot; Caption=&quot;&quot; Mandatory=&quot;No&quot; /&gt;[CRLF] &lt;/Form&gt;[CRLF] &lt;Form Name=&quot;Source&quot; &gt;[CRLF] &lt;/Form&gt;[CRLF] &lt;Form Name=&quot;Destination&quot; &gt;[CRLF] &lt;/Form&gt;[CRLF]&lt;/Form&gt;
+FileObject.Stereotype=No
+FileObject.DisplayName=Yes
+FileObject.LocationOrName=No
+FileObject.IconPicture=No
+FileObject.TextStyle=No
+FileObject.IconMode=Yes
+FileObject_SymbolLayout=&lt;Form&gt;[CRLF] &lt;StandardAttribute Name=&quot;Stéréotype&quot; Attribute=&quot;Stereotype&quot; Prefix=&quot;&amp;lt;&amp;lt;&quot; Suffix=&quot;&amp;gt;&amp;gt;&quot; Alignment=&quot;CNTR&quot; Caption=&quot;&quot; Mandatory=&quot;No&quot; /&gt;[CRLF] &lt;ExclusiveChoice Name=&quot;Choix exclusif&quot; Mandatory=&quot;Yes&quot; Display=&quot;HorizontalRadios&quot; &gt;[CRLF]  &lt;StandardAttribute Name=&quot;Nom&quot; Attribute=&quot;DisplayName&quot; Prefix=&quot;&quot; Suffix=&quot;&quot; Alignment=&quot;CNTR&quot; Caption=&quot;&quot; Mandatory=&quot;No&quot; /&gt;[CRLF]  &lt;StandardAttribute Name=&quot;Emplacement&quot; Attribute=&quot;LocationOrName&quot; Prefix=&quot;&quot; Suffix=&quot;&quot; Alignment=&quot;CNTR&quot; Caption=&quot;&quot; Mandatory=&quot;No&quot; /&gt;[CRLF] &lt;/ExclusiveChoice&gt;[CRLF] &lt;StandardAttribute Name=&quot;Icône&quot; Attribute=&quot;IconPicture&quot; Prefix=&quot;&quot; Suffix=&quot;&quot; Alignment=&quot;CNTR&quot; Caption=&quot;&quot; Mandatory=&quot;Yes&quot; /&gt;[CRLF] &lt;StandardAttribute Name=&quot;Forcer l&amp;#39;alignement en haut&quot; Attribute=&quot;TextStyle&quot; Prefix=&quot;&quot; Suffix=&quot;&quot; Alignment=&quot;CNTR&quot; Caption=&quot;&quot; Mandatory=&quot;Yes&quot; /&gt;[CRLF]&lt;/Form&gt;
+Package.Stereotype=Yes
+Package.Comment=No
+Package.IconPicture=No
+Package.TextStyle=No
+Package_SymbolLayout=&lt;Form&gt;[CRLF] &lt;StandardAttribute Name=&quot;Stéréotype&quot; Attribute=&quot;Stereotype&quot; Prefix=&quot;&amp;lt;&amp;lt;&quot; Suffix=&quot;&amp;gt;&amp;gt;&quot; Alignment=&quot;CNTR&quot; Caption=&quot;&quot; Mandatory=&quot;No&quot; /&gt;[CRLF] &lt;StandardAttribute Name=&quot;Nom&quot; Attribute=&quot;DisplayName&quot; Prefix=&quot;&quot; Suffix=&quot;&quot; Alignment=&quot;CNTR&quot; Caption=&quot;&quot; Mandatory=&quot;Yes&quot; /&gt;[CRLF] &lt;Separator Name=&quot;Séparateur&quot; /&gt;[CRLF] &lt;StandardAttribute Name=&quot;Commentaire&quot; Attribute=&quot;Comment&quot; Prefix=&quot;&quot; Suffix=&quot;&quot; Alignment=&quot;LEFT&quot; Caption=&quot;&quot; Mandatory=&quot;No&quot; /&gt;[CRLF] &lt;StandardAttribute Name=&quot;Icône&quot; Attribute=&quot;IconPicture&quot; Prefix=&quot;&quot; Suffix=&quot;&quot; Alignment=&quot;CNTR&quot; Caption=&quot;&quot; Mandatory=&quot;Yes&quot; /&gt;[CRLF] &lt;StandardAttribute Name=&quot;Forcer l&amp;#39;alignement en haut&quot; Attribute=&quot;TextStyle&quot; Prefix=&quot;&quot; Suffix=&quot;&quot; Alignment=&quot;CNTR&quot; Caption=&quot;&quot; Mandatory=&quot;Yes&quot; /&gt;[CRLF]&lt;/Form&gt;
+Display Model Version=Yes
+Generalization.DisplayedStereotype=No
+Generalization.DisplayName=No
+Generalization.DisplayedRules=No
+Generalization_SymbolLayout=&lt;Form&gt;[CRLF] &lt;Form Name=&quot;Centre&quot; &gt;[CRLF]  &lt;StandardAttribute Name=&quot;Stéréotype&quot; Attribute=&quot;DisplayedStereotype&quot; Prefix=&quot;&quot; Suffix=&quot;&quot; Caption=&quot;&quot; Mandatory=&quot;No&quot; /&gt;[CRLF]  &lt;StandardAttribute Name=&quot;Nom&quot; Attribute=&quot;DisplayName&quot; Prefix=&quot;&quot; Suffix=&quot;&quot; Caption=&quot;&quot; Mandatory=&quot;No&quot; /&gt;[CRLF]  &lt;StandardAttribute Name=&quot;Contrainte&quot; Attribute=&quot;DisplayedRules&quot; Prefix=&quot;&quot; Suffix=&quot;&quot; Caption=&quot;&quot; Mandatory=&quot;No&quot; /&gt;[CRLF] &lt;/Form&gt;[CRLF] &lt;Form Name=&quot;Source&quot; &gt;[CRLF] &lt;/Form&gt;[CRLF] &lt;Form Name=&quot;Destination&quot; &gt;[CRLF] &lt;/Form&gt;[CRLF]&lt;/Form&gt;
+Dependency.DisplayedStereotype=Yes
+Dependency.DisplayName=No
+Dependency.DisplayedRules=No
+Dependency_SymbolLayout=&lt;Form&gt;[CRLF] &lt;Form Name=&quot;Centre&quot; &gt;[CRLF]  &lt;StandardAttribute Name=&quot;Stéréotype&quot; Attribute=&quot;DisplayedStereotype&quot; Prefix=&quot;&quot; Suffix=&quot;&quot; Caption=&quot;&quot; Mandatory=&quot;No&quot; /&gt;[CRLF]  &lt;StandardAttribute Name=&quot;Nom&quot; Attribute=&quot;DisplayName&quot; Prefix=&quot;&quot; Suffix=&quot;&quot; Caption=&quot;&quot; Mandatory=&quot;No&quot; /&gt;[CRLF]  &lt;StandardAttribute Name=&quot;Contrainte&quot; Attribute=&quot;DisplayedRules&quot; Prefix=&quot;&quot; Suffix=&quot;&quot; Caption=&quot;&quot; Mandatory=&quot;No&quot; /&gt;[CRLF] &lt;/Form&gt;[CRLF] &lt;Form Name=&quot;Source&quot; &gt;[CRLF] &lt;/Form&gt;[CRLF] &lt;Form Name=&quot;Destination&quot; &gt;[CRLF] &lt;/Form&gt;[CRLF]&lt;/Form&gt;
+Actor.Stereotype=Yes
+Actor.IconPicture=No
+Actor.TextStyle=No
+Actor_SymbolLayout=&lt;Form&gt;[CRLF] &lt;StandardAttribute Name=&quot;Stéréotype&quot; Attribute=&quot;Stereotype&quot; Prefix=&quot;&amp;lt;&amp;lt;&quot; Suffix=&quot;&amp;gt;&amp;gt;&quot; Alignment=&quot;CNTR&quot; Caption=&quot;&quot; Mandatory=&quot;No&quot; /&gt;[CRLF] &lt;StandardAttribute Name=&quot;Nom&quot; Attribute=&quot;DisplayName&quot; Prefix=&quot;&quot; Suffix=&quot;&quot; Alignment=&quot;CNTR&quot; Caption=&quot;&quot; Mandatory=&quot;Yes&quot; /&gt;[CRLF] &lt;Separator Name=&quot;Séparateur&quot; /&gt;[CRLF] &lt;StandardAttribute Name=&quot;Icône&quot; Attribute=&quot;IconPicture&quot; Prefix=&quot;&quot; Suffix=&quot;&quot; Alignment=&quot;CNTR&quot; Caption=&quot;&quot; Mandatory=&quot;Yes&quot; /&gt;[CRLF] &lt;StandardAttribute Name=&quot;Forcer l&amp;#39;alignement en haut&quot; Attribute=&quot;TextStyle&quot; Prefix=&quot;&quot; Suffix=&quot;&quot; Alignment=&quot;CNTR&quot; Caption=&quot;&quot; Mandatory=&quot;Yes&quot; /&gt;[CRLF]&lt;/Form&gt;
+UseCaseAssociation.Stereotype=No
+UseCaseAssociation.DisplayName=No
+UseCaseAssociation.DisplayDirection=No
+UseCaseAssociation_SymbolLayout=&lt;Form&gt;[CRLF] &lt;Form Name=&quot;Centre&quot; &gt;[CRLF]  &lt;StandardAttribute Name=&quot;Stéréotype&quot; Attribute=&quot;Stereotype&quot; Prefix=&quot;&amp;lt;&amp;lt;&quot; Suffix=&quot;&amp;gt;&amp;gt;&quot; Caption=&quot;&quot; Mandatory=&quot;No&quot; /&gt;[CRLF]  &lt;StandardAttribute Name=&quot;Nom&quot; Attribute=&quot;DisplayName&quot; Prefix=&quot;&quot; Suffix=&quot;&quot; Caption=&quot;&quot; Mandatory=&quot;No&quot; /&gt;[CRLF] &lt;/Form&gt;[CRLF] &lt;Form Name=&quot;Source&quot; &gt;[CRLF] &lt;/Form&gt;[CRLF] &lt;Form Name=&quot;Destination&quot; &gt;[CRLF] &lt;/Form&gt;[CRLF]&lt;/Form&gt;
+UseCase.Stereotype=Yes
+UseCase.Comment=No
+UseCase.IconPicture=No
+UseCase.TextStyle=No
+UseCase_SymbolLayout=&lt;Form&gt;[CRLF] &lt;StandardAttribute Name=&quot;Stéréotype&quot; Attribute=&quot;Stereotype&quot; Prefix=&quot;&amp;lt;&amp;lt;&quot; Suffix=&quot;&amp;gt;&amp;gt;&quot; Alignment=&quot;CNTR&quot; Caption=&quot;&quot; Mandatory=&quot;No&quot; /&gt;[CRLF] &lt;StandardAttribute Name=&quot;Nom&quot; Attribute=&quot;DisplayName&quot; Prefix=&quot;&quot; Suffix=&quot;&quot; Alignment=&quot;CNTR&quot; Caption=&quot;&quot; Mandatory=&quot;Yes&quot; /&gt;[CRLF] &lt;Separator Name=&quot;Séparateur&quot; /&gt;[CRLF] &lt;StandardAttribute Name=&quot;Commentaire&quot; Attribute=&quot;Comment&quot; Prefix=&quot;&quot; Suffix=&quot;&quot; Alignment=&quot;LEFT&quot; Caption=&quot;&quot; Mandatory=&quot;No&quot; /&gt;[CRLF] &lt;StandardAttribute Name=&quot;Icône&quot; Attribute=&quot;IconPicture&quot; Prefix=&quot;&quot; Suffix=&quot;&quot; Alignment=&quot;CNTR&quot; Caption=&quot;&quot; Mandatory=&quot;Yes&quot; /&gt;[CRLF] &lt;StandardAttribute Name=&quot;Forcer l&amp;#39;alignement en haut&quot; Attribute=&quot;TextStyle&quot; Prefix=&quot;&quot; Suffix=&quot;&quot; Alignment=&quot;CNTR&quot; Caption=&quot;&quot; Mandatory=&quot;Yes&quot; /&gt;[CRLF]&lt;/Form&gt;
+
+[DisplayPreferences\Symbol]
+
+[DisplayPreferences\Symbol\AREA]
+STRNFont=Arial,8,N
+STRNFont color=0 0 0
+DISPNAMEFont=Arial,8,N
+DISPNAMEFont color=0 0 0
+LABLFont=Arial,8,N
+LABLFont color=0 0 0
+AutoAdjustToText=Yes
+Keep aspect=No
+Keep center=No
+Keep size=No
+Width=9600
+Height=8000
+Brush color=253 249 234
+Fill Color=Yes
+Brush style=6
+Brush bitmap mode=12
+Brush gradient mode=16
+Brush gradient color=245 230 173
+Brush background image=
+Custom shape=
+Custom text mode=0
+Pen=1 0 121 98 6
+Shadow color=192 192 192
+Shadow=0
+
+[DisplayPreferences\Symbol\FRMEOBJ]
+STRNFont=Arial,8,N
+STRNFont color=0 0 0
+DISPNAMEFont=Arial,8,N
+DISPNAMEFont color=0 0 0
+LABLFont=Arial,8,N
+LABLFont color=0 0 0
+AutoAdjustToText=Yes
+Keep aspect=No
+Keep center=No
+Keep size=No
+Width=6000
+Height=2000
+Brush color=255 255 255
+Fill Color=Yes
+Brush style=6
+Brush bitmap mode=12
+Brush gradient mode=64
+Brush gradient color=192 192 192
+Brush background image=
+Custom shape=
+Custom text mode=0
+Pen=1 0 255 128 128
+Shadow color=192 192 192
+Shadow=0
+
+[DisplayPreferences\Symbol\FRMELNK]
+CENTERFont=Arial,8,N
+CENTERFont color=0 0 0
+Line style=1
+Source Arrow=24
+Center Arrow=24
+Target Arrow=7
+AutoAdjustToText=Yes
+Keep aspect=No
+Keep center=No
+Keep size=No
+Brush color=255 255 255
+Fill Color=Yes
+Brush style=1
+Brush bitmap mode=12
+Brush gradient mode=0
+Brush gradient color=118 118 118
+Brush background image=
+Custom shape=
+Custom text mode=0
+Pen=1 0 128 128 255
+Shadow color=192 192 192
+Shadow=0
+
+[DisplayPreferences\Symbol\USRDEPD]
+CENTERFont=Arial,8,N
+CENTERFont color=0 0 0
+Line style=1
+Source Arrow=24
+Center Arrow=24
+Target Arrow=7
+AutoAdjustToText=Yes
+Keep aspect=No
+Keep center=No
+Keep size=No
+Brush color=255 255 255
+Fill Color=Yes
+Brush style=1
+Brush bitmap mode=12
+Brush gradient mode=0
+Brush gradient color=118 118 118
+Brush background image=
+Custom shape=
+Custom text mode=0
+Pen=2 0 128 128 255
+Shadow color=192 192 192
+Shadow=0
+
+[DisplayPreferences\Symbol\FILO]
+OBJSTRNFont=Arial,8,N
+OBJSTRNFont color=0 0 0
+DISPNAMEFont=Arial,8,N
+DISPNAMEFont color=0 0 0
+LCNMFont=Arial,8,N
+LCNMFont color=0 0 0
+AutoAdjustToText=Yes
+Keep aspect=No
+Keep center=No
+Keep size=No
+Width=4800
+Height=3600
+Brush color=255 255 255
+Fill Color=Yes
+Brush style=1
+Brush bitmap mode=12
+Brush gradient mode=0
+Brush gradient color=118 118 118
+Brush background image=
+Custom shape=
+Custom text mode=0
+Pen=1 0 0 0 255
+Shadow color=192 192 192
+Shadow=0
+
+[DisplayPreferences\Symbol\CLDPCKG]
+STRNFont=Arial,8,N
+STRNFont color=0 0 0
+DISPNAMEFont=Arial,8,N
+DISPNAMEFont color=0 0 0
+LABLFont=Arial,8,N
+LABLFont color=0 0 0
+AutoAdjustToText=Yes
+Keep aspect=No
+Keep center=No
+Keep size=No
+Width=4800
+Height=4000
+Brush color=255 255 192
+Fill Color=Yes
+Brush style=6
+Brush bitmap mode=12
+Brush gradient mode=65
+Brush gradient color=255 255 255
+Brush background image=
+Custom shape=
+Custom text mode=0
+Pen=1 0 178 178 178
+Shadow color=192 192 192
+Shadow=0
+
+[DisplayPreferences\Symbol\GNRLLINK]
+CENTERFont=Arial,8,N
+CENTERFont color=0 0 0
+Line style=1
+Source Arrow=24
+Center Arrow=24
+Target Arrow=6
+AutoAdjustToText=Yes
+Keep aspect=No
+Keep center=No
+Keep size=No
+Brush color=255 255 255
+Fill Color=Yes
+Brush style=1
+Brush bitmap mode=12
+Brush gradient mode=0
+Brush gradient color=118 118 118
+Brush background image=
+Custom shape=
+Custom text mode=0
+Pen=1 0 128 128 255
+Shadow color=192 192 192
+Shadow=0
+
+[DisplayPreferences\Symbol\DEPDLINK]
+CENTERFont=Arial,8,N
+CENTERFont color=0 0 0
+Line style=1
+Source Arrow=24
+Center Arrow=24
+Target Arrow=7
+AutoAdjustToText=Yes
+Keep aspect=No
+Keep center=No
+Keep size=No
+Brush color=255 255 255
+Fill Color=Yes
+Brush style=1
+Brush bitmap mode=12
+Brush gradient mode=0
+Brush gradient color=118 118 118
+Brush background image=
+Custom shape=
+Custom text mode=0
+Pen=2 0 128 128 255
+Shadow color=192 192 192
+Shadow=0
+
+[DisplayPreferences\Symbol\UCDACTR]
+STRNFont=Arial,8,N
+STRNFont color=0 0 0
+DISPNAMEFont=Arial,8,N
+DISPNAMEFont color=0 0 0
+AutoAdjustToText=Yes
+Keep aspect=No
+Keep center=Yes
+Keep size=No
+Width=4800
+Height=3600
+Brush color=255 255 192
+Fill Color=Yes
+Brush style=6
+Brush bitmap mode=12
+Brush gradient mode=65
+Brush gradient color=255 255 255
+Brush background image=
+Custom shape=
+Custom text mode=0
+Pen=1 150 0 128 255
+Shadow color=192 192 192
+Shadow=0
+
+[DisplayPreferences\Symbol\UCDASSC]
+CENTERFont=Arial,8,N
+CENTERFont color=0 0 0
+Line style=1
+Source Arrow=24
+Center Arrow=24
+Target Arrow=24
+AutoAdjustToText=Yes
+Keep aspect=No
+Keep center=No
+Keep size=No
+Brush color=255 255 255
+Fill Color=Yes
+Brush style=1
+Brush bitmap mode=12
+Brush gradient mode=0
+Brush gradient color=118 118 118
+Brush background image=
+Custom shape=
+Custom text mode=0
+Pen=1 0 0 128 255
+Shadow color=192 192 192
+Shadow=0
+
+[DisplayPreferences\Symbol\UCDUCAS]
+STRNFont=Arial,8,N
+STRNFont color=0 0 0
+DISPNAMEFont=Arial,8,N
+DISPNAMEFont color=0 0 0
+LABLFont=Arial,8,N
+LABLFont color=0 0 0
+AutoAdjustToText=Yes
+Keep aspect=No
+Keep center=No
+Keep size=No
+Width=7200
+Height=5400
+Brush color=192 255 255
+Fill Color=Yes
+Brush style=6
+Brush bitmap mode=12
+Brush gradient mode=65
+Brush gradient color=255 255 255
+Brush background image=
+Custom shape=
+Custom text mode=0
+Pen=1 150 0 128 255
+Shadow color=192 192 192
+Shadow=0
+
+[DisplayPreferences\Symbol\Free Symbol]
+Free TextFont=Arial,8,N
+Free TextFont color=0 0 0
+Line style=0
+Source Arrow=24
+Center Arrow=24
+Target Arrow=24
+AutoAdjustToText=Yes
+Keep aspect=No
+Keep center=No
+Keep size=No
+Brush color=255 255 255
+Fill Color=Yes
+Brush style=1
+Brush bitmap mode=12
+Brush gradient mode=0
+Brush gradient color=118 118 118
+Brush background image=
+Custom shape=
+Custom text mode=0
+Pen=1 0 0 0 255
+Shadow color=192 192 192
+Shadow=0</a:DisplayPreferences>
+<a:PaperSize>(8268, 11693)</a:PaperSize>
+<a:PageMargins>((315,354), (433,354))</a:PageMargins>
+<a:PageOrientation>1</a:PageOrientation>
+<a:PaperSource>15</a:PaperSource>
+<c:Symbols>
+<o:UseCaseAssociationSymbol Id="o1006">
+<a:CreationDate>1796542485</a:CreationDate>
+<a:ModificationDate>1796577626</a:ModificationDate>
+<a:Rect>((-33641,-11974), (-20801,13774))</a:Rect>
+<a:ListOfPoints>((-33241,-8969),(-33241,-11574),(-31917,-11574),(-31917,13374),(-21201,13374))</a:ListOfPoints>
+<a:CornerStyle>1</a:CornerStyle>
+<a:ArrowStyle>0</a:ArrowStyle>
+<a:LineColor>16744448</a:LineColor>
+<a:ShadowColor>12632256</a:ShadowColor>
+<a:FontList>CENTER 0 Arial,8,N</a:FontList>
+<a:AutomaticRoutingState>4</a:AutomaticRoutingState>
+<c:SourceSymbol>
+<o:ActorSymbol Ref="o1007"/>
+</c:SourceSymbol>
+<c:DestinationSymbol>
+<o:UseCaseSymbol Ref="o1008"/>
+</c:DestinationSymbol>
+<c:Object>
+<o:UseCaseAssociation Ref="o1009"/>
+</c:Object>
+</o:UseCaseAssociationSymbol>
+<o:UseCaseAssociationSymbol Id="o1010">
+<a:CreationDate>1796542487</a:CreationDate>
+<a:ModificationDate>1796577633</a:ModificationDate>
+<a:Rect>((-31654,-7841), (-20081,6925))</a:Rect>
+<a:ListOfPoints>((-31254,-7441),(-31254,6525),(-20481,6525))</a:ListOfPoints>
+<a:CornerStyle>1</a:CornerStyle>
+<a:ArrowStyle>0</a:ArrowStyle>
+<a:LineColor>16744448</a:LineColor>
+<a:ShadowColor>12632256</a:ShadowColor>
+<a:FontList>CENTER 0 Arial,8,N</a:FontList>
+<a:AutomaticRoutingState>4</a:AutomaticRoutingState>
+<c:SourceSymbol>
+<o:ActorSymbol Ref="o1007"/>
+</c:SourceSymbol>
+<c:DestinationSymbol>
+<o:UseCaseSymbol Ref="o1011"/>
+</c:DestinationSymbol>
+<c:Object>
+<o:UseCaseAssociation Ref="o1012"/>
+</c:Object>
+</o:UseCaseAssociationSymbol>
+<o:UseCaseAssociationSymbol Id="o1013">
+<a:CreationDate>1796542489</a:CreationDate>
+<a:ModificationDate>1796577648</a:ModificationDate>
+<a:Rect>((-28892,-7569), (-13629,-1388))</a:Rect>
+<a:ListOfPoints>((-28492,-7169),(-28492,-1788),(-14029,-1788))</a:ListOfPoints>
+<a:CornerStyle>1</a:CornerStyle>
+<a:ArrowStyle>0</a:ArrowStyle>
+<a:LineColor>16744448</a:LineColor>
+<a:ShadowColor>12632256</a:ShadowColor>
+<a:FontList>CENTER 0 Arial,8,N</a:FontList>
+<a:AutomaticRoutingState>3</a:AutomaticRoutingState>
+<c:SourceSymbol>
+<o:ActorSymbol Ref="o1007"/>
+</c:SourceSymbol>
+<c:DestinationSymbol>
+<o:UseCaseSymbol Ref="o1014"/>
+</c:DestinationSymbol>
+<c:Object>
+<o:UseCaseAssociation Ref="o1015"/>
+</c:Object>
+</o:UseCaseAssociationSymbol>
+<o:UseCaseAssociationSymbol Id="o1016">
+<a:CreationDate>1796542493</a:CreationDate>
+<a:ModificationDate>1796548838</a:ModificationDate>
+<a:Rect>((-28862,-8674), (-22751,-7874))</a:Rect>
+<a:ListOfPoints>((-28462,-8274),(-23151,-8274))</a:ListOfPoints>
+<a:CornerStyle>1</a:CornerStyle>
+<a:ArrowStyle>0</a:ArrowStyle>
+<a:LineColor>16744448</a:LineColor>
+<a:ShadowColor>12632256</a:ShadowColor>
+<a:FontList>CENTER 0 Arial,8,N</a:FontList>
+<c:SourceSymbol>
+<o:ActorSymbol Ref="o1007"/>
+</c:SourceSymbol>
+<c:DestinationSymbol>
+<o:UseCaseSymbol Ref="o1017"/>
+</c:DestinationSymbol>
+<c:Object>
+<o:UseCaseAssociation Ref="o1018"/>
+</c:Object>
+</o:UseCaseAssociationSymbol>
+<o:UseCaseAssociationSymbol Id="o1019">
+<a:CreationDate>1796542497</a:CreationDate>
+<a:ModificationDate>1796548838</a:ModificationDate>
+<a:Rect>((-31861,-14674), (-23148,-10368))</a:Rect>
+<a:ListOfPoints>((-31461,-10768),(-31461,-14274),(-23548,-14274))</a:ListOfPoints>
+<a:CornerStyle>1</a:CornerStyle>
+<a:ArrowStyle>0</a:ArrowStyle>
+<a:LineColor>16744448</a:LineColor>
+<a:ShadowColor>12632256</a:ShadowColor>
+<a:FontList>CENTER 0 Arial,8,N</a:FontList>
+<a:AutomaticRoutingState>4</a:AutomaticRoutingState>
+<c:SourceSymbol>
+<o:ActorSymbol Ref="o1007"/>
+</c:SourceSymbol>
+<c:DestinationSymbol>
+<o:UseCaseSymbol Ref="o1020"/>
+</c:DestinationSymbol>
+<c:Object>
+<o:UseCaseAssociation Ref="o1021"/>
+</c:Object>
+</o:UseCaseAssociationSymbol>
+<o:UseCaseAssociationSymbol Id="o1022">
+<a:CreationDate>1796542504</a:CreationDate>
+<a:ModificationDate>1796558786</a:ModificationDate>
+<a:Rect>((-32823,-21974), (2200,-10368))</a:Rect>
+<a:ListOfPoints>((1800,-15826),(1800,-21574),(-32423,-21574),(-32423,-10768))</a:ListOfPoints>
+<a:CornerStyle>1</a:CornerStyle>
+<a:ArrowStyle>0</a:ArrowStyle>
+<a:LineColor>16744448</a:LineColor>
+<a:ShadowColor>12632256</a:ShadowColor>
+<a:FontList>CENTER 0 Arial,8,N</a:FontList>
+<a:AutomaticRoutingState>4</a:AutomaticRoutingState>
+<c:SourceSymbol>
+<o:UseCaseSymbol Ref="o1023"/>
+</c:SourceSymbol>
+<c:DestinationSymbol>
+<o:ActorSymbol Ref="o1007"/>
+</c:DestinationSymbol>
+<c:Object>
+<o:UseCaseAssociation Ref="o1024"/>
+</c:Object>
+</o:UseCaseAssociationSymbol>
+<o:UseCaseAssociationSymbol Id="o1025">
+<a:CreationDate>1796542897</a:CreationDate>
+<a:ModificationDate>1796543064</a:ModificationDate>
+<a:Rect>((21950,11274), (38049,17349))</a:Rect>
+<a:ListOfPoints>((22350,16949),(37649,16949),(37649,11674))</a:ListOfPoints>
+<a:CornerStyle>1</a:CornerStyle>
+<a:ArrowStyle>0</a:ArrowStyle>
+<a:LineColor>16744448</a:LineColor>
+<a:ShadowColor>12632256</a:ShadowColor>
+<a:FontList>CENTER 0 Arial,8,N</a:FontList>
+<c:SourceSymbol>
+<o:UseCaseSymbol Ref="o1026"/>
+</c:SourceSymbol>
+<c:DestinationSymbol>
+<o:ActorSymbol Ref="o1027"/>
+</c:DestinationSymbol>
+<c:Object>
+<o:UseCaseAssociation Ref="o1028"/>
+</c:Object>
+</o:UseCaseAssociationSymbol>
+<o:UseCaseAssociationSymbol Id="o1029">
+<a:CreationDate>1796542899</a:CreationDate>
+<a:ModificationDate>1796543064</a:ModificationDate>
+<a:Rect>((23350,9474), (35650,10274))</a:Rect>
+<a:ListOfPoints>((23750,9874),(35250,9874))</a:ListOfPoints>
+<a:CornerStyle>1</a:CornerStyle>
+<a:ArrowStyle>0</a:ArrowStyle>
+<a:LineColor>16744448</a:LineColor>
+<a:ShadowColor>12632256</a:ShadowColor>
+<a:FontList>CENTER 0 Arial,8,N</a:FontList>
+<c:SourceSymbol>
+<o:UseCaseSymbol Ref="o1030"/>
+</c:SourceSymbol>
+<c:DestinationSymbol>
+<o:ActorSymbol Ref="o1027"/>
+</c:DestinationSymbol>
+<c:Object>
+<o:UseCaseAssociation Ref="o1031"/>
+</c:Object>
+</o:UseCaseAssociationSymbol>
+<o:UseCaseAssociationSymbol Id="o1032">
+<a:CreationDate>1796542900</a:CreationDate>
+<a:ModificationDate>1796543064</a:ModificationDate>
+<a:Rect>((24250,-949), (38049,8475))</a:Rect>
+<a:ListOfPoints>((24650,-549),(37649,-549),(37649,8075))</a:ListOfPoints>
+<a:CornerStyle>1</a:CornerStyle>
+<a:ArrowStyle>0</a:ArrowStyle>
+<a:LineColor>16744448</a:LineColor>
+<a:ShadowColor>12632256</a:ShadowColor>
+<a:FontList>CENTER 0 Arial,8,N</a:FontList>
+<c:SourceSymbol>
+<o:UseCaseSymbol Ref="o1033"/>
+</c:SourceSymbol>
+<c:DestinationSymbol>
+<o:ActorSymbol Ref="o1027"/>
+</c:DestinationSymbol>
+<c:Object>
+<o:UseCaseAssociation Ref="o1034"/>
+</c:Object>
+</o:UseCaseAssociationSymbol>
+<o:UseCaseAssociationSymbol Id="o1035">
+<a:CreationDate>1796542903</a:CreationDate>
+<a:ModificationDate>1796543064</a:ModificationDate>
+<a:Rect>((25300,-11225), (35400,-10425))</a:Rect>
+<a:ListOfPoints>((25700,-10825),(35000,-10825))</a:ListOfPoints>
+<a:CornerStyle>1</a:CornerStyle>
+<a:ArrowStyle>0</a:ArrowStyle>
+<a:LineColor>16744448</a:LineColor>
+<a:ShadowColor>12632256</a:ShadowColor>
+<a:FontList>CENTER 0 Arial,8,N</a:FontList>
+<c:SourceSymbol>
+<o:UseCaseSymbol Ref="o1036"/>
+</c:SourceSymbol>
+<c:DestinationSymbol>
+<o:ActorSymbol Ref="o1037"/>
+</c:DestinationSymbol>
+<c:Object>
+<o:UseCaseAssociation Ref="o1038"/>
+</c:Object>
+</o:UseCaseAssociationSymbol>
+<o:UseCaseAssociationSymbol Id="o1039">
+<a:CreationDate>1796558832</a:CreationDate>
+<a:ModificationDate>1796607668</a:ModificationDate>
+<a:Rect>((-40697,-9874), (-16405,23728))</a:Rect>
+<a:ListOfPoints>((-33261,-9474),(-40297,-9474),(-40297,23328),(-16805,23328))</a:ListOfPoints>
+<a:CornerStyle>1</a:CornerStyle>
+<a:ArrowStyle>0</a:ArrowStyle>
+<a:LineColor>16744448</a:LineColor>
+<a:ShadowColor>12632256</a:ShadowColor>
+<a:FontList>CENTER 0 Arial,8,N</a:FontList>
+<a:AutomaticRoutingState>4</a:AutomaticRoutingState>
+<c:SourceSymbol>
+<o:ActorSymbol Ref="o1007"/>
+</c:SourceSymbol>
+<c:DestinationSymbol>
+<o:UseCaseSymbol Ref="o1040"/>
+</c:DestinationSymbol>
+<c:Object>
+<o:UseCaseAssociation Ref="o1041"/>
+</c:Object>
+</o:UseCaseAssociationSymbol>
+<o:UseCaseAssociationSymbol Id="o1042">
+<a:CreationDate>1796559002</a:CreationDate>
+<a:ModificationDate>1796559030</a:ModificationDate>
+<a:Rect>((2700,2449), (38049,10274))</a:Rect>
+<a:ListOfPoints>((3100,2849),(37649,2849),(37649,9874))</a:ListOfPoints>
+<a:CornerStyle>1</a:CornerStyle>
+<a:ArrowStyle>0</a:ArrowStyle>
+<a:LineColor>16744448</a:LineColor>
+<a:ShadowColor>12632256</a:ShadowColor>
+<a:FontList>CENTER 0 Arial,8,N</a:FontList>
+<a:AutomaticRoutingState>2</a:AutomaticRoutingState>
+<c:SourceSymbol>
+<o:UseCaseSymbol Ref="o1043"/>
+</c:SourceSymbol>
+<c:DestinationSymbol>
+<o:ActorSymbol Ref="o1027"/>
+</c:DestinationSymbol>
+<c:Object>
+<o:UseCaseAssociation Ref="o1044"/>
+</c:Object>
+</o:UseCaseAssociationSymbol>
+<o:UseCaseAssociationSymbol Id="o1045">
+<a:CreationDate>1796577567</a:CreationDate>
+<a:ModificationDate>1796577659</a:ModificationDate>
+<a:Rect>((-30870,-9369), (-100,2826))</a:Rect>
+<a:ListOfPoints>((-30470,-8969),(-30470,2426),(-500,2426))</a:ListOfPoints>
+<a:CornerStyle>1</a:CornerStyle>
+<a:ArrowStyle>0</a:ArrowStyle>
+<a:LineColor>16744448</a:LineColor>
+<a:ShadowColor>12632256</a:ShadowColor>
+<a:FontList>CENTER 0 Arial,8,N</a:FontList>
+<a:AutomaticRoutingState>4</a:AutomaticRoutingState>
+<c:SourceSymbol>
+<o:ActorSymbol Ref="o1007"/>
+</c:SourceSymbol>
+<c:DestinationSymbol>
+<o:UseCaseSymbol Ref="o1043"/>
+</c:DestinationSymbol>
+<c:Object>
+<o:UseCaseAssociation Ref="o1046"/>
+</c:Object>
+</o:UseCaseAssociationSymbol>
+<o:UseCaseAssociationSymbol Id="o1047">
+<a:CreationDate>1796607692</a:CreationDate>
+<a:ModificationDate>1796607692</a:ModificationDate>
+<a:Rect>((-38019,-8877), (-21113,19074))</a:Rect>
+<a:ListOfPoints>((-31253,-8477),(-31253,-6627),(-37619,-6627),(-37619,18674),(-21513,18674))</a:ListOfPoints>
+<a:CornerStyle>1</a:CornerStyle>
+<a:ArrowStyle>0</a:ArrowStyle>
+<a:LineColor>16744448</a:LineColor>
+<a:ShadowColor>12632256</a:ShadowColor>
+<a:FontList>CENTER 0 Arial,8,N</a:FontList>
+<a:AutomaticRoutingState>4</a:AutomaticRoutingState>
+<c:SourceSymbol>
+<o:ActorSymbol Ref="o1007"/>
+</c:SourceSymbol>
+<c:DestinationSymbol>
+<o:UseCaseSymbol Ref="o1048"/>
+</c:DestinationSymbol>
+<c:Object>
+<o:UseCaseAssociation Ref="o1049"/>
+</c:Object>
+</o:UseCaseAssociationSymbol>
+<o:ArchitectureAreaSymbol Id="o1050">
+<a:CreationDate>1796541203</a:CreationDate>
+<a:ModificationDate>1796607708</a:ModificationDate>
+<a:IconMode>-1</a:IconMode>
+<a:Rect>((-26981,-19125), (31999,30149))</a:Rect>
+<a:AutoAdjustToText>0</a:AutoAdjustToText>
+<a:LineColor>418425</a:LineColor>
+<a:FillColor>15399421</a:FillColor>
+<a:ShadowColor>12632256</a:ShadowColor>
+<a:FontList>STRN 0 Arial,8,N
+DISPNAME 0 Arial,8,N
+LABL 0 Arial,8,N</a:FontList>
+<a:BrushStyle>6</a:BrushStyle>
+<a:GradientFillMode>16</a:GradientFillMode>
+<a:GradientEndColor>11396853</a:GradientEndColor>
+<a:ManuallyResized>1</a:ManuallyResized>
+<c:SubSymbols>
+<o:DependencySymbol Id="o1051">
+<a:CreationDate>1796607708</a:CreationDate>
+<a:ModificationDate>1796607708</a:ModificationDate>
+<a:Rect>((-17125,7990), (-4233,12627))</a:Rect>
+<a:ListOfPoints>((-6658,8390),(-6658,11927),(-16725,11927))</a:ListOfPoints>
+<a:CornerStyle>1</a:CornerStyle>
+<a:ArrowStyle>8</a:ArrowStyle>
+<a:LineColor>16744576</a:LineColor>
+<a:ShadowColor>12632256</a:ShadowColor>
+<a:FontList>CENTER 0 Arial,8,N</a:FontList>
+<c:SourceSymbol>
+<o:UseCaseSymbol Ref="o1052"/>
+</c:SourceSymbol>
+<c:DestinationSymbol>
+<o:UseCaseSymbol Ref="o1008"/>
+</c:DestinationSymbol>
+<c:Object>
+<o:Dependency Ref="o1053"/>
+</c:Object>
+</o:DependencySymbol>
+<o:DependencySymbol Id="o1054">
+<a:CreationDate>1796607706</a:CreationDate>
+<a:ModificationDate>1796607706</a:ModificationDate>
+<a:Rect>((-14800,15100), (-7600,20700))</a:Rect>
+<a:ListOfPoints>((-8000,20300),(-14400,20300),(-14400,15500))</a:ListOfPoints>
+<a:CornerStyle>1</a:CornerStyle>
+<a:ArrowStyle>8</a:ArrowStyle>
+<a:LineColor>16744576</a:LineColor>
+<a:ShadowColor>12632256</a:ShadowColor>
+<a:FontList>CENTER 0 Arial,8,N</a:FontList>
+<c:SourceSymbol>
+<o:UseCaseSymbol Ref="o1055"/>
+</c:SourceSymbol>
+<c:DestinationSymbol>
+<o:UseCaseSymbol Ref="o1008"/>
+</c:DestinationSymbol>
+<c:Object>
+<o:Dependency Ref="o1056"/>
+</c:Object>
+</o:DependencySymbol>
+<o:DependencySymbol Id="o1057">
+<a:CreationDate>1796547449</a:CreationDate>
+<a:ModificationDate>1796547449</a:ModificationDate>
+<a:Rect>((21024,16835), (25874,25697))</a:Rect>
+<a:ListOfPoints>((24340,25297),(24340,20999),(22559,20999),(22559,17235))</a:ListOfPoints>
+<a:CornerStyle>1</a:CornerStyle>
+<a:ArrowStyle>8</a:ArrowStyle>
+<a:LineColor>16744576</a:LineColor>
+<a:ShadowColor>12632256</a:ShadowColor>
+<a:FontList>CENTER 0 Arial,8,N</a:FontList>
+<c:SourceSymbol>
+<o:UseCaseSymbol Ref="o1058"/>
+</c:SourceSymbol>
+<c:DestinationSymbol>
+<o:UseCaseSymbol Ref="o1026"/>
+</c:DestinationSymbol>
+<c:Object>
+<o:Dependency Ref="o1059"/>
+</c:Object>
+</o:DependencySymbol>
+<o:DependencySymbol Id="o1060">
+<a:CreationDate>1796542829</a:CreationDate>
+<a:ModificationDate>1796543112</a:ModificationDate>
+<a:Rect>((11150,13599), (22750,15258))</a:Rect>
+<a:ListOfPoints>((11550,14299),(22350,14299))</a:ListOfPoints>
+<a:CornerStyle>1</a:CornerStyle>
+<a:ArrowStyle>8</a:ArrowStyle>
+<a:LineColor>16744576</a:LineColor>
+<a:ShadowColor>12632256</a:ShadowColor>
+<a:FontList>CENTER 0 Arial,8,N</a:FontList>
+<c:SourceSymbol>
+<o:UseCaseSymbol Ref="o1061"/>
+</c:SourceSymbol>
+<c:DestinationSymbol>
+<o:UseCaseSymbol Ref="o1026"/>
+</c:DestinationSymbol>
+<c:Object>
+<o:Dependency Ref="o1062"/>
+</c:Object>
+</o:DependencySymbol>
+<o:DependencySymbol Id="o1063">
+<a:CreationDate>1796542828</a:CreationDate>
+<a:ModificationDate>1796547473</a:ModificationDate>
+<a:Rect>((16442,16549), (21292,24572))</a:Rect>
+<a:ListOfPoints>((18867,24172),(18867,16949))</a:ListOfPoints>
+<a:CornerStyle>1</a:CornerStyle>
+<a:ArrowStyle>8</a:ArrowStyle>
+<a:LineColor>16744576</a:LineColor>
+<a:ShadowColor>12632256</a:ShadowColor>
+<a:FontList>CENTER 0 Arial,8,N</a:FontList>
+<c:SourceSymbol>
+<o:UseCaseSymbol Ref="o1064"/>
+</c:SourceSymbol>
+<c:DestinationSymbol>
+<o:UseCaseSymbol Ref="o1026"/>
+</c:DestinationSymbol>
+<c:Object>
+<o:Dependency Ref="o1065"/>
+</c:Object>
+</o:DependencySymbol>
+<o:DependencySymbol Id="o1066">
+<a:CreationDate>1796542222</a:CreationDate>
+<a:ModificationDate>1796542450</a:ModificationDate>
+<a:Rect>((-18001,14200), (-6700,15000))</a:Rect>
+<a:ListOfPoints>((-7100,14600),(-17601,14600))</a:ListOfPoints>
+<a:CornerStyle>1</a:CornerStyle>
+<a:ArrowStyle>8</a:ArrowStyle>
+<a:LineColor>16744576</a:LineColor>
+<a:ShadowColor>12632256</a:ShadowColor>
+<a:FontList>CENTER 0 Arial,8,N</a:FontList>
+<c:SourceSymbol>
+<o:UseCaseSymbol Ref="o1067"/>
+</c:SourceSymbol>
+<c:DestinationSymbol>
+<o:UseCaseSymbol Ref="o1008"/>
+</c:DestinationSymbol>
+<c:Object>
+<o:Dependency Ref="o1068"/>
+</c:Object>
+</o:DependencySymbol>
+<o:DependencySymbol Id="o1069">
+<a:CreationDate>1796542220</a:CreationDate>
+<a:ModificationDate>1796542448</a:ModificationDate>
+<a:Rect>((575,-16226), (5425,-7676))</a:Rect>
+<a:ListOfPoints>((3000,-8076),(3000,-15826))</a:ListOfPoints>
+<a:CornerStyle>1</a:CornerStyle>
+<a:ArrowStyle>8</a:ArrowStyle>
+<a:LineColor>16744576</a:LineColor>
+<a:ShadowColor>12632256</a:ShadowColor>
+<a:FontList>CENTER 0 Arial,8,N</a:FontList>
+<c:SourceSymbol>
+<o:UseCaseSymbol Ref="o1070"/>
+</c:SourceSymbol>
+<c:DestinationSymbol>
+<o:UseCaseSymbol Ref="o1023"/>
+</c:DestinationSymbol>
+<c:Object>
+<o:Dependency Ref="o1071"/>
+</c:Object>
+</o:DependencySymbol>
+<o:UseCaseSymbol Id="o1020">
+<a:CreationDate>1796541550</a:CreationDate>
+<a:ModificationDate>1796607708</a:ModificationDate>
+<a:IconMode>-1</a:IconMode>
+<a:Rect>((-23548,-16974), (-4654,-11575))</a:Rect>
+<a:LineColor>16744448</a:LineColor>
+<a:LineWidth>1</a:LineWidth>
+<a:FillColor>16777152</a:FillColor>
+<a:ShadowColor>12632256</a:ShadowColor>
+<a:FontList>STRN 0 Arial,8,N
+DISPNAME 0 Arial,8,N
+LABL 0 Arial,8,N</a:FontList>
+<a:BrushStyle>6</a:BrushStyle>
+<a:GradientFillMode>65</a:GradientFillMode>
+<a:GradientEndColor>16777215</a:GradientEndColor>
+<c:Object>
+<o:UseCase Ref="o1072"/>
+</c:Object>
+</o:UseCaseSymbol>
+<o:UseCaseSymbol Id="o1023">
+<a:CreationDate>1796541551</a:CreationDate>
+<a:ModificationDate>1796607708</a:ModificationDate>
+<a:IconMode>-1</a:IconMode>
+<a:Rect>((-600,-18525), (6599,-13126))</a:Rect>
+<a:LineColor>16744448</a:LineColor>
+<a:LineWidth>1</a:LineWidth>
+<a:FillColor>16777152</a:FillColor>
+<a:ShadowColor>12632256</a:ShadowColor>
+<a:FontList>STRN 0 Arial,8,N
+DISPNAME 0 Arial,8,N
+LABL 0 Arial,8,N</a:FontList>
+<a:BrushStyle>6</a:BrushStyle>
+<a:GradientFillMode>65</a:GradientFillMode>
+<a:GradientEndColor>16777215</a:GradientEndColor>
+<c:Object>
+<o:UseCase Ref="o1073"/>
+</c:Object>
+</o:UseCaseSymbol>
+<o:UseCaseSymbol Id="o1070">
+<a:CreationDate>1796541552</a:CreationDate>
+<a:ModificationDate>1796607708</a:ModificationDate>
+<a:IconMode>-1</a:IconMode>
+<a:Rect>((-4071,-10775), (3669,-5376))</a:Rect>
+<a:LineColor>16744448</a:LineColor>
+<a:LineWidth>1</a:LineWidth>
+<a:FillColor>16777152</a:FillColor>
+<a:ShadowColor>12632256</a:ShadowColor>
+<a:FontList>STRN 0 Arial,8,N
+DISPNAME 0 Arial,8,N
+LABL 0 Arial,8,N</a:FontList>
+<a:BrushStyle>6</a:BrushStyle>
+<a:GradientFillMode>65</a:GradientFillMode>
+<a:GradientEndColor>16777215</a:GradientEndColor>
+<c:Object>
+<o:UseCase Ref="o1074"/>
+</c:Object>
+</o:UseCaseSymbol>
+<o:UseCaseSymbol Id="o1008">
+<a:CreationDate>1796541553</a:CreationDate>
+<a:ModificationDate>1796607708</a:ModificationDate>
+<a:IconMode>-1</a:IconMode>
+<a:Rect>((-21201,10675), (-14001,16074))</a:Rect>
+<a:LineColor>16744448</a:LineColor>
+<a:LineWidth>1</a:LineWidth>
+<a:FillColor>16777152</a:FillColor>
+<a:ShadowColor>12632256</a:ShadowColor>
+<a:FontList>STRN 0 Arial,8,N
+DISPNAME 0 Arial,8,N
+LABL 0 Arial,8,N</a:FontList>
+<a:BrushStyle>6</a:BrushStyle>
+<a:GradientFillMode>65</a:GradientFillMode>
+<a:GradientEndColor>16777215</a:GradientEndColor>
+<c:Object>
+<o:UseCase Ref="o1075"/>
+</c:Object>
+</o:UseCaseSymbol>
+<o:UseCaseSymbol Id="o1014">
+<a:CreationDate>1796541558</a:CreationDate>
+<a:ModificationDate>1796607708</a:ModificationDate>
+<a:IconMode>-1</a:IconMode>
+<a:Rect>((-14029,-4488), (-5567,911))</a:Rect>
+<a:LineColor>16744448</a:LineColor>
+<a:LineWidth>1</a:LineWidth>
+<a:FillColor>16777152</a:FillColor>
+<a:ShadowColor>12632256</a:ShadowColor>
+<a:FontList>STRN 0 Arial,8,N
+DISPNAME 0 Arial,8,N
+LABL 0 Arial,8,N</a:FontList>
+<a:BrushStyle>6</a:BrushStyle>
+<a:GradientFillMode>65</a:GradientFillMode>
+<a:GradientEndColor>16777215</a:GradientEndColor>
+<c:Object>
+<o:UseCase Ref="o1076"/>
+</c:Object>
+</o:UseCaseSymbol>
+<o:UseCaseSymbol Id="o1017">
+<a:CreationDate>1796541560</a:CreationDate>
+<a:ModificationDate>1796607708</a:ModificationDate>
+<a:IconMode>-1</a:IconMode>
+<a:Rect>((-23151,-10974), (-10949,-5575))</a:Rect>
+<a:LineColor>16744448</a:LineColor>
+<a:LineWidth>1</a:LineWidth>
+<a:FillColor>16777152</a:FillColor>
+<a:ShadowColor>12632256</a:ShadowColor>
+<a:FontList>STRN 0 Arial,8,N
+DISPNAME 0 Arial,8,N
+LABL 0 Arial,8,N</a:FontList>
+<a:BrushStyle>6</a:BrushStyle>
+<a:GradientFillMode>65</a:GradientFillMode>
+<a:GradientEndColor>16777215</a:GradientEndColor>
+<c:Object>
+<o:UseCase Ref="o1077"/>
+</c:Object>
+</o:UseCaseSymbol>
+<o:UseCaseSymbol Id="o1011">
+<a:CreationDate>1796541561</a:CreationDate>
+<a:ModificationDate>1796607708</a:ModificationDate>
+<a:IconMode>-1</a:IconMode>
+<a:Rect>((-20931,3026), (-12469,8425))</a:Rect>
+<a:LineColor>16744448</a:LineColor>
+<a:LineWidth>1</a:LineWidth>
+<a:FillColor>16777152</a:FillColor>
+<a:ShadowColor>12632256</a:ShadowColor>
+<a:FontList>STRN 0 Arial,8,N
+DISPNAME 0 Arial,8,N
+LABL 0 Arial,8,N</a:FontList>
+<a:BrushStyle>6</a:BrushStyle>
+<a:GradientFillMode>65</a:GradientFillMode>
+<a:GradientEndColor>16777215</a:GradientEndColor>
+<c:Object>
+<o:UseCase Ref="o1078"/>
+</c:Object>
+</o:UseCaseSymbol>
+<o:UseCaseSymbol Id="o1067">
+<a:CreationDate>1796541562</a:CreationDate>
+<a:ModificationDate>1796607708</a:ModificationDate>
+<a:IconMode>-1</a:IconMode>
+<a:Rect>((-10700,12900), (-3501,18299))</a:Rect>
+<a:LineColor>16744448</a:LineColor>
+<a:LineWidth>1</a:LineWidth>
+<a:FillColor>16777152</a:FillColor>
+<a:ShadowColor>12632256</a:ShadowColor>
+<a:FontList>STRN 0 Arial,8,N
+DISPNAME 0 Arial,8,N
+LABL 0 Arial,8,N</a:FontList>
+<a:BrushStyle>6</a:BrushStyle>
+<a:GradientFillMode>65</a:GradientFillMode>
+<a:GradientEndColor>16777215</a:GradientEndColor>
+<c:Object>
+<o:UseCase Ref="o1079"/>
+</c:Object>
+</o:UseCaseSymbol>
+<o:UseCaseSymbol Id="o1026">
+<a:CreationDate>1796542650</a:CreationDate>
+<a:ModificationDate>1796607708</a:ModificationDate>
+<a:IconMode>-1</a:IconMode>
+<a:Rect>((17758,14250), (26942,19649))</a:Rect>
+<a:LineColor>16744448</a:LineColor>
+<a:LineWidth>1</a:LineWidth>
+<a:FillColor>16777152</a:FillColor>
+<a:ShadowColor>12632256</a:ShadowColor>
+<a:FontList>STRN 0 Arial,8,N
+DISPNAME 0 Arial,8,N
+LABL 0 Arial,8,N</a:FontList>
+<a:BrushStyle>6</a:BrushStyle>
+<a:GradientFillMode>65</a:GradientFillMode>
+<a:GradientEndColor>16777215</a:GradientEndColor>
+<c:Object>
+<o:UseCase Ref="o1080"/>
+</c:Object>
+</o:UseCaseSymbol>
+<o:UseCaseSymbol Id="o1030">
+<a:CreationDate>1796542652</a:CreationDate>
+<a:ModificationDate>1796607708</a:ModificationDate>
+<a:IconMode>-1</a:IconMode>
+<a:Rect>((19585,6100), (27915,11499))</a:Rect>
+<a:LineColor>16744448</a:LineColor>
+<a:LineWidth>1</a:LineWidth>
+<a:FillColor>16777152</a:FillColor>
+<a:ShadowColor>12632256</a:ShadowColor>
+<a:FontList>STRN 0 Arial,8,N
+DISPNAME 0 Arial,8,N
+LABL 0 Arial,8,N</a:FontList>
+<a:BrushStyle>6</a:BrushStyle>
+<a:GradientFillMode>65</a:GradientFillMode>
+<a:GradientEndColor>16777215</a:GradientEndColor>
+<c:Object>
+<o:UseCase Ref="o1081"/>
+</c:Object>
+</o:UseCaseSymbol>
+<o:UseCaseSymbol Id="o1036">
+<a:CreationDate>1796542654</a:CreationDate>
+<a:ModificationDate>1796607708</a:ModificationDate>
+<a:IconMode>-1</a:IconMode>
+<a:Rect>((21141,-11849), (30259,-6450))</a:Rect>
+<a:LineColor>16744448</a:LineColor>
+<a:LineWidth>1</a:LineWidth>
+<a:FillColor>16777152</a:FillColor>
+<a:ShadowColor>12632256</a:ShadowColor>
+<a:FontList>STRN 0 Arial,8,N
+DISPNAME 0 Arial,8,N
+LABL 0 Arial,8,N</a:FontList>
+<a:BrushStyle>6</a:BrushStyle>
+<a:GradientFillMode>65</a:GradientFillMode>
+<a:GradientEndColor>16777215</a:GradientEndColor>
+<c:Object>
+<o:UseCase Ref="o1082"/>
+</c:Object>
+</o:UseCaseSymbol>
+<o:UseCaseSymbol Id="o1033">
+<a:CreationDate>1796542655</a:CreationDate>
+<a:ModificationDate>1796607708</a:ModificationDate>
+<a:IconMode>-1</a:IconMode>
+<a:Rect>((18680,-3249), (30620,2150))</a:Rect>
+<a:LineColor>16744448</a:LineColor>
+<a:LineWidth>1</a:LineWidth>
+<a:FillColor>16777152</a:FillColor>
+<a:ShadowColor>12632256</a:ShadowColor>
+<a:FontList>STRN 0 Arial,8,N
+DISPNAME 0 Arial,8,N
+LABL 0 Arial,8,N</a:FontList>
+<a:BrushStyle>6</a:BrushStyle>
+<a:GradientFillMode>65</a:GradientFillMode>
+<a:GradientEndColor>16777215</a:GradientEndColor>
+<c:Object>
+<o:UseCase Ref="o1083"/>
+</c:Object>
+</o:UseCaseSymbol>
+<o:UseCaseSymbol Id="o1064">
+<a:CreationDate>1796542788</a:CreationDate>
+<a:ModificationDate>1796607708</a:ModificationDate>
+<a:IconMode>-1</a:IconMode>
+<a:Rect>((639,21473), (19467,26872))</a:Rect>
+<a:LineColor>16744448</a:LineColor>
+<a:LineWidth>1</a:LineWidth>
+<a:FillColor>16777152</a:FillColor>
+<a:ShadowColor>12632256</a:ShadowColor>
+<a:FontList>STRN 0 Arial,8,N
+DISPNAME 0 Arial,8,N
+LABL 0 Arial,8,N</a:FontList>
+<a:BrushStyle>6</a:BrushStyle>
+<a:GradientFillMode>65</a:GradientFillMode>
+<a:GradientEndColor>16777215</a:GradientEndColor>
+<c:Object>
+<o:UseCase Ref="o1084"/>
+</c:Object>
+</o:UseCaseSymbol>
+<o:UseCaseSymbol Id="o1061">
+<a:CreationDate>1796542789</a:CreationDate>
+<a:ModificationDate>1796607708</a:ModificationDate>
+<a:IconMode>-1</a:IconMode>
+<a:Rect>((6499,9500), (16601,14899))</a:Rect>
+<a:LineColor>16744448</a:LineColor>
+<a:LineWidth>1</a:LineWidth>
+<a:FillColor>16777152</a:FillColor>
+<a:ShadowColor>12632256</a:ShadowColor>
+<a:FontList>STRN 0 Arial,8,N
+DISPNAME 0 Arial,8,N
+LABL 0 Arial,8,N</a:FontList>
+<a:BrushStyle>6</a:BrushStyle>
+<a:GradientFillMode>65</a:GradientFillMode>
+<a:GradientEndColor>16777215</a:GradientEndColor>
+<c:Object>
+<o:UseCase Ref="o1085"/>
+</c:Object>
+</o:UseCaseSymbol>
+<o:UseCaseSymbol Id="o1043">
+<a:CreationDate>1796542917</a:CreationDate>
+<a:ModificationDate>1796607708</a:ModificationDate>
+<a:IconMode>-1</a:IconMode>
+<a:Rect>((-500,150), (6700,5549))</a:Rect>
+<a:LineColor>16744448</a:LineColor>
+<a:LineWidth>1</a:LineWidth>
+<a:FillColor>16777152</a:FillColor>
+<a:ShadowColor>12632256</a:ShadowColor>
+<a:FontList>STRN 0 Arial,8,N
+DISPNAME 0 Arial,8,N
+LABL 0 Arial,8,N</a:FontList>
+<a:BrushStyle>6</a:BrushStyle>
+<a:GradientFillMode>65</a:GradientFillMode>
+<a:GradientEndColor>16777215</a:GradientEndColor>
+<c:Object>
+<o:UseCase Ref="o73"/>
+</c:Object>
+</o:UseCaseSymbol>
+<o:UseCaseSymbol Id="o1058">
+<a:CreationDate>1796547415</a:CreationDate>
+<a:ModificationDate>1796607708</a:ModificationDate>
+<a:IconMode>-1</a:IconMode>
+<a:Rect>((20160,22350), (29410,27749))</a:Rect>
+<a:LineColor>16744448</a:LineColor>
+<a:LineWidth>1</a:LineWidth>
+<a:FillColor>16777152</a:FillColor>
+<a:ShadowColor>12632256</a:ShadowColor>
+<a:FontList>STRN 0 Arial,8,N
+DISPNAME 0 Arial,8,N
+LABL 0 Arial,8,N</a:FontList>
+<a:BrushStyle>6</a:BrushStyle>
+<a:GradientFillMode>65</a:GradientFillMode>
+<a:GradientEndColor>16777215</a:GradientEndColor>
+<c:Object>
+<o:UseCase Ref="o1087"/>
+</c:Object>
+</o:UseCaseSymbol>
+<o:UseCaseSymbol Id="o1040">
+<a:CreationDate>1796554231</a:CreationDate>
+<a:ModificationDate>1796607708</a:ModificationDate>
+<a:IconMode>-1</a:IconMode>
+<a:Rect>((-16805,20629), (-9606,26028))</a:Rect>
+<a:LineColor>16744448</a:LineColor>
+<a:LineWidth>1</a:LineWidth>
+<a:FillColor>16777152</a:FillColor>
+<a:ShadowColor>12632256</a:ShadowColor>
+<a:FontList>STRN 0 Arial,8,N
+DISPNAME 0 Arial,8,N
+LABL 0 Arial,8,N</a:FontList>
+<a:BrushStyle>6</a:BrushStyle>
+<a:GradientFillMode>65</a:GradientFillMode>
+<a:GradientEndColor>16777215</a:GradientEndColor>
+<c:Object>
+<o:UseCase Ref="o1088"/>
+</c:Object>
+</o:UseCaseSymbol>
+<o:UseCaseSymbol Id="o1052">
+<a:CreationDate>1796607561</a:CreationDate>
+<a:ModificationDate>1796607708</a:ModificationDate>
+<a:IconMode>-1</a:IconMode>
+<a:Rect>((-9496,4874), (-2297,10273))</a:Rect>
+<a:LineColor>16744448</a:LineColor>
+<a:LineWidth>1</a:LineWidth>
+<a:FillColor>16777152</a:FillColor>
+<a:ShadowColor>12632256</a:ShadowColor>
+<a:FontList>STRN 0 Arial,8,N
+DISPNAME 0 Arial,8,N
+LABL 0 Arial,8,N</a:FontList>
+<a:BrushStyle>6</a:BrushStyle>
+<a:GradientFillMode>65</a:GradientFillMode>
+<a:GradientEndColor>16777215</a:GradientEndColor>
+<c:Object>
+<o:UseCase Ref="o1089"/>
+</c:Object>
+</o:UseCaseSymbol>
+<o:UseCaseSymbol Id="o1048">
+<a:CreationDate>1796607561</a:CreationDate>
+<a:ModificationDate>1796607708</a:ModificationDate>
+<a:IconMode>-1</a:IconMode>
+<a:Rect>((-24188,15920), (-16989,21319))</a:Rect>
+<a:LineColor>16744448</a:LineColor>
+<a:LineWidth>1</a:LineWidth>
+<a:FillColor>16777152</a:FillColor>
+<a:ShadowColor>12632256</a:ShadowColor>
+<a:FontList>STRN 0 Arial,8,N
+DISPNAME 0 Arial,8,N
+LABL 0 Arial,8,N</a:FontList>
+<a:BrushStyle>6</a:BrushStyle>
+<a:GradientFillMode>65</a:GradientFillMode>
+<a:GradientEndColor>16777215</a:GradientEndColor>
+<c:Object>
+<o:UseCase Ref="o1090"/>
+</c:Object>
+</o:UseCaseSymbol>
+<o:UseCaseSymbol Id="o1055">
+<a:CreationDate>1796607562</a:CreationDate>
+<a:ModificationDate>1796607708</a:ModificationDate>
+<a:IconMode>-1</a:IconMode>
+<a:Rect>((-9350,19800), (-1216,25199))</a:Rect>
+<a:LineColor>16744448</a:LineColor>
+<a:LineWidth>1</a:LineWidth>
+<a:FillColor>16777152</a:FillColor>
+<a:ShadowColor>12632256</a:ShadowColor>
+<a:FontList>STRN 0 Arial,8,N
+DISPNAME 0 Arial,8,N
+LABL 0 Arial,8,N</a:FontList>
+<a:BrushStyle>6</a:BrushStyle>
+<a:GradientFillMode>65</a:GradientFillMode>
+<a:GradientEndColor>16777215</a:GradientEndColor>
+<c:Object>
+<o:UseCase Ref="o1091"/>
+</c:Object>
+</o:UseCaseSymbol>
+</c:SubSymbols>
+<c:Object>
+<o:Area Ref="o1092"/>
+</c:Object>
+</o:ArchitectureAreaSymbol>
+<o:ActorSymbol Id="o1027">
+<a:CreationDate>1796541246</a:CreationDate>
+<a:ModificationDate>1796542643</a:ModificationDate>
+<a:IconMode>-1</a:IconMode>
+<a:Rect>((35250,8075), (40049,11674))</a:Rect>
+<a:LineColor>16744448</a:LineColor>
+<a:LineWidth>1</a:LineWidth>
+<a:FillColor>12648447</a:FillColor>
+<a:ShadowColor>12632256</a:ShadowColor>
+<a:FontList>STRN 0 Arial,8,N
+DISPNAME 0 Arial,8,N</a:FontList>
+<a:BrushStyle>6</a:BrushStyle>
+<a:GradientFillMode>65</a:GradientFillMode>
+<a:GradientEndColor>16777215</a:GradientEndColor>
+<a:KeepAspect>1</a:KeepAspect>
+<a:KeepCenter>1</a:KeepCenter>
+<c:Object>
+<o:Actor Ref="o1093"/>
+</c:Object>
+</o:ActorSymbol>
+<o:ActorSymbol Id="o1007">
+<a:CreationDate>1796541248</a:CreationDate>
+<a:ModificationDate>1796548838</a:ModificationDate>
+<a:IconMode>-1</a:IconMode>
+<a:Rect>((-33261,-10768), (-28462,-7169))</a:Rect>
+<a:LineColor>16744448</a:LineColor>
+<a:LineWidth>1</a:LineWidth>
+<a:FillColor>12648447</a:FillColor>
+<a:ShadowColor>12632256</a:ShadowColor>
+<a:FontList>STRN 0 Arial,8,N
+DISPNAME 0 Arial,8,N</a:FontList>
+<a:BrushStyle>6</a:BrushStyle>
+<a:GradientFillMode>65</a:GradientFillMode>
+<a:GradientEndColor>16777215</a:GradientEndColor>
+<a:KeepAspect>1</a:KeepAspect>
+<a:KeepCenter>1</a:KeepCenter>
+<c:Object>
+<o:Actor Ref="o1094"/>
+</c:Object>
+</o:ActorSymbol>
+<o:ActorSymbol Id="o1037">
+<a:CreationDate>1796541249</a:CreationDate>
+<a:ModificationDate>1796542646</a:ModificationDate>
+<a:IconMode>-1</a:IconMode>
+<a:Rect>((35000,-12625), (39799,-9026))</a:Rect>
+<a:LineColor>16744448</a:LineColor>
+<a:LineWidth>1</a:LineWidth>
+<a:FillColor>12648447</a:FillColor>
+<a:ShadowColor>12632256</a:ShadowColor>
+<a:FontList>STRN 0 Arial,8,N
+DISPNAME 0 Arial,8,N</a:FontList>
+<a:BrushStyle>6</a:BrushStyle>
+<a:GradientFillMode>65</a:GradientFillMode>
+<a:GradientEndColor>16777215</a:GradientEndColor>
+<a:KeepAspect>1</a:KeepAspect>
+<a:KeepCenter>1</a:KeepCenter>
+<c:Object>
+<o:Actor Ref="o1095"/>
+</c:Object>
+</o:ActorSymbol>
+</c:Symbols>
+</o:UseCaseDiagram>
 </c:UseCaseDiagrams>
 <c:Generalizations>
 <o:Generalization Id="o35">
@@ -2236,132 +3313,116 @@ DISPNAME 0 Arial,8,N</a:FontList>
 <o:UseCase Ref="o68"/>
 </c:Object2>
 </o:Dependency>
-<o:Dependency Id="o64">
-<a:ObjectID>C9C0913C-8719-4FF0-A448-FD56AAA08738</a:ObjectID>
-<a:Name>Dependance_2</a:Name>
-<a:Code>Dependance_2</a:Code>
-<a:CreationDate>1796555882</a:CreationDate>
+<o:Dependency Id="o1071">
+<a:ObjectID>F4B7EE31-E5C3-40B4-8805-8FD5DC30F681</a:ObjectID>
+<a:Name>Dependance_21</a:Name>
+<a:Code>Dependance_21</a:Code>
+<a:CreationDate>1796542220</a:CreationDate>
 <a:Creator>HP</a:Creator>
-<a:ModificationDate>1796556258</a:ModificationDate>
-<a:Modifier>HP</a:Modifier>
-<a:Stereotype>include</a:Stereotype>
-<c:Object1>
-<o:UseCase Ref="o73"/>
-</c:Object1>
-<c:Object2>
-<o:UseCase Ref="o67"/>
-</c:Object2>
-</o:Dependency>
-<o:Dependency Id="o62">
-<a:ObjectID>4CB11539-1D68-4B51-9019-DB31F3DA150F</a:ObjectID>
-<a:Name>Dependance_4</a:Name>
-<a:Code>Dependance_4</a:Code>
-<a:CreationDate>1796555886</a:CreationDate>
-<a:Creator>HP</a:Creator>
-<a:ModificationDate>1796556230</a:ModificationDate>
-<a:Modifier>HP</a:Modifier>
-<a:Stereotype>include</a:Stereotype>
-<c:Object1>
-<o:UseCase Ref="o73"/>
-</c:Object1>
-<c:Object2>
-<o:UseCase Ref="o68"/>
-</c:Object2>
-</o:Dependency>
-<o:Dependency Id="o60">
-<a:ObjectID>AEC346A3-25E2-4E04-BDE0-C7F3E1878566</a:ObjectID>
-<a:Name>Dependance_5</a:Name>
-<a:Code>Dependance_5</a:Code>
-<a:CreationDate>1796555889</a:CreationDate>
-<a:Creator>HP</a:Creator>
-<a:ModificationDate>1796556328</a:ModificationDate>
-<a:Modifier>HP</a:Modifier>
-<a:Stereotype>include</a:Stereotype>
-<c:Object1>
-<o:UseCase Ref="o73"/>
-</c:Object1>
-<c:Object2>
-<o:UseCase Ref="o69"/>
-</c:Object2>
-</o:Dependency>
-<o:Dependency Id="o58">
-<a:ObjectID>C04C2B03-E841-4D15-80F0-CB33819B8ADE</a:ObjectID>
-<a:Name>Dependance_6</a:Name>
-<a:Code>Dependance_6</a:Code>
-<a:CreationDate>1796555892</a:CreationDate>
-<a:Creator>HP</a:Creator>
-<a:ModificationDate>1796556488</a:ModificationDate>
-<a:Modifier>HP</a:Modifier>
-<a:Stereotype>include</a:Stereotype>
-<c:Object1>
-<o:UseCase Ref="o73"/>
-</c:Object1>
-<c:Object2>
-<o:UseCase Ref="o71"/>
-</c:Object2>
-</o:Dependency>
-<o:Dependency Id="o56">
-<a:ObjectID>0F36A0E7-74E3-4132-9F8A-F928F127D07C</a:ObjectID>
-<a:Name>Dependance_7</a:Name>
-<a:Code>Dependance_7</a:Code>
-<a:CreationDate>1796555894</a:CreationDate>
-<a:Creator>HP</a:Creator>
-<a:ModificationDate>1796556498</a:ModificationDate>
-<a:Modifier>HP</a:Modifier>
-<a:Stereotype>include</a:Stereotype>
-<c:Object1>
-<o:UseCase Ref="o73"/>
-</c:Object1>
-<c:Object2>
-<o:UseCase Ref="o75"/>
-</c:Object2>
-</o:Dependency>
-<o:Dependency Id="o54">
-<a:ObjectID>3CF4F914-3A45-41FC-A4D1-EDEA9902EBC6</a:ObjectID>
-<a:Name>Dependance_8</a:Name>
-<a:Code>Dependance_8</a:Code>
-<a:CreationDate>1796603509</a:CreationDate>
-<a:Creator>HP</a:Creator>
-<a:ModificationDate>1796603529</a:ModificationDate>
+<a:ModificationDate>1796543387</a:ModificationDate>
 <a:Modifier>HP</a:Modifier>
 <a:Stereotype>extend</a:Stereotype>
 <c:Object1>
-<o:UseCase Ref="o67"/>
+<o:UseCase Ref="o1073"/>
 </c:Object1>
 <c:Object2>
-<o:UseCase Ref="o77"/>
+<o:UseCase Ref="o1074"/>
 </c:Object2>
 </o:Dependency>
-<o:Dependency Id="o51">
-<a:ObjectID>135F4E65-7533-4B8B-8F55-E9812738F079</a:ObjectID>
-<a:Name>Dependance_9</a:Name>
-<a:Code>Dependance_9</a:Code>
-<a:CreationDate>1796603511</a:CreationDate>
+<o:Dependency Id="o1068">
+<a:ObjectID>9B04FE73-AFED-4F9D-99A3-2D6E3A8C7633</a:ObjectID>
+<a:Name>Dependance_22</a:Name>
+<a:Code>Dependance_22</a:Code>
+<a:CreationDate>1796542222</a:CreationDate>
 <a:Creator>HP</a:Creator>
-<a:ModificationDate>1796603539</a:ModificationDate>
+<a:ModificationDate>1796543397</a:ModificationDate>
 <a:Modifier>HP</a:Modifier>
 <a:Stereotype>extend</a:Stereotype>
 <c:Object1>
-<o:UseCase Ref="o67"/>
+<o:UseCase Ref="o1075"/>
 </c:Object1>
 <c:Object2>
-<o:UseCase Ref="o78"/>
+<o:UseCase Ref="o1079"/>
 </c:Object2>
 </o:Dependency>
-<o:Dependency Id="o48">
-<a:ObjectID>7DAAA2D4-32D5-4020-A56D-152609C05026</a:ObjectID>
-<a:Name>Dependance_10</a:Name>
-<a:Code>Dependance_10</a:Code>
-<a:CreationDate>1796603512</a:CreationDate>
+<o:Dependency Id="o1065">
+<a:ObjectID>3260D700-79D3-4E6B-BE10-C0806852B319</a:ObjectID>
+<a:Name>Dependance_25</a:Name>
+<a:Code>Dependance_25</a:Code>
+<a:CreationDate>1796542828</a:CreationDate>
 <a:Creator>HP</a:Creator>
-<a:ModificationDate>1796603548</a:ModificationDate>
+<a:ModificationDate>1796543124</a:ModificationDate>
 <a:Modifier>HP</a:Modifier>
 <a:Stereotype>extend</a:Stereotype>
 <c:Object1>
-<o:UseCase Ref="o67"/>
+<o:UseCase Ref="o1080"/>
 </c:Object1>
 <c:Object2>
-<o:UseCase Ref="o79"/>
+<o:UseCase Ref="o1084"/>
+</c:Object2>
+</o:Dependency>
+<o:Dependency Id="o1062">
+<a:ObjectID>DC46E002-302D-484A-8223-193B5F99BECB</a:ObjectID>
+<a:Name>Dependance_26</a:Name>
+<a:Code>Dependance_26</a:Code>
+<a:CreationDate>1796542829</a:CreationDate>
+<a:Creator>HP</a:Creator>
+<a:ModificationDate>1796543145</a:ModificationDate>
+<a:Modifier>HP</a:Modifier>
+<a:Stereotype>extend</a:Stereotype>
+<c:Object1>
+<o:UseCase Ref="o1080"/>
+</c:Object1>
+<c:Object2>
+<o:UseCase Ref="o1085"/>
+</c:Object2>
+</o:Dependency>
+<o:Dependency Id="o1059">
+<a:ObjectID>F12DF900-27C4-4262-9160-27F4CF24DBB7</a:ObjectID>
+<a:Name>Dependance_36</a:Name>
+<a:Code>Dependance_36</a:Code>
+<a:CreationDate>1796547449</a:CreationDate>
+<a:Creator>HP</a:Creator>
+<a:ModificationDate>1796547461</a:ModificationDate>
+<a:Modifier>HP</a:Modifier>
+<a:Stereotype>extend</a:Stereotype>
+<c:Object1>
+<o:UseCase Ref="o1080"/>
+</c:Object1>
+<c:Object2>
+<o:UseCase Ref="o1087"/>
+</c:Object2>
+</o:Dependency>
+<o:Dependency Id="o1056">
+<a:ObjectID>F026D7D2-40E6-4E18-B60E-F8B4898E73A7</a:ObjectID>
+<a:Name>Dependance_27</a:Name>
+<a:Code>Dependance_27</a:Code>
+<a:CreationDate>1796607706</a:CreationDate>
+<a:Creator>HP</a:Creator>
+<a:ModificationDate>1796607719</a:ModificationDate>
+<a:Modifier>HP</a:Modifier>
+<a:Stereotype>extend</a:Stereotype>
+<c:Object1>
+<o:UseCase Ref="o1075"/>
+</c:Object1>
+<c:Object2>
+<o:UseCase Ref="o1091"/>
+</c:Object2>
+</o:Dependency>
+<o:Dependency Id="o1053">
+<a:ObjectID>552DAE13-F006-403A-87B7-BDF015E57FD7</a:ObjectID>
+<a:Name>Dependance_28</a:Name>
+<a:Code>Dependance_28</a:Code>
+<a:CreationDate>1796607708</a:CreationDate>
+<a:Creator>HP</a:Creator>
+<a:ModificationDate>1796607730</a:ModificationDate>
+<a:Modifier>HP</a:Modifier>
+<a:Stereotype>extend</a:Stereotype>
+<c:Object1>
+<o:UseCase Ref="o1075"/>
+</c:Object1>
+<c:Object2>
+<o:UseCase Ref="o1089"/>
 </c:Object2>
 </o:Dependency>
 </c:Dependencies>
@@ -2386,11 +3447,38 @@ DISPNAME 0 Arial,8,N</a:FontList>
 </o:Actor>
 <o:Actor Id="o83">
 <a:ObjectID>89382965-5AA2-40E9-BB4D-B861CB9511D5</a:ObjectID>
-<a:Name>Paserelle_payement</a:Name>
-<a:Code>Paserelle_payement</a:Code>
+<a:Name>Passerelle_paiement</a:Name>
+<a:Code>Passerelle_paiement</a:Code>
 <a:CreationDate>1796541059</a:CreationDate>
 <a:Creator>HP</a:Creator>
 <a:ModificationDate>1796541090</a:ModificationDate>
+<a:Modifier>HP</a:Modifier>
+</o:Actor>
+<o:Actor Id="o1093">
+<a:ObjectID>D7A10B30-CE63-4123-84AE-319128D583C7</a:ObjectID>
+<a:Name>Administrateur</a:Name>
+<a:Code>Administrateur</a:Code>
+<a:CreationDate>1796541246</a:CreationDate>
+<a:Creator>HP</a:Creator>
+<a:ModificationDate>1796541302</a:ModificationDate>
+<a:Modifier>HP</a:Modifier>
+</o:Actor>
+<o:Actor Id="o1094">
+<a:ObjectID>4EAB0FED-94ED-40B0-ADE8-57302BC8ED0D</a:ObjectID>
+<a:Name>Vendeur</a:Name>
+<a:Code>Vendeur</a:Code>
+<a:CreationDate>1796541248</a:CreationDate>
+<a:Creator>HP</a:Creator>
+<a:ModificationDate>1796558796</a:ModificationDate>
+<a:Modifier>HP</a:Modifier>
+</o:Actor>
+<o:Actor Id="o1095">
+<a:ObjectID>14C4D97F-7FA6-4ECB-856F-63840BD1FCF5</a:ObjectID>
+<a:Name>Transporteur</a:Name>
+<a:Code>Transporteur</a:Code>
+<a:CreationDate>1796541249</a:CreationDate>
+<a:Creator>HP</a:Creator>
+<a:ModificationDate>1796541540</a:ModificationDate>
 <a:Modifier>HP</a:Modifier>
 </o:Actor>
 </c:Actors>
@@ -2424,8 +3512,8 @@ DISPNAME 0 Arial,8,N</a:FontList>
 </o:UseCase>
 <o:UseCase Id="o70">
 <a:ObjectID>D32D73B3-0313-457C-94B1-3659A984BF56</a:ObjectID>
-<a:Name>s&#39;incrire</a:Name>
-<a:Code>s_incrire</a:Code>
+<a:Name>s&#39;inscrire</a:Name>
+<a:Code>s_inscrire</a:Code>
 <a:CreationDate>1796514908</a:CreationDate>
 <a:Creator>HP</a:Creator>
 <a:ModificationDate>1796556887</a:ModificationDate>
@@ -2460,8 +3548,8 @@ DISPNAME 0 Arial,8,N</a:FontList>
 </o:UseCase>
 <o:UseCase Id="o73">
 <a:ObjectID>55FF3B05-4480-4600-B3CD-42C1CC031C19</a:ObjectID>
-<a:Name>se_connecter</a:Name>
-<a:Code>se_connecter</a:Code>
+<a:Name>s&#39;authentifier</a:Name>
+<a:Code>s_authentifier</a:Code>
 <a:CreationDate>1796515587</a:CreationDate>
 <a:Creator>HP</a:Creator>
 <a:ModificationDate>1796556897</a:ModificationDate>
@@ -2485,31 +3573,175 @@ DISPNAME 0 Arial,8,N</a:FontList>
 <a:ModificationDate>1796599379</a:ModificationDate>
 <a:Modifier>HP</a:Modifier>
 </o:UseCase>
-<o:UseCase Id="o77">
-<a:ObjectID>F2393A8A-EE4C-4F1B-B6F6-6416E496B28B</a:ObjectID>
-<a:Name>ajouter_offre</a:Name>
-<a:Code>ajouter_offre</a:Code>
-<a:CreationDate>1796603346</a:CreationDate>
+<o:UseCase Id="o1072">
+<a:ObjectID>378FDEF6-596D-4B17-94CE-1618C6A24816</a:ObjectID>
+<a:Name>Demande_d&#39;ouverture_boutique_EF-02</a:Name>
+<a:Code>Demande_d_ouverture_boutique_EF_02</a:Code>
+<a:CreationDate>1796541550</a:CreationDate>
 <a:Creator>HP</a:Creator>
-<a:ModificationDate>1796603529</a:ModificationDate>
+<a:ModificationDate>1796543362</a:ModificationDate>
 <a:Modifier>HP</a:Modifier>
 </o:UseCase>
-<o:UseCase Id="o78">
-<a:ObjectID>53111AFB-1EA1-4138-A3EA-4E239E7E9560</a:ObjectID>
-<a:Name>modier_offre</a:Name>
-<a:Code>modier_offre</a:Code>
-<a:CreationDate>1796603347</a:CreationDate>
+<o:UseCase Id="o1073">
+<a:ObjectID>46E6D965-31B7-4F62-9D92-FAABFEBA1E9C</a:ObjectID>
+<a:Name>gerer_produit</a:Name>
+<a:Code>gerer_produit</a:Code>
+<a:CreationDate>1796541551</a:CreationDate>
 <a:Creator>HP</a:Creator>
-<a:ModificationDate>1796603539</a:ModificationDate>
+<a:ModificationDate>1796543397</a:ModificationDate>
 <a:Modifier>HP</a:Modifier>
 </o:UseCase>
-<o:UseCase Id="o79">
-<a:ObjectID>81FCE2C2-465C-4830-9170-B7D942809381</a:ObjectID>
-<a:Name>retirer_offre</a:Name>
-<a:Code>retirer_offre</a:Code>
-<a:CreationDate>1796603348</a:CreationDate>
+<o:UseCase Id="o1074">
+<a:ObjectID>11E0AF2C-CB37-4B86-9455-CED42461AC92</a:ObjectID>
+<a:Name>Ajouter_produit</a:Name>
+<a:Code>Ajouter_produit</a:Code>
+<a:CreationDate>1796541552</a:CreationDate>
 <a:Creator>HP</a:Creator>
-<a:ModificationDate>1796603548</a:ModificationDate>
+<a:ModificationDate>1796543387</a:ModificationDate>
+<a:Modifier>HP</a:Modifier>
+</o:UseCase>
+<o:UseCase Id="o1075">
+<a:ObjectID>21AB3377-22CC-46C8-AFB2-9F384519F611</a:ObjectID>
+<a:Name>gerer_offre</a:Name>
+<a:Code>gerer_offre</a:Code>
+<a:CreationDate>1796541553</a:CreationDate>
+<a:Creator>HP</a:Creator>
+<a:ModificationDate>1796607730</a:ModificationDate>
+<a:Modifier>HP</a:Modifier>
+</o:UseCase>
+<o:UseCase Id="o1076">
+<a:ObjectID>411ADA8D-0683-44FD-BBD6-3BC3157A089E</a:ObjectID>
+<a:Name>creer_expedition</a:Name>
+<a:Code>creer_expedition</a:Code>
+<a:CreationDate>1796541558</a:CreationDate>
+<a:Creator>HP</a:Creator>
+<a:ModificationDate>1796543343</a:ModificationDate>
+<a:Modifier>HP</a:Modifier>
+</o:UseCase>
+<o:UseCase Id="o1077">
+<a:ObjectID>49FA32CB-8236-4648-B060-DAB52778A145</a:ObjectID>
+<a:Name>Traiter_sous_commande</a:Name>
+<a:Code>Traiter_sous_commande</a:Code>
+<a:CreationDate>1796541560</a:CreationDate>
+<a:Creator>HP</a:Creator>
+<a:ModificationDate>1796543354</a:ModificationDate>
+<a:Modifier>HP</a:Modifier>
+</o:UseCase>
+<o:UseCase Id="o1078">
+<a:ObjectID>066C32A0-FCF2-4F20-98B9-0A8EBBE58FF3</a:ObjectID>
+<a:Name>Consulter_relevé</a:Name>
+<a:Code>Consulter_releve</a:Code>
+<a:CreationDate>1796541561</a:CreationDate>
+<a:Creator>HP</a:Creator>
+<a:ModificationDate>1796543292</a:ModificationDate>
+<a:Modifier>HP</a:Modifier>
+</o:UseCase>
+<o:UseCase Id="o1079">
+<a:ObjectID>9D81F3B1-B382-45ED-B6F9-5A88B7732A0F</a:ObjectID>
+<a:Name>Definir_prix</a:Name>
+<a:Code>Definir_prix</a:Code>
+<a:CreationDate>1796541562</a:CreationDate>
+<a:Creator>HP</a:Creator>
+<a:ModificationDate>1796543397</a:ModificationDate>
+<a:Modifier>HP</a:Modifier>
+</o:UseCase>
+<o:UseCase Id="o1080">
+<a:ObjectID>589956B8-5612-49B8-9FDD-4CD577CE9C46</a:ObjectID>
+<a:Name>moderer_boutique</a:Name>
+<a:Code>moderer_boutique</a:Code>
+<a:CreationDate>1796542650</a:CreationDate>
+<a:Creator>HP</a:Creator>
+<a:ModificationDate>1796547461</a:ModificationDate>
+<a:Modifier>HP</a:Modifier>
+</o:UseCase>
+<o:UseCase Id="o1081">
+<a:ObjectID>AAC85EAF-612D-4423-9359-805F00B58960</a:ObjectID>
+<a:Name>Gerer_categorie</a:Name>
+<a:Code>Gerer_categorie</a:Code>
+<a:CreationDate>1796542652</a:CreationDate>
+<a:Creator>HP</a:Creator>
+<a:ModificationDate>1796543185</a:ModificationDate>
+<a:Modifier>HP</a:Modifier>
+</o:UseCase>
+<o:UseCase Id="o1082">
+<a:ObjectID>D90B2447-DCB5-489C-830C-DAB729244933</a:ObjectID>
+<a:Name>Mettre_à_jour_suivi</a:Name>
+<a:Code>Mettre_a_jour_suivi</a:Code>
+<a:CreationDate>1796542654</a:CreationDate>
+<a:Creator>HP</a:Creator>
+<a:ModificationDate>1796542886</a:ModificationDate>
+<a:Modifier>HP</a:Modifier>
+</o:UseCase>
+<o:UseCase Id="o1083">
+<a:ObjectID>64C03D6D-E880-48E8-BD7A-60D694BFF077</a:ObjectID>
+<a:Name>parametrer_commission</a:Name>
+<a:Code>parametrer_commission</a:Code>
+<a:CreationDate>1796542655</a:CreationDate>
+<a:Creator>HP</a:Creator>
+<a:ModificationDate>1796548883</a:ModificationDate>
+<a:Modifier>HP</a:Modifier>
+</o:UseCase>
+<o:UseCase Id="o1084">
+<a:ObjectID>13795D1E-DAAF-4A6C-84CC-B30B77B5C7AF</a:ObjectID>
+<a:Name>valider_demande_d&#39;ouverture_boutique</a:Name>
+<a:Code>valider_demande_d_ouverture_boutique</a:Code>
+<a:CreationDate>1796542788</a:CreationDate>
+<a:Creator>HP</a:Creator>
+<a:ModificationDate>1796547326</a:ModificationDate>
+<a:Modifier>HP</a:Modifier>
+</o:UseCase>
+<o:UseCase Id="o1085">
+<a:ObjectID>67B6390A-8EDE-4518-B69F-98B519B25413</a:ObjectID>
+<a:Name>suspendre_boutique</a:Name>
+<a:Code>suspendre_boutique</a:Code>
+<a:CreationDate>1796542789</a:CreationDate>
+<a:Creator>HP</a:Creator>
+<a:ModificationDate>1796547405</a:ModificationDate>
+<a:Modifier>HP</a:Modifier>
+</o:UseCase>
+<o:UseCase Id="o1087">
+<a:ObjectID>7613C877-B4F3-4B74-9CC4-C829799DFB92</a:ObjectID>
+<a:Name>reactiver_boutique</a:Name>
+<a:Code>reactiver_boutique</a:Code>
+<a:CreationDate>1796547415</a:CreationDate>
+<a:Creator>HP</a:Creator>
+<a:ModificationDate>1796547461</a:ModificationDate>
+<a:Modifier>HP</a:Modifier>
+</o:UseCase>
+<o:UseCase Id="o1088">
+<a:ObjectID>972F2F5E-2518-4708-8729-32049AFE006E</a:ObjectID>
+<a:Name>creer_compte</a:Name>
+<a:Code>creer_compte</a:Code>
+<a:CreationDate>1796554231</a:CreationDate>
+<a:Creator>HP</a:Creator>
+<a:ModificationDate>1796554245</a:ModificationDate>
+<a:Modifier>HP</a:Modifier>
+</o:UseCase>
+<o:UseCase Id="o1089">
+<a:ObjectID>8FF176B9-0A36-4C53-AB65-E070A63C5A74</a:ObjectID>
+<a:Name>activer_offre</a:Name>
+<a:Code>activer_offre</a:Code>
+<a:CreationDate>1796607561</a:CreationDate>
+<a:Creator>HP</a:Creator>
+<a:ModificationDate>1796607730</a:ModificationDate>
+<a:Modifier>HP</a:Modifier>
+</o:UseCase>
+<o:UseCase Id="o1090">
+<a:ObjectID>09F74212-A731-4803-8F7A-E3E0C8A56120</a:ObjectID>
+<a:Name>gerer_stock</a:Name>
+<a:Code>gerer_stock</a:Code>
+<a:CreationDate>1796607561</a:CreationDate>
+<a:Creator>HP</a:Creator>
+<a:ModificationDate>1796607581</a:ModificationDate>
+<a:Modifier>HP</a:Modifier>
+</o:UseCase>
+<o:UseCase Id="o1091">
+<a:ObjectID>8FE03241-FF2D-4DF7-9AF6-A75ED9B6B177</a:ObjectID>
+<a:Name>desactiver_offre</a:Name>
+<a:Code>desactiver_offre</a:Code>
+<a:CreationDate>1796607562</a:CreationDate>
+<a:Creator>HP</a:Creator>
+<a:ModificationDate>1796607719</a:ModificationDate>
 <a:Modifier>HP</a:Modifier>
 </o:UseCase>
 </c:UseCases>
@@ -2679,12 +3911,222 @@ DISPNAME 0 Arial,8,N</a:FontList>
 <o:UseCase Ref="o76"/>
 </c:Object2>
 </o:UseCaseAssociation>
+<o:UseCaseAssociation Id="o1009">
+<a:ObjectID>25ECE857-4ED0-418E-9F4F-E84CE35FAA09</a:ObjectID>
+<a:Name>Association_12</a:Name>
+<a:Code>Association_12</a:Code>
+<a:CreationDate>1796542485</a:CreationDate>
+<a:Creator>HP</a:Creator>
+<a:ModificationDate>1796542485</a:ModificationDate>
+<a:Modifier>HP</a:Modifier>
+<c:Object1>
+<o:UseCase Ref="o1075"/>
+</c:Object1>
+<c:Object2>
+<o:Actor Ref="o1094"/>
+</c:Object2>
+</o:UseCaseAssociation>
+<o:UseCaseAssociation Id="o1012">
+<a:ObjectID>0A0BAF2B-0B63-4727-8E85-6F9DF634B1CF</a:ObjectID>
+<a:Name>Association_13</a:Name>
+<a:Code>Association_13</a:Code>
+<a:CreationDate>1796542487</a:CreationDate>
+<a:Creator>HP</a:Creator>
+<a:ModificationDate>1796542487</a:ModificationDate>
+<a:Modifier>HP</a:Modifier>
+<c:Object1>
+<o:UseCase Ref="o1078"/>
+</c:Object1>
+<c:Object2>
+<o:Actor Ref="o1094"/>
+</c:Object2>
+</o:UseCaseAssociation>
+<o:UseCaseAssociation Id="o1015">
+<a:ObjectID>40C89699-5E7D-4DEB-B57D-958524C44C45</a:ObjectID>
+<a:Name>Association_14</a:Name>
+<a:Code>Association_14</a:Code>
+<a:CreationDate>1796542489</a:CreationDate>
+<a:Creator>HP</a:Creator>
+<a:ModificationDate>1796542489</a:ModificationDate>
+<a:Modifier>HP</a:Modifier>
+<c:Object1>
+<o:UseCase Ref="o1076"/>
+</c:Object1>
+<c:Object2>
+<o:Actor Ref="o1094"/>
+</c:Object2>
+</o:UseCaseAssociation>
+<o:UseCaseAssociation Id="o1018">
+<a:ObjectID>ED7276E4-EF22-41AB-94E3-6F0A8DEFB988</a:ObjectID>
+<a:Name>Association_15</a:Name>
+<a:Code>Association_15</a:Code>
+<a:CreationDate>1796542493</a:CreationDate>
+<a:Creator>HP</a:Creator>
+<a:ModificationDate>1796542493</a:ModificationDate>
+<a:Modifier>HP</a:Modifier>
+<c:Object1>
+<o:UseCase Ref="o1077"/>
+</c:Object1>
+<c:Object2>
+<o:Actor Ref="o1094"/>
+</c:Object2>
+</o:UseCaseAssociation>
+<o:UseCaseAssociation Id="o1021">
+<a:ObjectID>2196CC08-6AE1-4C69-9873-54EAE59B485A</a:ObjectID>
+<a:Name>Association_16</a:Name>
+<a:Code>Association_16</a:Code>
+<a:CreationDate>1796542497</a:CreationDate>
+<a:Creator>HP</a:Creator>
+<a:ModificationDate>1796542497</a:ModificationDate>
+<a:Modifier>HP</a:Modifier>
+<c:Object1>
+<o:UseCase Ref="o1072"/>
+</c:Object1>
+<c:Object2>
+<o:Actor Ref="o1094"/>
+</c:Object2>
+</o:UseCaseAssociation>
+<o:UseCaseAssociation Id="o1024">
+<a:ObjectID>31CAD603-A0DD-4E5C-BB51-CBB6F877E4FD</a:ObjectID>
+<a:Name>Association_17</a:Name>
+<a:Code>Association_17</a:Code>
+<a:CreationDate>1796542504</a:CreationDate>
+<a:Creator>HP</a:Creator>
+<a:ModificationDate>1796542504</a:ModificationDate>
+<a:Modifier>HP</a:Modifier>
+<c:Object1>
+<o:Actor Ref="o1094"/>
+</c:Object1>
+<c:Object2>
+<o:UseCase Ref="o1073"/>
+</c:Object2>
+</o:UseCaseAssociation>
+<o:UseCaseAssociation Id="o1028">
+<a:ObjectID>9C9FE1BF-D6B9-4C34-8E21-89016013F822</a:ObjectID>
+<a:Name>Association_18</a:Name>
+<a:Code>Association_18</a:Code>
+<a:CreationDate>1796542897</a:CreationDate>
+<a:Creator>HP</a:Creator>
+<a:ModificationDate>1796542897</a:ModificationDate>
+<a:Modifier>HP</a:Modifier>
+<c:Object1>
+<o:Actor Ref="o1093"/>
+</c:Object1>
+<c:Object2>
+<o:UseCase Ref="o1080"/>
+</c:Object2>
+</o:UseCaseAssociation>
+<o:UseCaseAssociation Id="o1031">
+<a:ObjectID>1C703275-48DE-406C-B3F9-BD9D81C3D894</a:ObjectID>
+<a:Name>Association_19</a:Name>
+<a:Code>Association_19</a:Code>
+<a:CreationDate>1796542899</a:CreationDate>
+<a:Creator>HP</a:Creator>
+<a:ModificationDate>1796542899</a:ModificationDate>
+<a:Modifier>HP</a:Modifier>
+<c:Object1>
+<o:Actor Ref="o1093"/>
+</c:Object1>
+<c:Object2>
+<o:UseCase Ref="o1081"/>
+</c:Object2>
+</o:UseCaseAssociation>
+<o:UseCaseAssociation Id="o1034">
+<a:ObjectID>4312016A-6649-4B87-84EE-F4373236DA1A</a:ObjectID>
+<a:Name>Association_20</a:Name>
+<a:Code>Association_20</a:Code>
+<a:CreationDate>1796542900</a:CreationDate>
+<a:Creator>HP</a:Creator>
+<a:ModificationDate>1796542900</a:ModificationDate>
+<a:Modifier>HP</a:Modifier>
+<c:Object1>
+<o:Actor Ref="o1093"/>
+</c:Object1>
+<c:Object2>
+<o:UseCase Ref="o1083"/>
+</c:Object2>
+</o:UseCaseAssociation>
+<o:UseCaseAssociation Id="o1038">
+<a:ObjectID>04DCFE38-F54B-4FBE-B261-1956FAB65150</a:ObjectID>
+<a:Name>Association_21</a:Name>
+<a:Code>Association_21</a:Code>
+<a:CreationDate>1796542903</a:CreationDate>
+<a:Creator>HP</a:Creator>
+<a:ModificationDate>1796542903</a:ModificationDate>
+<a:Modifier>HP</a:Modifier>
+<c:Object1>
+<o:Actor Ref="o1095"/>
+</c:Object1>
+<c:Object2>
+<o:UseCase Ref="o1082"/>
+</c:Object2>
+</o:UseCaseAssociation>
+<o:UseCaseAssociation Id="o1041">
+<a:ObjectID>6DD8C1F8-291F-48A8-A9CE-4B227B7AB8A2</a:ObjectID>
+<a:Name>Association_22</a:Name>
+<a:Code>Association_22</a:Code>
+<a:CreationDate>1796558832</a:CreationDate>
+<a:Creator>HP</a:Creator>
+<a:ModificationDate>1796558832</a:ModificationDate>
+<a:Modifier>HP</a:Modifier>
+<c:Object1>
+<o:UseCase Ref="o1088"/>
+</c:Object1>
+<c:Object2>
+<o:Actor Ref="o1094"/>
+</c:Object2>
+</o:UseCaseAssociation>
+<o:UseCaseAssociation Id="o1044">
+<a:ObjectID>FAA5DD31-8E30-4119-A6E2-0C28D4F654E7</a:ObjectID>
+<a:Name>Association_23</a:Name>
+<a:Code>Association_23</a:Code>
+<a:CreationDate>1796559002</a:CreationDate>
+<a:Creator>HP</a:Creator>
+<a:ModificationDate>1796559002</a:ModificationDate>
+<a:Modifier>HP</a:Modifier>
+<c:Object1>
+<o:Actor Ref="o1093"/>
+</c:Object1>
+<c:Object2>
+<o:UseCase Ref="o73"/>
+</c:Object2>
+</o:UseCaseAssociation>
+<o:UseCaseAssociation Id="o1046">
+<a:ObjectID>6D520CE9-8B53-44D5-B5C4-1A5FF9139F0C</a:ObjectID>
+<a:Name>Association_24</a:Name>
+<a:Code>Association_24</a:Code>
+<a:CreationDate>1796577567</a:CreationDate>
+<a:Creator>HP</a:Creator>
+<a:ModificationDate>1796577567</a:ModificationDate>
+<a:Modifier>HP</a:Modifier>
+<c:Object1>
+<o:UseCase Ref="o73"/>
+</c:Object1>
+<c:Object2>
+<o:Actor Ref="o1094"/>
+</c:Object2>
+</o:UseCaseAssociation>
+<o:UseCaseAssociation Id="o1049">
+<a:ObjectID>1EFEF992-DC32-4823-A57F-B7A743717DE7</a:ObjectID>
+<a:Name>Association_25</a:Name>
+<a:Code>Association_25</a:Code>
+<a:CreationDate>1796607692</a:CreationDate>
+<a:Creator>HP</a:Creator>
+<a:ModificationDate>1796607692</a:ModificationDate>
+<a:Modifier>HP</a:Modifier>
+<c:Object1>
+<o:UseCase Ref="o1090"/>
+</c:Object1>
+<c:Object2>
+<o:Actor Ref="o1094"/>
+</c:Object2>
+</o:UseCaseAssociation>
 </c:UseCaseAssociations>
 <c:ArchitectureAreas>
 <o:Area Id="o80">
 <a:ObjectID>69111F7F-29C5-4E6C-87EC-BEB646FB0E9A</a:ObjectID>
-<a:Name>Marché_multi-utilisateur</a:Name>
-<a:Code>Marche_multi_utilisateur</a:Code>
+<a:Name>Place de marché - espace client</a:Name>
+<a:Code>place_de_marche_espace_client</a:Code>
 <a:CreationDate>1796514404</a:CreationDate>
 <a:Creator>HP</a:Creator>
 <a:ModificationDate>1796603512</a:ModificationDate>
@@ -2700,18 +4142,44 @@ DISPNAME 0 Arial,8,N</a:FontList>
 <o:UseCase Ref="o74"/>
 <o:UseCase Ref="o75"/>
 <o:Dependency Ref="o66"/>
-<o:Dependency Ref="o64"/>
-<o:Dependency Ref="o62"/>
-<o:Dependency Ref="o60"/>
-<o:Dependency Ref="o58"/>
-<o:Dependency Ref="o56"/>
 <o:UseCase Ref="o76"/>
-<o:UseCase Ref="o77"/>
-<o:UseCase Ref="o78"/>
-<o:UseCase Ref="o79"/>
-<o:Dependency Ref="o54"/>
-<o:Dependency Ref="o51"/>
-<o:Dependency Ref="o48"/>
+</c:AttachedObjects>
+</o:Area>
+<o:Area Id="o1092">
+<a:ObjectID>75ACDBF6-D7F9-463C-80D8-82E6A503DD48</a:ObjectID>
+<a:Name>Place de marché - espace vendeur et administration</a:Name>
+<a:Code>place_de_marche_espace_vendeur_admin</a:Code>
+<a:CreationDate>1796541203</a:CreationDate>
+<a:Creator>HP</a:Creator>
+<a:ModificationDate>1796607708</a:ModificationDate>
+<a:Modifier>HP</a:Modifier>
+<c:AttachedObjects>
+<o:UseCase Ref="o1072"/>
+<o:UseCase Ref="o1073"/>
+<o:UseCase Ref="o1074"/>
+<o:UseCase Ref="o1075"/>
+<o:UseCase Ref="o1076"/>
+<o:UseCase Ref="o1077"/>
+<o:UseCase Ref="o1078"/>
+<o:UseCase Ref="o1079"/>
+<o:Dependency Ref="o1071"/>
+<o:Dependency Ref="o1068"/>
+<o:UseCase Ref="o1080"/>
+<o:UseCase Ref="o1081"/>
+<o:UseCase Ref="o1082"/>
+<o:UseCase Ref="o1083"/>
+<o:UseCase Ref="o1084"/>
+<o:UseCase Ref="o1085"/>
+<o:Dependency Ref="o1065"/>
+<o:Dependency Ref="o1062"/>
+<o:UseCase Ref="o1087"/>
+<o:Dependency Ref="o1059"/>
+<o:UseCase Ref="o1088"/>
+<o:UseCase Ref="o1089"/>
+<o:UseCase Ref="o1090"/>
+<o:UseCase Ref="o1091"/>
+<o:Dependency Ref="o1056"/>
+<o:Dependency Ref="o1053"/>
 </c:AttachedObjects>
 </o:Area>
 </c:ArchitectureAreas>
