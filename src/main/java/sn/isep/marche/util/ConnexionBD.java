@@ -9,22 +9,22 @@ public class ConnexionBD {
     public static Connection getConnection() throws SQLException {
 // creation d'un objet properties et récupération du fichier depuis les ressources du projet
         Properties props = new Properties();
-        try (InputStream input = ConnexionBD.class.getResourceAsStream("/db.properties")) {
+        try (InputStream input = ConnexionBD.class.getResourceAsStream("/config.properties")) {
 
             if (input == null) {
-                throw new IllegalStateException("Fichier db.properties introuvable !");
+                throw new IllegalStateException("Fichier config.properties introuvable !");
             }
 
             props.load(input);
 
         } catch (IOException e) {
-            throw new IllegalStateException("Erreur de lecture du fichier db.properties", e);
+            throw new IllegalStateException("Erreur de lecture du fichier config.properties", e);
         }
 
         // Récupération des infos neccessaire à la connexion
-        String url = props.getProperty("db.url");
-        String utilisateur = props.getProperty("db.username");
-        String motDePasse = props.getProperty("db.password");
+        String url = props.getProperty("config.url");
+        String utilisateur = props.getProperty("config.username");
+        String motDePasse = props.getProperty("config.password");
 
         // Établissement de la connexion
         return DriverManager.getConnection(url, utilisateur, motDePasse);
