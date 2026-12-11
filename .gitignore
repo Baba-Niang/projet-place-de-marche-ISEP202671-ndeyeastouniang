@@ -9,3 +9,4 @@ src/main/resources/config.properties
 .idea/
 *.iml
 .github/modernize/
+*.boo
