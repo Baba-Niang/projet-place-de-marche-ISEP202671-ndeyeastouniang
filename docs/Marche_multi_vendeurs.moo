@@ -980,7 +980,7 @@ IndxFKName=%REFR%_FK
 IndxThreshold=
 ColnFKName=%.3:PARENT%_%COLUMN%
 ColnFKNameUse=No</a:ModelOptionsText>
-<a:RepositoryFilename>C:\Users\HP\Desktop\COUR_UML\TD_GROUPE1\Marche_multi_vendeurs_corrige_v3.moo</a:RepositoryFilename>
+<a:RepositoryFilename>C:\Users\HP\Desktop\marche_multi-utilisateur\projet-place-de-marche-ISEP202671-ndeyeastouniang\docs\Marche_multi_vendeurs.moo</a:RepositoryFilename>
 <c:ObjectLanguage>
 <o:Shortcut Id="o3">
 <a:ObjectID>F0617D5B-57C1-4122-9CA4-9477BF4B643D</a:ObjectID>
@@ -1589,9 +1589,9 @@ Shadow=0</a:DisplayPreferences>
 </o:PolylineSymbol>
 <o:PolylineSymbol Id="o8">
 <a:CreationDate>1796609724</a:CreationDate>
-<a:ModificationDate>1796609724</a:ModificationDate>
-<a:Rect>((45350,29000), (60250,29800))</a:Rect>
-<a:ListOfPoints>((45750,29400),(59850,29400))</a:ListOfPoints>
+<a:ModificationDate>1797009482</a:ModificationDate>
+<a:Rect>((50761,34197), (65661,34997))</a:Rect>
+<a:ListOfPoints>((51161,34597),(65261,34597))</a:ListOfPoints>
 <a:TextStyle>4130</a:TextStyle>
 <a:ArrowStyle>0</a:ArrowStyle>
 <a:LineColor>16711680</a:LineColor>
@@ -1739,7 +1739,7 @@ SOURCE 0 Arial,8,N</a:FontList>
 <o:AssociationSymbol Id="o27">
 <a:CreationDate>1796607273</a:CreationDate>
 <a:ModificationDate>1796607273</a:ModificationDate>
-<a:Rect>((27077,13192), (33563,15091))</a:Rect>
+<a:Rect>((27077,12840), (33563,14850))</a:Rect>
 <a:ListOfPoints>((27477,14150),(33163,14150))</a:ListOfPoints>
 <a:CornerStyle>1</a:CornerStyle>
 <a:ArrowStyle>8</a:ArrowStyle>
@@ -1929,9 +1929,9 @@ SOURCE 0 Arial,8,N</a:FontList>
 </o:AssociationSymbol>
 <o:AssociationSymbol Id="o53">
 <a:CreationDate>1796646598</a:CreationDate>
-<a:ModificationDate>1796646598</a:ModificationDate>
-<a:Rect>((42803,23701), (44703,25901))</a:Rect>
-<a:ListOfPoints>((43753,25501),(43753,24175))</a:ListOfPoints>
+<a:ModificationDate>1797009488</a:ModificationDate>
+<a:Rect>((39353,23775), (42453,31027))</a:Rect>
+<a:ListOfPoints>((40553,30627),(40553,24175))</a:ListOfPoints>
 <a:CornerStyle>1</a:CornerStyle>
 <a:ArrowStyle>3592</a:ArrowStyle>
 <a:LineColor>16744448</a:LineColor>
@@ -1951,7 +1951,7 @@ SOURCE 0 Arial,8,N</a:FontList>
 <o:AssociationSymbol Id="o56">
 <a:CreationDate>1796706555</a:CreationDate>
 <a:ModificationDate>1796735685</a:ModificationDate>
-<a:Rect>((-24070,-41397), (54282,15768))</a:Rect>
+<a:Rect>((-24070,-41397), (54282,15254))</a:Rect>
 <a:ListOfPoints>((39562,14854),(53882,14854),(53882,-40697),(-23670,-40697))</a:ListOfPoints>
 <a:CornerStyle>1</a:CornerStyle>
 <a:ArrowStyle>8</a:ArrowStyle>
@@ -1973,8 +1973,8 @@ SOURCE 0 Arial,8,N</a:FontList>
 <o:AssociationSymbol Id="o58">
 <a:CreationDate>1796706704</a:CreationDate>
 <a:ModificationDate>1796735779</a:ModificationDate>
-<a:Rect>((-53057,-22365), (18982,9052))</a:Rect>
-<a:ListOfPoints>((17857,8652),(17857,4551),(-51232,4551),(-51232,-21965))</a:ListOfPoints>
+<a:Rect>((-42889,-24280), (25468,9052))</a:Rect>
+<a:ListOfPoints>((24268,8652),(24268,-23580),(-42489,-23580))</a:ListOfPoints>
 <a:CornerStyle>1</a:CornerStyle>
 <a:ArrowStyle>8</a:ArrowStyle>
 <a:LineColor>16744448</a:LineColor>
@@ -1995,7 +1995,7 @@ SOURCE 0 Arial,8,N</a:FontList>
 <o:AssociationSymbol Id="o60">
 <a:CreationDate>1796706828</a:CreationDate>
 <a:ModificationDate>1796734220</a:ModificationDate>
-<a:Rect>((-47100,1066), (-30100,12626))</a:Rect>
+<a:Rect>((-47100,1066), (-30100,12211))</a:Rect>
 <a:ListOfPoints>((-46700,11712),(-30800,11712),(-30800,1466))</a:ListOfPoints>
 <a:CornerStyle>1</a:CornerStyle>
 <a:ArrowStyle>8</a:ArrowStyle>
@@ -2080,7 +2080,7 @@ SOURCE 0 Arial,8,N</a:FontList>
 <o:AssociationSymbol Id="o72">
 <a:CreationDate>1796713990</a:CreationDate>
 <a:ModificationDate>1796716727</a:ModificationDate>
-<a:Rect>((-10117,36983), (20431,42092))</a:Rect>
+<a:Rect>((-10117,36785), (20431,41894))</a:Rect>
 <a:ListOfPoints>((-9717,41158),(3725,41158),(3725,37948),(20031,37948))</a:ListOfPoints>
 <a:CornerStyle>1</a:CornerStyle>
 <a:ArrowStyle>8</a:ArrowStyle>
@@ -2124,7 +2124,7 @@ SOURCE 0 Arial,8,N</a:FontList>
 <o:AssociationSymbol Id="o78">
 <a:CreationDate>1796732453</a:CreationDate>
 <a:ModificationDate>1796732453</a:ModificationDate>
-<a:Rect>((23471,41827), (29955,47161))</a:Rect>
+<a:Rect>((23471,41827), (29955,47039))</a:Rect>
 <a:ListOfPoints>((25296,43010),(25296,45793),(29255,45793),(29255,42227))</a:ListOfPoints>
 <a:CornerStyle>1</a:CornerStyle>
 <a:ArrowStyle>3336</a:ArrowStyle>
@@ -2527,9 +2527,9 @@ LABL 0 Arial,8,N</a:FontList>
 </o:ClassSymbol>
 <o:ClassSymbol Id="o54">
 <a:CreationDate>1796609262</a:CreationDate>
-<a:ModificationDate>1796609486</a:ModificationDate>
+<a:ModificationDate>1797009488</a:ModificationDate>
 <a:IconMode>-1</a:IconMode>
-<a:Rect>((36642,25501), (50958,33049))</a:Rect>
+<a:Rect>((37495,30627), (51811,38175))</a:Rect>
 <a:LineColor>16744448</a:LineColor>
 <a:FillColor>16770222</a:FillColor>
 <a:ShadowColor>12632256</a:ShadowColor>
@@ -2550,9 +2550,9 @@ LABL 0 Arial,8,N</a:FontList>
 </o:ClassSymbol>
 <o:ClassSymbol Id="o115">
 <a:CreationDate>1796609539</a:CreationDate>
-<a:ModificationDate>1796609539</a:ModificationDate>
+<a:ModificationDate>1797009479</a:ModificationDate>
 <a:IconMode>-1</a:IconMode>
-<a:Rect>((54353,25252), (62849,32800))</a:Rect>
+<a:Rect>((64106,31589), (72602,39137))</a:Rect>
 <a:LineColor>16744448</a:LineColor>
 <a:FillColor>16770222</a:FillColor>
 <a:ShadowColor>12632256</a:ShadowColor>
@@ -3183,9 +3183,9 @@ LABL 0 Arial,8,N</a:FontList>
 </o:ClassSymbol>
 <o:ClassSymbol Id="o150">
 <a:CreationDate>1796746000</a:CreationDate>
-<a:ModificationDate>1796746000</a:ModificationDate>
+<a:ModificationDate>1797009471</a:ModificationDate>
 <a:IconMode>-1</a:IconMode>
-<a:Rect>((36000,36500), (48800,41300))</a:Rect>
+<a:Rect>((39916,40416), (52716,45216))</a:Rect>
 <a:AutoAdjustToText>0</a:AutoAdjustToText>
 <a:LineColor>16744448</a:LineColor>
 <a:FillColor>16770222</a:FillColor>
