@@ -1,6 +1,6 @@
 package sn.isep.marche.modele;
 
-public enum StatusPaiement {
+public enum StatutPaiement {
     EN_ATTENTE,
     REUISSI,
     ECHOUE,
