@@ -12,6 +12,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import sn.isep.marche.dao.LigneCommandeDao;
+import sn.isep.marche.dao.LigneReleve;
 import sn.isep.marche.modele.LigneCommande;
 
 public class LigneCommandeDaoJdbc implements LigneCommandeDao {
@@ -86,6 +87,50 @@ public class LigneCommandeDaoJdbc implements LigneCommandeDao {
                 return new BigDecimal[] {
                     rs.getBigDecimal("brut"), rs.getBigDecimal("commissions"), rs.getBigDecimal("net")
                 };
+            }
+        }
+    }
+
+    /** Partie commune : lignes vendues (commande payée ou livrée, sous-commande non annulée). */
+    private static final String VENDUES =
+            "FROM ligne_commande lc "
+          + "JOIN sous_commande sc ON sc.id = lc.sous_commande_id "
+          + "JOIN commande c       ON c.id = sc.commande_id "
+          + "WHERE c.statut IN ('PAYEE', 'LIVREE') AND sc.statut <> 'ANNULEE' "
+          + "  AND DATE(c.date_creation) BETWEEN ? AND ? ";
+
+    @Override
+    public List<LigneReleve> lignesBoutique(Connection cnx, Long boutiqueId, LocalDate debut, LocalDate fin)
+            throws SQLException {
+        String sql = "SELECT c.numero, c.date_creation, p.nom AS produit, lc.quantite, lc.sous_total, "
+                   + "lc.montant_commission, lc.montant_net "
+                   + VENDUES.replace("FROM ligne_commande lc ",
+                        "FROM ligne_commande lc JOIN offre o ON o.id = lc.offre_id JOIN produit p ON p.id = o.produit_id ")
+                   + "AND sc.boutique_id = ? ORDER BY c.date_creation, lc.id";
+        List<LigneReleve> liste = new ArrayList<>();
+        try (PreparedStatement ps = cnx.prepareStatement(sql)) {
+            ps.setDate(1, Date.valueOf(debut));
+            ps.setDate(2, Date.valueOf(fin));
+            ps.setLong(3, boutiqueId);
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    liste.add(new LigneReleve(rs.getString("numero"), Outils.date(rs, "date_creation"),
+                            rs.getString("produit"), rs.getInt("quantite"), rs.getBigDecimal("sous_total"),
+                            rs.getBigDecimal("montant_commission"), rs.getBigDecimal("montant_net")));
+                }
+            }
+        }
+        return liste;
+    }
+
+    @Override
+    public BigDecimal commissionsPlateforme(Connection cnx, LocalDate debut, LocalDate fin) throws SQLException {
+        try (PreparedStatement ps = cnx.prepareStatement("SELECT COALESCE(SUM(lc.montant_commission), 0) " + VENDUES)) {
+            ps.setDate(1, Date.valueOf(debut));
+            ps.setDate(2, Date.valueOf(fin));
+            try (ResultSet rs = ps.executeQuery()) {
+                rs.next();
+                return rs.getBigDecimal(1);
             }
         }
     }

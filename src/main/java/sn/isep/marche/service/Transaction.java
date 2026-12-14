@@ -27,14 +27,15 @@ final class Transaction {
     }
 
     static <T> T executer(Travail<T> travail) {
+        // close() automatique à la fin du try : la connexion retourne au pool
         try (Connection cnx = ConnexionBD.getConnection()) {
-            cnx.setAutoCommit(false);                 // début de la transaction
+            cnx.setAutoCommit(false);               // début de la transaction
             try {
                 T resultat = travail.faire(cnx);
-                cnx.commit();                         // tout est validé d'un coup
+                cnx.commit();                       // tout est validé d'un coup
                 return resultat;
             } catch (SQLException | RuntimeException e) {
-                cnx.rollback();                       // on annule tout
+                cnx.rollback();                     // on annule tout
                 throw e;
             }
         } catch (SQLException e) {

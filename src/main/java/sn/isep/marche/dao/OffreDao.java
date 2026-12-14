@@ -3,7 +3,9 @@ package sn.isep.marche.dao;
 import java.math.BigDecimal;
 import java.sql.Connection;
 import java.sql.SQLException;
+import java.util.Collection;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import sn.isep.marche.modele.EtatOffre;
 import sn.isep.marche.modele.Offre;
@@ -21,6 +23,18 @@ public interface OffreDao {
 
     /** Offres visibles au catalogue : actives, boutique VALIDEE ; motCle peut être null. */
     List<OffreVue> rechercher(Connection cnx, String motCle, int page, int taillePage) throws SQLException;
+
+    /** Offres visibles d'un produit (fiche produit : « vendu par 3 vendeurs »). */
+    List<OffreVue> listerParProduit(Connection cnx, Long produitId) throws SQLException;
+
+    /** Nom du produit de chaque offre, en UNE requête (factures, bons de préparation). */
+    Map<Long, String> nomsProduits(Connection cnx, Collection<Long> offreIds) throws SQLException;
+
+    /** Pagination par curseur (keyset) : les offres d'id > dernierId. */
+    List<OffreVue> listerApres(Connection cnx, long dernierId, int taille) throws SQLException;
+
+    /** Pagination classique LIMIT/OFFSET, pour comparer avec le curseur. */
+    List<OffreVue> listerPage(Connection cnx, int offset, int taille) throws SQLException;
 
     void changerActif(Connection cnx, Long id, boolean actif) throws SQLException;
 

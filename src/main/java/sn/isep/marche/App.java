@@ -1,20 +1,48 @@
 package sn.isep.marche;
 
+import java.util.concurrent.Executors;
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.TimeUnit;
 import javafx.application.Application;
 import javafx.scene.Scene;
-import javafx.scene.control.Label;
-import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
+import sn.isep.marche.ui.Fenetre;
+import sn.isep.marche.ui.Services;
+import sn.isep.marche.util.ConnexionBD;
 
 public class App extends Application {
 
+    /** Tâche de fond : toutes les minutes, les commandes non payées depuis 15 min expirent (RG-06). */
+    private final ScheduledExecutorService minuterie = Executors.newSingleThreadScheduledExecutor(r -> {
+        Thread t = new Thread(r, "expiration-commandes");
+        t.setDaemon(true);
+        return t;
+    });
+
     @Override
     public void start(Stage stage) {
-        Label message = new Label("Place de marché : le projet démarre !");
-        Scene scene = new Scene(new StackPane(message), 500, 300); // contenu, largeur, hauteur
+        Fenetre fenetre = new Fenetre();
+        Scene scene = new Scene(fenetre.getRacine(), 1200, 760);
+        scene.getStylesheets().add(getClass().getResource("/style.css").toExternalForm());
         stage.setTitle("Place de marché multi-vendeurs");
         stage.setScene(scene);
+        stage.setMinWidth(1000);
+        stage.setMinHeight(650);
         stage.show();
+
+        minuterie.scheduleAtFixedRate(() -> {
+            try {
+                Services.COMMANDES.expirerCommandesEnRetard();
+            } catch (RuntimeException e) {
+                System.err.println("Expiration des commandes : " + e.getMessage());
+            }
+        }, 1, 1, TimeUnit.MINUTES);
+    }
+
+    @Override
+    public void stop() {
+        minuterie.shutdownNow();
+        ConnexionBD.fermerPool();
     }
 
     public static void main(String[] args) {

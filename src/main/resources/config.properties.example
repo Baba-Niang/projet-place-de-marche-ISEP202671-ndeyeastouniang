@@ -1,0 +1,10 @@
+# Copier ce fichier en config.properties et mettre votre mot de passe MySQL.
+db.url=jdbc:mysql://localhost:3306/marche
+db.user=root
+db.password=VOTRE_MOT_DE_PASSE
+
+# Pool de connexions : nombre de connexions ouvertes au démarrage
+pool.taille=10
+# true = pool et cache activés (mettre false pour mesurer « sans optimisation »)
+pool.actif=true
+cache.actif=true

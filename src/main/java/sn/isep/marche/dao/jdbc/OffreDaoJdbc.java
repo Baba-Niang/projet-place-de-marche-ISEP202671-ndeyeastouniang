@@ -7,6 +7,10 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 import java.util.ArrayList;
+import java.util.Collection;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.List;
 import java.util.Optional;
 import sn.isep.marche.dao.OffreDao;
@@ -88,6 +92,59 @@ public class OffreDaoJdbc implements OffreDao {
             }
             ps.setInt(i++, taillePage);
             ps.setInt(i, (page - 1) * taillePage);      // page 1 -> on saute 0 ligne
+            return lireVues(ps);
+        }
+    }
+
+    @Override
+    public List<OffreVue> listerParProduit(Connection cnx, Long produitId) throws SQLException {
+        String sql = SELECT_VUE + "WHERE o.produit_id = ? AND o.actif = TRUE AND b.statut = 'VALIDEE' ORDER BY o.prix";
+        try (PreparedStatement ps = cnx.prepareStatement(sql)) {
+            ps.setLong(1, produitId);
+            return lireVues(ps);
+        }
+    }
+
+    @Override
+    public Map<Long, String> nomsProduits(Connection cnx, Collection<Long> offreIds) throws SQLException {
+        Map<Long, String> noms = new HashMap<>();
+        if (offreIds.isEmpty()) {
+            return noms;
+        }
+        String points = String.join(",", Collections.nCopies(offreIds.size(), "?"));
+        String sql = "SELECT o.id, p.nom FROM offre o JOIN produit p ON p.id = o.produit_id WHERE o.id IN (" + points + ")";
+        try (PreparedStatement ps = cnx.prepareStatement(sql)) {
+            int i = 1;
+            for (Long id : offreIds) {
+                ps.setLong(i++, id);
+            }
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    noms.put(rs.getLong("id"), rs.getString("nom"));
+                }
+            }
+        }
+        return noms;
+    }
+
+    @Override
+    public List<OffreVue> listerApres(Connection cnx, long dernierId, int taille) throws SQLException {
+        // Keyset : MySQL saute directement à l'id grâce à la clé primaire (aucune ligne lue pour rien)
+        String sql = SELECT_VUE + "WHERE o.id > ? ORDER BY o.id LIMIT ?";
+        try (PreparedStatement ps = cnx.prepareStatement(sql)) {
+            ps.setLong(1, dernierId);
+            ps.setInt(2, taille);
+            return lireVues(ps);
+        }
+    }
+
+    @Override
+    public List<OffreVue> listerPage(Connection cnx, int offset, int taille) throws SQLException {
+        // OFFSET : MySQL lit puis jette les « offset » premières lignes (lent sur les dernières pages)
+        String sql = SELECT_VUE + "ORDER BY o.id LIMIT ? OFFSET ?";
+        try (PreparedStatement ps = cnx.prepareStatement(sql)) {
+            ps.setInt(1, taille);
+            ps.setInt(2, offset);
             return lireVues(ps);
         }
     }

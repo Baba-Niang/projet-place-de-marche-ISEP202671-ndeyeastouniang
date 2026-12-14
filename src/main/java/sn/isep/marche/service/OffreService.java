@@ -60,6 +60,7 @@ public class OffreService {
             if (stockInitial > 0) {
                 mouvementDao.enregistrer(cnx, o.getId(), TypeMouvement.ENTREE, stockInitial, "Stock initial");
             }
+            CacheCatalogue.offresModifiees();
             return o;
         });
     }
@@ -105,6 +106,7 @@ public class OffreService {
                 throw new ServiceException("Boutique non validée : impossible d'activer l'offre.");
             }
             offreDao.changerActif(cnx, offreId, actif);
+            CacheCatalogue.offresModifiees();
             return null;
         });
     }
@@ -118,6 +120,7 @@ public class OffreService {
         Transaction.executer(cnx -> {
             offreDuVendeur(cnx, vendeur, offreId);
             offreDao.changerPrix(cnx, offreId, prix);
+            CacheCatalogue.offresModifiees();
             return null;
         });
     }

@@ -2,6 +2,8 @@ package sn.isep.marche.service;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.util.List;
+import sn.isep.marche.dao.LigneReleve;
 import sn.isep.marche.dao.BoutiqueDao;
 import sn.isep.marche.dao.LigneCommandeDao;
 import sn.isep.marche.dao.jdbc.BoutiqueDaoJdbc;
@@ -40,6 +42,24 @@ public class ReleveService {
             BigDecimal[] t = ligneDao.totauxBoutique(cnx, boutiqueId, debut, fin);
             return new Releve(boutiqueId, debut, fin, t[0], t[1], t[2]);
         });
+    }
+
+    /** Le détail ligne par ligne, pour le relevé imprimé. */
+    public List<LigneReleve> lignesDeMonReleve(Utilisateur vendeur, LocalDate debut, LocalDate fin) {
+        Controle.exigerRole(vendeur, "VENDEUR");
+        verifierPeriode(debut, fin);
+        return Transaction.executer(cnx -> {
+            Boutique b = boutiqueDao.trouverParVendeur(cnx, vendeur.getId())
+                    .orElseThrow(() -> new ServiceException("Vous n'avez pas de boutique."));
+            return ligneDao.lignesBoutique(cnx, b.getId(), debut, fin);
+        });
+    }
+
+    /** EF-31 : commissions perçues par la plateforme (tableau de bord admin). */
+    public BigDecimal commissionsPlateforme(Utilisateur admin, LocalDate debut, LocalDate fin) {
+        Controle.exigerRole(admin, "ADMIN");
+        verifierPeriode(debut, fin);
+        return Transaction.executer(cnx -> ligneDao.commissionsPlateforme(cnx, debut, fin));
     }
 
     private void verifierPeriode(LocalDate debut, LocalDate fin) {

@@ -1,0 +1,20 @@
+
+# 14/12/2026 23:43
+=== Résultats « avant » — 100 threads, 300 s ===
+Opération                 Nombre   Moy. ms    p50 ms    p95 ms    Max ms  Erreurs
+Recherche à facettes        1011   21455,8   13868,3   66510,5  147711,7        0
+Fiche produit                255   12016,0    2172,4   49392,8  134470,5        0
+Passage de commande          143   40786,1   23146,9  145162,3  240604,2        0
+Débit : 4,7 opérations/s · Taux d'erreur : 0,00 % · Refus métier (stock épuisé) : 1
+Survente (stock négatif) : 0 cas
+Dernière page de 50004 offres : LIMIT/OFFSET 508,0 ms · curseur (keyset) 2,1 ms
+
+# 14/12/2026 23:50
+=== Résultats « apres » — 100 threads, 300 s ===
+Opération                 Nombre   Moy. ms    p50 ms    p95 ms    Max ms  Erreurs
+Recherche à facettes        3397    5718,6    4736,5   12706,0   29104,2      298
+Fiche produit               1003    3732,5    3474,5    8212,2   10361,5       74
+Passage de commande          487    5927,7    5149,3   12774,9   20451,2       42
+Débit : 17,7 opérations/s · Taux d'erreur : 7,81 % · Refus métier (stock épuisé) : 5
+Survente (stock négatif) : 0 cas
+Dernière page de 50004 offres : LIMIT/OFFSET 517,3 ms · curseur (keyset) 1,4 ms

@@ -69,6 +69,7 @@ public class BoutiqueService {
             }
             boutiqueDao.changerStatut(cnx, boutiqueId, StatutBoutique.SUSPENDUE);
             offreDao.desactiverToutes(cnx, boutiqueId);
+            CacheCatalogue.offresModifiees();
             return null;
         });
     }
@@ -82,6 +83,7 @@ public class BoutiqueService {
                 throw new ServiceException("Seule une boutique suspendue peut être réactivée.");
             }
             boutiqueDao.changerStatut(cnx, boutiqueId, StatutBoutique.VALIDEE);
+            CacheCatalogue.offresModifiees();
             return null;
         });
     }

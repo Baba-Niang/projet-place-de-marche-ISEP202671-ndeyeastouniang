@@ -23,5 +23,11 @@ public interface LigneCommandeDao {
      * Totaux d'une boutique sur une période, commandes payées ou livrées (EF-23).
      * Renvoie [brut, commissions, net].
      */
+    /** Le détail des ventes d'une boutique sur une période (relevé imprimé). */
+    List<LigneReleve> lignesBoutique(Connection cnx, Long boutiqueId, LocalDate debut, LocalDate fin) throws SQLException;
+
+    /** Total des commissions de la plateforme sur une période (tableau de bord admin). */
+    BigDecimal commissionsPlateforme(Connection cnx, LocalDate debut, LocalDate fin) throws SQLException;
+
     BigDecimal[] totauxBoutique(Connection cnx, Long boutiqueId, LocalDate debut, LocalDate fin) throws SQLException;
 }
