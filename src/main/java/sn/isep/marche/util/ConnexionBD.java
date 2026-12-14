@@ -26,9 +26,11 @@ public class ConnexionBD {
     }
 
     public static Connection getConnection() throws SQLException {
+        // Les tests peuvent donner une autre adresse (base marche_test) avec System.setProperty("db.url", ...)
+        String url = System.getProperty("db.url", CONFIG.getProperty("db.url"));
         return DriverManager.getConnection(
-                CONFIG.getProperty("db.url"),
+                url,
                 CONFIG.getProperty("db.user"),
                 CONFIG.getProperty("db.password"));
     }
-}
+}

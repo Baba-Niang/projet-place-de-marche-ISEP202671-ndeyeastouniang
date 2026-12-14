@@ -2,7 +2,7 @@ package sn.isep.marche.modele;
 
 public class Adresse {
     private Long id;
-    private long clientId;          //cle etrangere: à quel client appartient l'adresse.
+    private Long clientId;          //cle etrangere: à quel client appartient l'adresse.
     private String pays;
     private String ville;
     private String rue;
@@ -10,7 +10,7 @@ public class Adresse {
 
     public Adresse() {}
 
-    public Adresse(long clientId, String pays, String ville, String rue, boolean parDefaut) {
+    public Adresse(Long clientId, String pays, String ville, String rue, boolean parDefaut) {
         this.clientId = clientId;
         this.pays = pays;
         this.ville = ville;
@@ -26,11 +26,11 @@ public class Adresse {
         this.id = id;
     }
 
-    public long getClientId() {
+    public Long getClientId() {
         return clientId;
     }
 
-    public void setClientId(long clientId) {
+    public void setClientId(Long clientId) {
         this.clientId = clientId;
     }
 
@@ -65,6 +65,7 @@ public class Adresse {
     public void setParDefaut(boolean parDefaut) {
         this.parDefaut = parDefaut;
     }
+
 
     
 }
