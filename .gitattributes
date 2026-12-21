@@ -1,0 +1,4 @@
+# Les scripts shell doivent garder des fins de ligne Linux (LF), sinon ils plantent dans Docker / Git Bash
+*.sh text eol=lf
+deploiement/*.conf text eol=lf
+deploiement/docker-compose.yml text eol=lf

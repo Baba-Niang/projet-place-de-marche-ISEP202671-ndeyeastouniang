@@ -3,6 +3,8 @@ target/
 
 # Configuration locale avec le mot de passe MySQL (jamais sur GitHub)
 src/main/resources/config.properties
+config.properties
+deploiement/reglages.conf
 
 # Fichiers des éditeurs / extensions
 .vscode/
@@ -10,3 +12,10 @@ src/main/resources/config.properties
 *.iml
 .github/modernize/
 *.boo
+
+# Dossier de livraison produit par deploiement/deployer.sh
+livraison/
+
+# Installateurs et fichiers temporaires de Word
+*.exe
+~$*

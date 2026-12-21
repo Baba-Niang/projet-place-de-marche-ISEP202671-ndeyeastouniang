@@ -34,6 +34,9 @@
 --  pointer vers une table qui n'existe pas encore.
 -- ------------------------------------------------------------------
 
+-- Le fichier est en UTF-8 : on le dit à MySQL (sinon « Téléphones » devient « TÃ©lÃ©phones »)
+SET NAMES utf8mb4;
+
 DROP DATABASE IF EXISTS marche;
 CREATE DATABASE marche CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
 USE marche;

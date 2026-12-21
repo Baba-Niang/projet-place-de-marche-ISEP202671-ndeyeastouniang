@@ -44,6 +44,8 @@
   </dependencies>
 
   <build>
+    <!-- nom du jar produit : target/place-de-marche.jar -->
+    <finalName>place-de-marche</finalName>
     <plugins>
       <!-- Compile en Java 17 -->
       <plugin>
@@ -70,6 +72,43 @@
           </options>
         </configuration>
       </plugin>
+      <!-- "mvn package" : fabrique UN SEUL jar exécutable (notre code + JavaFX + pilote MySQL).
+           Il se lance avec : java -jar target/place-de-marche.jar -->
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-shade-plugin</artifactId>
+        <version>3.6.0</version>
+        <executions>
+          <execution>
+            <phase>package</phase>
+            <goals><goal>shade</goal></goals>
+            <configuration>
+              <createDependencyReducedPom>false</createDependencyReducedPom>
+              <transformers>
+                <!-- la classe lancée par java -jar -->
+                <transformer implementation="org.apache.maven.plugins.shade.resource.ManifestResourceTransformer">
+                  <mainClass>sn.isep.marche.Lanceur</mainClass>
+                </transformer>
+                <!-- garde l'enregistrement du pilote JDBC (META-INF/services) -->
+                <transformer implementation="org.apache.maven.plugins.shade.resource.ServicesResourceTransformer"/>
+              </transformers>
+              <filters>
+                <filter>
+                  <artifact>*:*</artifact>
+                  <excludes>
+                    <!-- jamais notre mot de passe de développement dans le jar livré -->
+                    <exclude>config.properties</exclude>
+                    <exclude>module-info.class</exclude>
+                    <exclude>META-INF/*.SF</exclude>
+                    <exclude>META-INF/*.DSA</exclude>
+                    <exclude>META-INF/*.RSA</exclude>
+                  </excludes>
+                </filter>
+              </filters>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
     </plugins>
   </build>
-</project>
+</project>

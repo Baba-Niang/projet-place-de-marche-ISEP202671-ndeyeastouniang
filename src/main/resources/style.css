@@ -1,43 +1,58 @@
-/* Charte graphique unique de l'application : mêmes couleurs, polices et marges partout. */
+/* =====================================================================
+   Charte graphique de l'application.
+   Pour changer de couleurs : modifier SEULEMENT les 10 lignes de .root
+   ci-dessous. Tout le reste de l'interface les utilise.
+   ===================================================================== */
 .root {
+    -couleur-bandeau:        #FFFFFF;   /* barre du haut */
+    -couleur-texte-bandeau:  #0B5551;   /* nom de l'application dans la barre du haut */
+    -couleur-menu:           #EEF3F3;   /* menu de gauche */
+    -couleur-texte-menu:     #23403F;   /* entrées du menu */
+    -couleur-survol-menu:    #DCE8E7;   /* entrée du menu sous la souris */
+    -couleur-principale:     #0E9384;   /* boutons principaux, entrée active, titres */
+    -couleur-principale-fonce: #0B7569; /* bouton principal survolé */
+    -couleur-accent:         #0E9384;   /* détails à faire ressortir */
+    -couleur-fond:           #FFFFFF;   /* fond des pages */
+    -couleur-titre:          #0B5551;   /* titres des pages */
+
     -fx-font-family: "Segoe UI", "Arial", sans-serif;
     -fx-font-size: 13px;
-    -fx-background-color: #F4F6F8;
-    -couleur-principale: #1F6FB2;
+    -fx-background-color: -couleur-fond;
 }
-.bandeau { -fx-background-color: #1F6FB2; }
-.logo { -fx-text-fill: white; -fx-font-size: 18px; -fx-font-weight: bold; }
-.utilisateur { -fx-text-fill: #DCEBF7; }
-.bouton-bandeau { -fx-background-color: white; -fx-text-fill: #1F6FB2; -fx-font-weight: bold; -fx-background-radius: 4; }
+.bandeau { -fx-background-color: -couleur-bandeau; }
+.logo { -fx-text-fill: -couleur-texte-bandeau; -fx-font-size: 18px; -fx-font-weight: bold; }
+.utilisateur { -fx-text-fill: -couleur-texte-bandeau; -fx-opacity: 0.85; }
+.bouton-bandeau { -fx-background-color: -couleur-accent; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 4; }
 
-.menu { -fx-background-color: #1C2833; }
+.menu { -fx-background-color: -couleur-menu; }
 .entree-menu {
-    -fx-background-color: transparent; -fx-text-fill: #D5D8DC;
+    -fx-background-color: transparent; -fx-text-fill: -couleur-texte-menu;
     -fx-font-size: 14px; -fx-padding: 9 12 9 12; -fx-background-radius: 6; -fx-cursor: hand;
 }
-.entree-menu:hover { -fx-background-color: #2E4053; }
-.entree-menu.actif { -fx-background-color: #1F6FB2; -fx-text-fill: white; -fx-font-weight: bold; }
+.entree-menu:hover { -fx-background-color: -couleur-survol-menu; }
+.entree-menu.actif { -fx-background-color: -couleur-principale; -fx-text-fill: white; -fx-font-weight: bold; }
 
-.titre { -fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #1C2833; }
-.sous-titre { -fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #1F6FB2; -fx-padding: 6 0 0 0; }
+.titre { -fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: -couleur-titre; }
+.sous-titre { -fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: -couleur-principale; -fx-padding: 6 0 0 0; }
 .erreur { -fx-text-fill: #C0392B; -fx-font-size: 12px; }
 .succes { -fx-text-fill: #1E8449; -fx-font-weight: bold; }
-.facette-titre { -fx-font-weight: bold; -fx-text-fill: #1C2833; -fx-padding: 8 0 2 0; }
-.panneau { -fx-background-color: white; -fx-background-radius: 8; -fx-border-color: #E5E8E8; -fx-border-radius: 8; -fx-padding: 14; }
+.facette-titre { -fx-font-weight: bold; -fx-text-fill: -couleur-titre; -fx-padding: 8 0 2 0; }
+.panneau { -fx-background-color: white; -fx-background-radius: 8; -fx-border-color: derive(-couleur-fond, -8%); -fx-border-radius: 8; -fx-padding: 14; }
 
 .button { -fx-background-radius: 4; -fx-cursor: hand; }
-.button.principal { -fx-background-color: #1F6FB2; -fx-text-fill: white; -fx-font-weight: bold; }
-.button.principal:hover { -fx-background-color: #185A91; }
+.button.principal { -fx-background-color: -couleur-principale; -fx-text-fill: white; -fx-font-weight: bold; }
+.button.principal:hover { -fx-background-color: -couleur-principale-fonce; }
 .button.danger { -fx-background-color: #C0392B; -fx-text-fill: white; }
 
 .tuile { -fx-background-radius: 8; }
 .tuile-valeur { -fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: white; }
 .tuile-libelle { -fx-text-fill: white; -fx-font-size: 13px; }
-.bleu { -fx-background-color: #1F6FB2; }
+.bleu { -fx-background-color: -couleur-principale; }
 .vert { -fx-background-color: #1E8449; }
-.orange { -fx-background-color: #C0601A; }
-.violet { -fx-background-color: #7D3C98; }
+.orange { -fx-background-color: derive(-couleur-accent, -25%); }
+.violet { -fx-background-color: -couleur-titre; }
 
 .table-view .column-header { -fx-font-weight: bold; }
+.table-view:focused .table-row-cell:selected { -fx-background-color: -couleur-principale; }
 .table-row-cell.alerte { -fx-background-color: #FADBD8; }
 .table-row-cell.alerte:selected { -fx-background-color: #C0392B; }
