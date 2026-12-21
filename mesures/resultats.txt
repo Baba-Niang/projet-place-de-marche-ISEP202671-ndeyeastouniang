@@ -18,3 +18,37 @@ Passage de commande          487    5927,7    5149,3   12774,9   20451,2       4
 Débit : 17,7 opérations/s · Taux d'erreur : 7,81 % · Refus métier (stock épuisé) : 5
 Survente (stock négatif) : 0 cas
 Dernière page de 50004 offres : LIMIT/OFFSET 517,3 ms · curseur (keyset) 1,4 ms
+
+# 21/12/2026 12:22
+=== Résultats « apres » — 100 threads, 300 s ===
+Opération                 Nombre   Moy. ms    p50 ms    p95 ms    Max ms  Erreurs
+Recherche à facettes        3491    5558,0    3716,0   16183,9   59769,9       94
+Fiche produit               1060    4053,6    2536,4   11816,9   59064,0       26
+Passage de commande          499   10359,6    7210,9   33014,3   63999,0       16
+Débit : 17,3 opérations/s · Taux d'erreur : 2,62 % · Refus métier (stock épuisé) : 6
+Survente (stock négatif) : 0 cas
+Dernière page de 50004 offres : LIMIT/OFFSET 462,7 ms · curseur (keyset) 1,0 ms
+
+# 21/12/2026 12:30
+=== Résultats « apres » — 100 threads, 300 s ===
+Opération                 Nombre   Moy. ms    p50 ms    p95 ms    Max ms  Erreurs
+Recherche à facettes        2966    6445,2    4654,8   18019,2   45052,6      136
+Fiche produit                830    4890,3    3260,7   14721,6   55293,5       26
+Passage de commande          396   13396,3    9104,8   39883,7  106071,9       25
+Débit : 14,6 opérations/s · Taux d'erreur : 4,27 % · Refus métier (stock épuisé) : 2
+Causes des erreurs :
+     187 × Erreur de base de données : Aucune connexion libre après 10 s
+Survente (stock négatif) : 0 cas
+Dernière page de 50004 offres : LIMIT/OFFSET 388,1 ms · curseur (keyset) 1,7 ms
+
+# 21/12/2026 12:46
+=== Résultats « apres » — 100 threads, 300 s ===
+Opération                 Nombre   Moy. ms    p50 ms    p95 ms    Max ms  Erreurs
+Recherche à facettes       10298    1479,7       0,0    8461,8   41181,4       78
+Fiche produit               3024    2054,0    1135,1    6860,7   38815,5       34
+Passage de commande         1545    4802,1    2764,8   18499,1   45123,8       17
+Débit : 50,0 opérations/s · Taux d'erreur : 0,86 % · Refus métier (stock épuisé) : 15
+Causes des erreurs :
+     129 × Erreur de base de données : Aucune connexion libre après 10 s
+Survente (stock négatif) : 0 cas
+Dernière page de 50004 offres : LIMIT/OFFSET 455,2 ms · curseur (keyset) 1,0 ms

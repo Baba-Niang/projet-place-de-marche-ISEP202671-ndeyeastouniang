@@ -63,6 +63,7 @@ public class InjecteurCharge {
     private final Map<String, List<Long>> temps = new ConcurrentHashMap<>();
     private final Map<String, AtomicLong> erreurs = new ConcurrentHashMap<>();
     private final Map<String, AtomicLong> refus = new ConcurrentHashMap<>();
+    private final Map<String, AtomicLong> causes = new ConcurrentHashMap<>();   // message d'erreur -> nombre
 
     private final CatalogueService catalogue = new CatalogueService();
     private final PanierService panier = new PanierService();
@@ -85,7 +86,7 @@ public class InjecteurCharge {
         System.setProperty("pool.actif", String.valueOf(optimise));
         System.setProperty("cache.actif", String.valueOf(optimise));
         if (System.getProperty("pool.taille") == null) {
-            System.setProperty("pool.taille", "20");
+            System.setProperty("pool.taille", "50");
         }
         try (Connection cnx = OutilsPerf.connexionDirecte()) {
             appliquerIndex(cnx, optimise);
@@ -167,13 +168,24 @@ public class InjecteurCharge {
         } catch (ServiceException e) {
             if (e.getMessage().startsWith("Erreur de base de données")) {
                 erreurs.get(type).incrementAndGet();          // vraie panne technique
+                noterCause(e);
             } else {
                 refus.get(type).incrementAndGet();            // règle métier (stock épuisé…) : normal
                 temps.get(type).add(System.nanoTime() - debut);
             }
         } catch (RuntimeException e) {
             erreurs.get(type).incrementAndGet();
+            noterCause(e);
         }
+    }
+
+    /** Garde le message de chaque erreur pour savoir ce qui a vraiment échoué. */
+    private void noterCause(Exception e) {
+        String message = e.getMessage() == null ? e.getClass().getSimpleName() : e.getMessage();
+        if (message.length() > 110) {
+            message = message.substring(0, 110) + "…";
+        }
+        causes.computeIfAbsent(message, m -> new AtomicLong()).incrementAndGet();
     }
 
     /** Nombre de recherches différentes : comme sur un vrai site, les gens tapent souvent les mêmes. */
@@ -274,6 +286,12 @@ public class InjecteurCharge {
         double taux = total == 0 ? 0 : 100.0 * totalErreurs / total;
         sb.append(String.format("Débit : %.1f opérations/s · Taux d'erreur : %.2f %% · Refus métier (stock épuisé) : %d%n",
                 total / (double) secondes, taux, refus.get(COMMANDE).get()));
+        if (!causes.isEmpty()) {
+            sb.append("Causes des erreurs :\n");
+            causes.entrySet().stream()
+                    .sorted((x, y) -> Long.compare(y.getValue().get(), x.getValue().get()))
+                    .forEach(c -> sb.append(String.format("   %5d × %s%n", c.getValue().get(), c.getKey())));
+        }
         try (Connection cnx = OutilsPerf.connexionDirecte()) {
             long survente = OutilsPerf.nombre(cnx,
                     "SELECT COUNT(*) FROM offre WHERE stock_reserve > stock_physique OR stock_physique < 0");

@@ -49,7 +49,8 @@ public class CatalogueService {
 
     /**
      * EF-09 à EF-12 : recherche plein texte + filtres + tri + pagination + facettes.
-     * Les comptages de facettes sont gardés 1 minute en cache (même filtres = même comptages).
+     * Les comptages de facettes sont gardés 1 minute en cache (même filtres = même comptages),
+     * chaque page de résultats 30 secondes (mêmes filtres + même tri + même page = même page).
      */
     @SuppressWarnings("unchecked")
     public PageCatalogue rechercher(CritereRecherche c) {
@@ -64,7 +65,9 @@ public class CatalogueService {
                     long total = facettes.get(3).getValeurs().stream().mapToLong(v -> v.getNombre()).sum();
                     return new Object[] {total, facettes};
                 }));
-        List<OffreVue> offres = Transaction.executer(cnx -> rechercheDao.chercher(cnx, c, categories));
+        String clePage = cle + "|" + c.getCritereTri() + "|" + c.getPage() + "|" + c.getTaillePage();
+        List<OffreVue> offres = CacheCatalogue.RESULTATS.obtenir(clePage, () ->
+                Transaction.executer(cnx -> rechercheDao.chercher(cnx, c, categories)));
         return new PageCatalogue(offres, (Long) totalEtFacettes[0], c.getPage(), c.getTaillePage(),
                 (List<Facette>) totalEtFacettes[1]);
     }
