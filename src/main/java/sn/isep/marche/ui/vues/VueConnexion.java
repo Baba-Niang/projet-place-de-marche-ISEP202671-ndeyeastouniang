@@ -1,12 +1,15 @@
 package sn.isep.marche.ui.vues;
 
 import javafx.geometry.Insets;
-import javafx.geometry.Pos;
+import javafx.scene.control.Button;
 import javafx.scene.control.Hyperlink;
 import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
+import javafx.scene.layout.ColumnConstraints;
 import javafx.scene.layout.GridPane;
+import javafx.scene.layout.Priority;
+import javafx.scene.layout.RowConstraints;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import sn.isep.marche.ui.Fenetre;
@@ -14,19 +17,31 @@ import sn.isep.marche.ui.Services;
 import sn.isep.marche.ui.Ui;
 
 /** EF-01 + EF-29 : connexion, inscription d'un client, ou visite sans compte. */
-public class VueConnexion extends StackPane {
+public class VueConnexion extends GridPane {
 
     private final Fenetre fenetre;
     private final VBox carte = new VBox(12);
 
     public VueConnexion(Fenetre fenetre) {
         this.fenetre = fenetre;
-        carte.getStyleClass().add("panneau");
-        carte.setMaxWidth(440);
+        getStyleClass().add("ecran-connexion");     // la photo du marché en arrière-plan
+        carte.getStyleClass().add("carte-connexion");
+        carte.setMaxWidth(420);
         carte.setMaxHeight(VBox.USE_PREF_SIZE);
-        carte.setPadding(new Insets(28));
-        getChildren().add(carte);
-        setAlignment(Pos.CENTER);
+        StackPane droite = new StackPane(carte);
+        droite.setPadding(new Insets(28));
+
+        // Deux colonnes : la couverture (55 %) et le formulaire (45 %)
+        ColumnConstraints c1 = new ColumnConstraints();
+        c1.setPercentWidth(55);
+        ColumnConstraints c2 = new ColumnConstraints();
+        c2.setPercentWidth(45);
+        getColumnConstraints().addAll(c1, c2);
+        RowConstraints ligne = new RowConstraints();
+        ligne.setVgrow(Priority.ALWAYS);
+        getRowConstraints().add(ligne);
+        add(new Couverture(), 0, 0);
+        add(droite, 1, 0);
         formulaireConnexion();
     }
 
@@ -37,9 +52,10 @@ public class VueConnexion extends StackPane {
         Label errMdp = Ui.erreur();
         Label errGeneral = Ui.erreur();
 
-        GridPane g = Ui.formulaire();
-        Ui.ajouter(g, "E-mail", email, errEmail);
-        Ui.ajouter(g, "Mot de passe", mdp, errMdp);
+        VBox champs = new VBox(4, new Label("E-mail"), email, errEmail,
+                new Label("Mot de passe"), mdp, errMdp);
+        email.getStyleClass().add("grand-champ");
+        mdp.getStyleClass().add("grand-champ");
 
         Runnable connecter = () -> {
             boolean ok = Ui.exigerTexte(email, errEmail);
@@ -57,8 +73,12 @@ public class VueConnexion extends StackPane {
         Hyperlink visiter = new Hyperlink("Parcourir le catalogue sans compte");
         visiter.setOnAction(e -> fenetre.ouvrirEspace());
 
-        carte.getChildren().setAll(Ui.titre("Connexion"), new Label("Place de marché multi-vendeurs — ISEP"),
-                g, errGeneral, Ui.boutonPrincipal("Se connecter", connecter), inscrire, visiter);
+        Button entrer = Ui.boutonPrincipal("Se connecter", connecter);
+        entrer.getStyleClass().add("grand-bouton");
+        entrer.setMaxWidth(Double.MAX_VALUE);
+        Label titre = new Label("Connexion");
+        titre.getStyleClass().add("grand-titre");
+        carte.getChildren().setAll(titre, champs, errGeneral, entrer, inscrire, visiter);
     }
 
     private void formulaireInscription() {

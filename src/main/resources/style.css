@@ -56,3 +56,20 @@
 .table-view:focused .table-row-cell:selected { -fx-background-color: -couleur-principale; }
 .table-row-cell.alerte { -fx-background-color: #FADBD8; }
 .table-row-cell.alerte:selected { -fx-background-color: #C0392B; }
+
+/* ---------- Écran de connexion : couverture à gauche, formulaire à droite ---------- */
+.ecran-connexion {
+    -fx-background-image: url("images/accueil-fond.jpg");
+    -fx-background-size: cover;
+    -fx-background-position: center;
+}
+/* vert transparent : on devine la photo derrière, le texte reste lisible */
+.couverture { -fx-background-color: linear-gradient(to bottom right, rgba(11,85,81,0.92), rgba(11,100,92,0.68)); }
+.carte-connexion { -fx-background-color: rgba(255,255,255,0.96); -fx-background-radius: 12; -fx-padding: 30; }
+.couverture-nom { -fx-text-fill: white; -fx-font-size: 50px; -fx-font-weight: bold; }
+.couverture-phrase { -fx-text-fill: white; -fx-font-size: 22px; }
+.couverture-image { -fx-background-color: white; -fx-background-radius: 8; -fx-padding: 10; }
+.couverture-point { -fx-fill: white; }
+.grand-titre { -fx-font-size: 30px; -fx-font-weight: bold; -fx-text-fill: -couleur-titre; }
+.grand-champ { -fx-font-size: 15px; -fx-padding: 9 12 9 12; }
+.button.grand-bouton { -fx-font-size: 15px; -fx-padding: 10 16 10 16; }
