@@ -82,9 +82,9 @@ public class LivraisonService {
         return Transaction.executer(cnx -> {
             SousCommande sc = sousCommandeDuVendeur(cnx, vendeur, sousCommandeId);
             Expedition e = expeditionDao.trouverParSousCommande(cnx, sousCommandeId)
-                    .orElseThrow(() -> new ServiceException("Aucune expédition pour cette sous-commande."));
+                    .orElseThrow(() -> new IntrouvableException("Aucune expédition pour cette sous-commande."));
             if (sc.getStatut() != StatutSousCommande.EXPEDIEE) {
-                throw new ServiceException("Le colis n'est pas en cours de livraison.");
+                throw new TransitionInterditeException("Le colis n'est pas en cours de livraison.");
             }
             for (EvenementSuivi ev : transporteur.genererEvenements(e)) {
                 TypeEvenement t = ev.getType();
@@ -106,10 +106,10 @@ public class LivraisonService {
         Controle.exigerRole(client, "CLIENT");
         return Transaction.executer(cnx -> {
             SousCommande sc = sousCommandeDao.trouverParId(cnx, sousCommandeId)
-                    .orElseThrow(() -> new ServiceException("Colis introuvable."));
+                    .orElseThrow(() -> new IntrouvableException("Colis introuvable."));
             Commande c = commandeDao.trouverParId(cnx, sc.getCommandeId()).orElseThrow();
             if (!client.getId().equals(c.getClientId())) {
-                throw new ServiceException("Ce colis ne vous appartient pas.");
+                throw new AccesRefuseException("Ce colis ne vous appartient pas.");
             }
             return expeditionDao.trouverParSousCommande(cnx, sousCommandeId)
                     .map(e -> {
@@ -128,7 +128,7 @@ public class LivraisonService {
         try {
             sc.changerStatut(nouveau);
         } catch (IllegalStateException e) {
-            throw new ServiceException("Changement de statut refusé : " + sc.getStatut() + " -> " + nouveau);
+            throw new TransitionInterditeException("Changement de statut refusé : " + sc.getStatut() + " -> " + nouveau);
         }
         sousCommandeDao.changerStatut(cnx, sc.getId(), nouveau);
     }
@@ -148,9 +148,9 @@ public class LivraisonService {
         Boutique b = boutiqueDao.trouverParVendeur(cnx, vendeur.getId())
                 .orElseThrow(() -> new ServiceException("Vous n'avez pas de boutique."));
         SousCommande sc = sousCommandeDao.trouverParId(cnx, id)
-                .orElseThrow(() -> new ServiceException("Sous-commande introuvable."));
+                .orElseThrow(() -> new IntrouvableException("Sous-commande introuvable."));
         if (!b.getId().equals(sc.getBoutiqueId())) {
-            throw new ServiceException("Cette sous-commande n'est pas pour votre boutique.");
+            throw new AccesRefuseException("Cette sous-commande n'est pas pour votre boutique.");
         }
         return sc;
     }

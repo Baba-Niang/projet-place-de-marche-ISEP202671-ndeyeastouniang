@@ -46,15 +46,15 @@ public class PaiementService {
 
         Paiement paiement = Transaction.executer(cnx -> {
             Commande c = commandeDao.trouverParId(cnx, commandeId)
-                    .orElseThrow(() -> new ServiceException("Commande introuvable."));
+                    .orElseThrow(() -> new IntrouvableException("Commande introuvable."));
             if (!client.getId().equals(c.getClientId())) {
-                throw new ServiceException("Cette commande ne vous appartient pas.");
+                throw new AccesRefuseException("Cette commande ne vous appartient pas.");
             }
             if (c.getStatut() != StatutCommande.EN_ATTENTE) {
-                throw new ServiceException("Cette commande n'attend pas de paiement (statut " + c.getStatut() + ").");
+                throw new TransitionInterditeException("Cette commande n'attend pas de paiement (statut " + c.getStatut() + ").");
             }
             if (c.estExpiree()) {
-                throw new ServiceException("Délai de 15 minutes dépassé : la commande a expiré.");
+                throw new TransitionInterditeException("Délai de 15 minutes dépassé : la commande a expiré.");
             }
             String reference = passerelle.initierPaiement(c.getId(), c.getMontantTotal());   // EF-20
             Paiement p = new Paiement(null, c.getId(), c.getMontantTotal(), StatutPaiement.EN_ATTENTE,
@@ -72,7 +72,7 @@ public class PaiementService {
     public Paiement confirmer(String reference) {
         return Transaction.executer(cnx -> {
             Paiement p = paiementDao.trouverParReference(cnx, reference)
-                    .orElseThrow(() -> new ServiceException("Paiement inconnu : " + reference));
+                    .orElseThrow(() -> new IntrouvableException("Paiement inconnu : " + reference));
             StatutPaiement resultat = passerelle.verifierStatut(reference);
             if (resultat == StatutPaiement.EN_ATTENTE) {
                 return p;                               // la passerelle n'a pas encore répondu

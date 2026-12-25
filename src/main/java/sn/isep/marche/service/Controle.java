@@ -14,24 +14,24 @@ final class Controle {
     /** Refuse si personne n'est connecté ou si le rôle n'est pas le bon. */
     static void exigerRole(Utilisateur u, String role) {
         if (u == null || u.getId() == null) {
-            throw new ServiceException("Vous devez être connecté.");
+            throw new AccesRefuseException("Vous devez être connecté.");
         }
         if (!role.equals(u.getRole())) {
-            throw new ServiceException("Action réservée au rôle " + role + ".");
+            throw new AccesRefuseException("Action réservée au rôle " + role + ".");
         }
     }
 
     /** Refuse un texte vide. */
     static void exigerTexte(String valeur, String nomChamp) {
         if (valeur == null || valeur.isBlank()) {
-            throw new ServiceException("Le champ « " + nomChamp + " » est obligatoire.");
+            throw new DonneeInvalideException("Le champ « " + nomChamp + " » est obligatoire.");
         }
     }
 
     /** Refuse une quantité nulle ou négative. */
     static void exigerPositif(int valeur, String nomChamp) {
         if (valeur <= 0) {
-            throw new ServiceException("« " + nomChamp + " » doit être supérieur à 0.");
+            throw new DonneeInvalideException("« " + nomChamp + " » doit être supérieur à 0.");
         }
     }
 }

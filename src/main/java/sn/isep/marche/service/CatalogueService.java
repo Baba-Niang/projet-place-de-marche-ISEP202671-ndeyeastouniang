@@ -84,7 +84,7 @@ public class CatalogueService {
     public FicheProduit ficheProduit(Long produitId) {
         return CacheCatalogue.FICHES.obtenir(produitId, () -> Transaction.executer(cnx -> {
             Produit p = produitDao.trouverParId(cnx, produitId)
-                    .orElseThrow(() -> new ServiceException("Produit introuvable."));
+                    .orElseThrow(() -> new IntrouvableException("Produit introuvable."));
             String nomCategorie = categorieDao.trouverParId(cnx, p.getCategorieId()).map(Categorie::getNom).orElse("");
             return new FicheProduit(p, nomCategorie, produitDao.listerAttributs(cnx, produitId),
                     offreDao.listerParProduit(cnx, produitId));
@@ -102,11 +102,11 @@ public class CatalogueService {
         Controle.exigerRole(admin, "ADMIN");
         Controle.exigerTexte(nom, "Nom");
         if (taux != null && (taux.signum() < 0 || taux.compareTo(BigDecimal.ONE) > 0)) {
-            throw new ServiceException("Le taux doit être entre 0 et 1 (ex. 0.08 pour 8 %).");
+            throw new DonneeInvalideException("Le taux doit être entre 0 et 1 (ex. 0.08 pour 8 %).");
         }
         Categorie c = Transaction.executer(cnx -> {
             if (parentId != null && categorieDao.trouverParId(cnx, parentId).isEmpty()) {
-                throw new ServiceException("Catégorie parente introuvable.");
+                throw new IntrouvableException("Catégorie parente introuvable.");
             }
             Categorie nouvelle = new Categorie(null, nom.trim(), description, parentId, taux);
             categorieDao.creer(cnx, nouvelle);
@@ -120,12 +120,12 @@ public class CatalogueService {
     public Produit creerProduit(Utilisateur u, Long categorieId, String nom, String description,
                                 String marque, Map<String, String> attributs) {
         if (u == null || !("VENDEUR".equals(u.getRole()) || "ADMIN".equals(u.getRole()))) {
-            throw new ServiceException("Seul un vendeur ou un administrateur peut créer un produit.");
+            throw new AccesRefuseException("Seul un vendeur ou un administrateur peut créer un produit.");
         }
         Controle.exigerTexte(nom, "Nom du produit");
         return Transaction.executer(cnx -> {
             if (categorieId == null || categorieDao.trouverParId(cnx, categorieId).isEmpty()) {
-                throw new ServiceException("Catégorie introuvable.");
+                throw new IntrouvableException("Catégorie introuvable.");
             }
             Produit p = new Produit(null, categorieId, nom.trim(), description, marque);
             produitDao.creer(cnx, p);

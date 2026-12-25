@@ -25,10 +25,10 @@ public class BoutiqueService {
     public Boutique demanderOuverture(Utilisateur u, String nom, String description,
                                       String typeReversement, String coordonnees) {
         if (u == null || u.getId() == null) {
-            throw new ServiceException("Vous devez être connecté.");
+            throw new AccesRefuseException("Vous devez être connecté.");
         }
         if ("ADMIN".equals(u.getRole())) {
-            throw new ServiceException("Un administrateur ne peut pas ouvrir de boutique.");
+            throw new AccesRefuseException("Un administrateur ne peut pas ouvrir de boutique.");
         }
         Controle.exigerTexte(nom, "Nom de la boutique");
         Controle.exigerTexte(typeReversement, "Moyen de reversement");
@@ -51,7 +51,7 @@ public class BoutiqueService {
         Transaction.executer(cnx -> {
             Boutique b = charger(cnx, boutiqueId);
             if (b.getStatut() != StatutBoutique.EN_ATTENTE) {
-                throw new ServiceException("Seule une boutique en attente peut être validée.");
+                throw new TransitionInterditeException("Seule une boutique en attente peut être validée.");
             }
             boutiqueDao.changerStatut(cnx, boutiqueId, StatutBoutique.VALIDEE);
             utilisateurDao.changerRole(cnx, b.getVendeurId(), "VENDEUR");
@@ -65,7 +65,7 @@ public class BoutiqueService {
         Transaction.executer(cnx -> {
             Boutique b = charger(cnx, boutiqueId);
             if (b.getStatut() != StatutBoutique.VALIDEE) {
-                throw new ServiceException("Seule une boutique validée peut être suspendue.");
+                throw new TransitionInterditeException("Seule une boutique validée peut être suspendue.");
             }
             boutiqueDao.changerStatut(cnx, boutiqueId, StatutBoutique.SUSPENDUE);
             offreDao.desactiverToutes(cnx, boutiqueId);
@@ -80,7 +80,7 @@ public class BoutiqueService {
         Transaction.executer(cnx -> {
             Boutique b = charger(cnx, boutiqueId);
             if (b.getStatut() != StatutBoutique.SUSPENDUE) {
-                throw new ServiceException("Seule une boutique suspendue peut être réactivée.");
+                throw new TransitionInterditeException("Seule une boutique suspendue peut être réactivée.");
             }
             boutiqueDao.changerStatut(cnx, boutiqueId, StatutBoutique.VALIDEE);
             CacheCatalogue.offresModifiees();
@@ -96,12 +96,12 @@ public class BoutiqueService {
     /** La boutique de l'utilisateur connecté (vide s'il n'en a pas). */
     public Optional<Boutique> maBoutique(Utilisateur u) {
         if (u == null || u.getId() == null) {
-            throw new ServiceException("Vous devez être connecté.");
+            throw new AccesRefuseException("Vous devez être connecté.");
         }
         return Transaction.executer(cnx -> boutiqueDao.trouverParVendeur(cnx, u.getId()));
     }
 
     private Boutique charger(Connection cnx, Long id) throws SQLException {
-        return boutiqueDao.trouverParId(cnx, id).orElseThrow(() -> new ServiceException("Boutique introuvable."));
+        return boutiqueDao.trouverParId(cnx, id).orElseThrow(() -> new IntrouvableException("Boutique introuvable."));
     }
 }

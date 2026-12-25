@@ -49,13 +49,13 @@ public class DocumentService {
     /** Facture client d'une commande (client propriétaire ou admin). */
     public DocumentImprimable facture(Utilisateur u, Long commandeId) {
         if (u == null) {
-            throw new ServiceException("Vous devez être connecté.");
+            throw new AccesRefuseException("Vous devez être connecté.");
         }
         return Transaction.executer(cnx -> {
             Commande c = commandeDao.trouverParId(cnx, commandeId)
-                    .orElseThrow(() -> new ServiceException("Commande introuvable."));
+                    .orElseThrow(() -> new IntrouvableException("Commande introuvable."));
             if (!"ADMIN".equals(u.getRole()) && !u.getId().equals(c.getClientId())) {
-                throw new ServiceException("Cette commande ne vous appartient pas.");
+                throw new AccesRefuseException("Cette commande ne vous appartient pas.");
             }
             List<LigneCommande> lignes = ligneDao.listerParCommande(cnx, commandeId);
             Map<Long, String> noms = offreDao.nomsProduits(cnx, lignes.stream().map(LigneCommande::getOffreId).toList());
@@ -122,7 +122,7 @@ public class DocumentService {
     public DocumentImprimable releve(Utilisateur vendeur, LocalDate debut, LocalDate fin) {
         Controle.exigerRole(vendeur, "VENDEUR");
         if (debut == null || fin == null || fin.isBefore(debut)) {
-            throw new ServiceException("Période invalide.");
+            throw new DonneeInvalideException("Période invalide.");
         }
         return Transaction.executer(cnx -> {
             Boutique b = boutiqueDao.trouverParVendeur(cnx, vendeur.getId())
@@ -168,9 +168,9 @@ public class DocumentService {
         Boutique b = boutiqueDao.trouverParVendeur(cnx, vendeur.getId())
                 .orElseThrow(() -> new ServiceException("Vous n'avez pas de boutique."));
         SousCommande sc = sousCommandeDao.trouverParId(cnx, id)
-                .orElseThrow(() -> new ServiceException("Sous-commande introuvable."));
+                .orElseThrow(() -> new IntrouvableException("Sous-commande introuvable."));
         if (!b.getId().equals(sc.getBoutiqueId())) {
-            throw new ServiceException("Cette sous-commande n'est pas pour votre boutique.");
+            throw new AccesRefuseException("Cette sous-commande n'est pas pour votre boutique.");
         }
         return sc;
     }

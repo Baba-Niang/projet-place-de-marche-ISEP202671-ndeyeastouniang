@@ -82,9 +82,9 @@ public class CommandeService {
         return Transaction.executer(cnx -> {
             // 1. Vérifications
             Adresse adresse = adresseDao.trouverParId(cnx, adresseId)
-                    .orElseThrow(() -> new ServiceException("Adresse introuvable."));
+                    .orElseThrow(() -> new IntrouvableException("Adresse introuvable."));
             if (!client.getId().equals(adresse.getClientId())) {
-                throw new ServiceException("Cette adresse ne vous appartient pas.");
+                throw new AccesRefuseException("Cette adresse ne vous appartient pas.");
             }
             Long panierId = panierDao.idPanierDuClient(cnx, client.getId());
             List<LignePanier> lignes = panierDao.listerLignes(cnx, panierId);
@@ -127,7 +127,7 @@ public class CommandeService {
                     }
                     // RG-07 : réservation avec la version lue ; échoue si un autre client est passé avant
                     if (!offreDao.reserver(cnx, offre.getId(), offre.getVersion(), lp.getQuantite())) {
-                        throw new ServiceException("Stock insuffisant pour l'offre n°" + offre.getId()
+                        throw new StockInsuffisantException("Stock insuffisant pour l'offre n°" + offre.getId()
                                 + " (un autre client vient peut-être de l'acheter). Votre panier est conservé.");
                     }
                     mouvementDao.enregistrer(cnx, offre.getId(), TypeMouvement.RESERVATION, lp.getQuantite(),
@@ -181,7 +181,7 @@ public class CommandeService {
             Commande c = commandeDuClient(cnx, client, commandeId);
             c.setSousCommandes(sousCommandeDao.listerParCommande(cnx, commandeId));
             if (!c.peutEtreAnnulee()) {                                          // RG-11 (règle du modèle)
-                throw new ServiceException("Annulation impossible : un colis est déjà expédié ou livré.");
+                throw new TransitionInterditeException("Annulation impossible : un colis est déjà expédié ou livré.");
             }
             boolean etaitPayee = c.getStatut() == StatutCommande.PAYEE;
             if (!commandeDao.changerStatutSi(cnx, commandeId, c.getStatut(), StatutCommande.ANNULEE)) {
@@ -248,13 +248,13 @@ public class CommandeService {
     /** EF-18 : détail complet (sous-commandes + lignes). Pour le client propriétaire ou l'admin. */
     public Commande detail(Utilisateur u, Long commandeId) {
         if (u == null) {
-            throw new ServiceException("Vous devez être connecté.");
+            throw new AccesRefuseException("Vous devez être connecté.");
         }
         return Transaction.executer(cnx -> {
             Commande c = commandeDao.trouverParId(cnx, commandeId)
-                    .orElseThrow(() -> new ServiceException("Commande introuvable."));
+                    .orElseThrow(() -> new IntrouvableException("Commande introuvable."));
             if (!"ADMIN".equals(u.getRole()) && !u.getId().equals(c.getClientId())) {
-                throw new ServiceException("Cette commande ne vous appartient pas.");
+                throw new AccesRefuseException("Cette commande ne vous appartient pas.");
             }
             List<SousCommande> scs = sousCommandeDao.listerParCommande(cnx, commandeId);
             for (SousCommande sc : scs) {
@@ -281,9 +281,9 @@ public class CommandeService {
 
     private Commande commandeDuClient(Connection cnx, Utilisateur client, Long commandeId) throws SQLException {
         Commande c = commandeDao.trouverParId(cnx, commandeId)
-                .orElseThrow(() -> new ServiceException("Commande introuvable."));
+                .orElseThrow(() -> new IntrouvableException("Commande introuvable."));
         if (!client.getId().equals(c.getClientId())) {
-            throw new ServiceException("Cette commande ne vous appartient pas.");
+            throw new AccesRefuseException("Cette commande ne vous appartient pas.");
         }
         return c;
     }

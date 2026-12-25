@@ -39,9 +39,9 @@ public class AdresseService {
         Controle.exigerRole(client, "CLIENT");
         Transaction.executer(cnx -> {
             Adresse a = adresseDao.trouverParId(cnx, adresseId)
-                    .orElseThrow(() -> new ServiceException("Adresse introuvable."));
+                    .orElseThrow(() -> new IntrouvableException("Adresse introuvable."));
             if (!client.getId().equals(a.getClientId())) {
-                throw new ServiceException("Cette adresse ne vous appartient pas.");
+                throw new AccesRefuseException("Cette adresse ne vous appartient pas.");
             }
             adresseDao.definirParDefaut(cnx, client.getId(), adresseId);
             return null;

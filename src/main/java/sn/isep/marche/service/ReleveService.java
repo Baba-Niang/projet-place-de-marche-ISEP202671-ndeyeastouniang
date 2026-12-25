@@ -64,7 +64,7 @@ public class ReleveService {
 
     private void verifierPeriode(LocalDate debut, LocalDate fin) {
         if (debut == null || fin == null || fin.isBefore(debut)) {
-            throw new ServiceException("Période invalide.");
+            throw new DonneeInvalideException("Période invalide.");
         }
     }
 }

@@ -115,14 +115,14 @@ class ReglesDeGestionTest {
         panier.ajouter(fatou, 2L, 3);
         commandes.passerCommande(fatou, 1L);              // les 3 Tecno de Modou sont réservés
         assertEquals(0, offre(2).calculerStockDisponible());
-        assertThrows(ServiceException.class, () -> offres.ajusterStock(modou, 2L, -1, "casse"));
+        assertThrows(StockInsuffisantException.class, () -> offres.ajusterStock(modou, 2L, -1, "casse"));
     }
 
     @Test
     void rg04_onNePeutPasMettreAuPanierPlusQueLeStockDisponible() {
-        assertThrows(ServiceException.class, () -> panier.ajouter(fatou, 2L, 4));   // stock 3
+        assertThrows(StockInsuffisantException.class, () -> panier.ajouter(fatou, 2L, 4));   // stock 3
         panier.ajouter(fatou, 2L, 2);
-        assertThrows(ServiceException.class, () -> panier.ajouter(fatou, 2L, 2));   // 2 + 2 > 3
+        assertThrows(StockInsuffisantException.class, () -> panier.ajouter(fatou, 2L, 2));   // 2 + 2 > 3
     }
 
     @Test
@@ -250,7 +250,7 @@ class ReglesDeGestionTest {
         Long scAwa = sousCommandeDe(c2, 1L);
         livraison.commencerPreparation(awa, scAwa);
         livraison.expedier(awa, scAwa, "DHL", "DHL-001");
-        assertThrows(ServiceException.class, () -> commandes.annuler(fatou, c2.getId()));
+        assertThrows(TransitionInterditeException.class, () -> commandes.annuler(fatou, c2.getId()));
     }
 
     @Test
@@ -271,10 +271,10 @@ class ReglesDeGestionTest {
         Commande c = commandeDeuxVendeurs();
         Long scAwa = sousCommandeDe(c, 1L);
         // pas encore payée : on ne peut pas préparer
-        assertThrows(ServiceException.class, () -> livraison.commencerPreparation(awa, scAwa));
+        assertThrows(TransitionInterditeException.class, () -> livraison.commencerPreparation(awa, scAwa));
         paiements.payer(fatou, c.getId());
         // payée mais pas préparée : on ne peut pas expédier
-        assertThrows(ServiceException.class, () -> livraison.expedier(awa, scAwa, "DHL", "X1"));
+        assertThrows(TransitionInterditeException.class, () -> livraison.expedier(awa, scAwa, "DHL", "X1"));
     }
 
     @Test
@@ -286,7 +286,7 @@ class ReglesDeGestionTest {
                 .filter(sc -> sc.getId().equals(scAwa)).findFirst().orElseThrow()
                 .getLignesCommande().iterator().next().getId();
 
-        assertThrows(ServiceException.class, () -> avis.laisserAvis(fatou, ligne, 5, "Top"));
+        assertThrows(TransitionInterditeException.class, () -> avis.laisserAvis(fatou, ligne, 5, "Top"));
         livrer(awa, scAwa);
         avis.laisserAvis(fatou, ligne, 5, "Top");
         assertThrows(ServiceException.class, () -> avis.laisserAvis(fatou, ligne, 4, "Encore"));

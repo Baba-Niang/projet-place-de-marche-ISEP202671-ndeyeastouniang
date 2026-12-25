@@ -36,10 +36,10 @@ public class OffreService {
                          int seuilAlerte, EtatOffre etat) {
         Controle.exigerRole(vendeur, "VENDEUR");
         if (prix == null || prix.signum() <= 0) {
-            throw new ServiceException("Le prix doit être supérieur à 0.");
+            throw new DonneeInvalideException("Le prix doit être supérieur à 0.");
         }
         if (stockInitial < 0 || seuilAlerte < 0) {
-            throw new ServiceException("Le stock et le seuil ne peuvent pas être négatifs.");
+            throw new DonneeInvalideException("Le stock et le seuil ne peuvent pas être négatifs.");
         }
         EtatOffre etatChoisi = (etat == null) ? EtatOffre.NEUF : etat;
 
@@ -49,7 +49,7 @@ public class OffreService {
                 throw new ServiceException("Votre boutique doit être validée pour publier des offres.");
             }
             if (produitDao.trouverParId(cnx, produitId).isEmpty()) {
-                throw new ServiceException("Produit introuvable.");
+                throw new IntrouvableException("Produit introuvable.");
             }
             if (offreDao.existe(cnx, b.getId(), produitId, etatChoisi)) {    // RG-02
                 throw new ServiceException("Vous avez déjà une offre « " + etatChoisi + " » pour ce produit.");
@@ -82,12 +82,12 @@ public class OffreService {
     public Offre ajusterStock(Utilisateur vendeur, Long offreId, int delta, String motif) {
         Controle.exigerRole(vendeur, "VENDEUR");
         if (delta == 0) {
-            throw new ServiceException("La quantité ne peut pas être 0.");
+            throw new DonneeInvalideException("La quantité ne peut pas être 0.");
         }
         return Transaction.executer(cnx -> {
             offreDuVendeur(cnx, vendeur, offreId);                           // RG-15
             if (!offreDao.ajusterStockPhysique(cnx, offreId, delta)) {       // RG-03
-                throw new ServiceException("Impossible : le stock deviendrait inférieur au stock réservé.");
+                throw new StockInsuffisantException("Impossible : le stock deviendrait inférieur au stock réservé.");
             }
             TypeMouvement type = (delta > 0) ? TypeMouvement.ENTREE : TypeMouvement.AJUSTEMENT;
             mouvementDao.enregistrer(cnx, offreId, type, Math.abs(delta), motif);
@@ -115,7 +115,7 @@ public class OffreService {
     public void changerPrix(Utilisateur vendeur, Long offreId, BigDecimal prix) {
         Controle.exigerRole(vendeur, "VENDEUR");
         if (prix == null || prix.signum() <= 0) {
-            throw new ServiceException("Le prix doit être supérieur à 0.");
+            throw new DonneeInvalideException("Le prix doit être supérieur à 0.");
         }
         Transaction.executer(cnx -> {
             offreDuVendeur(cnx, vendeur, offreId);
@@ -149,9 +149,9 @@ public class OffreService {
     /** RG-15 : un vendeur ne touche qu'à SES offres. */
     private Offre offreDuVendeur(Connection cnx, Utilisateur vendeur, Long offreId) throws SQLException {
         Offre o = offreDao.trouverParId(cnx, offreId)
-                .orElseThrow(() -> new ServiceException("Offre introuvable."));
+                .orElseThrow(() -> new IntrouvableException("Offre introuvable."));
         if (!o.getBoutiqueId().equals(boutiqueDuVendeur(cnx, vendeur).getId())) {
-            throw new ServiceException("Cette offre n'appartient pas à votre boutique.");
+            throw new AccesRefuseException("Cette offre n'appartient pas à votre boutique.");
         }
         return o;
     }

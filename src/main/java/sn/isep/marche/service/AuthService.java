@@ -17,10 +17,10 @@ public class AuthService {
         Controle.exigerTexte(nom, "Nom");
         Controle.exigerTexte(email, "E-mail");
         if (!email.matches("^[\\w.+-]+@[\\w-]+(\\.[\\w-]+)+$")) {
-            throw new ServiceException("Adresse e-mail invalide.");
+            throw new DonneeInvalideException("Adresse e-mail invalide.");
         }
         if (motDePasse == null || motDePasse.length() < 6) {
-            throw new ServiceException("Le mot de passe doit faire au moins 6 caractères.");
+            throw new DonneeInvalideException("Le mot de passe doit faire au moins 6 caractères.");
         }
         String emailPropre = email.trim().toLowerCase();
 
@@ -46,7 +46,7 @@ public class AuthService {
 
         // même message dans les deux cas : on ne dit pas si l'e-mail existe
         if (u == null || !MotDePasseUtil.verifier(motDePasse, u.getSel(), u.getMotDePasseHache())) {
-            throw new ServiceException("E-mail ou mot de passe incorrect.");
+            throw new AccesRefuseException("E-mail ou mot de passe incorrect.");
         }
         Session.ouvrir(u);
         return u;

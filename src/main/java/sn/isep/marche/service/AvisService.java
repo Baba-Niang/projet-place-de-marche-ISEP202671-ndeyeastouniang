@@ -27,18 +27,18 @@ public class AvisService {
     public Avis laisserAvis(Utilisateur client, Long ligneCommandeId, int note, String commentaire) {
         Controle.exigerRole(client, "CLIENT");
         if (note < 1 || note > 5) {
-            throw new ServiceException("La note doit être entre 1 et 5.");
+            throw new DonneeInvalideException("La note doit être entre 1 et 5.");
         }
         return Transaction.executer(cnx -> {
             LigneCommande l = ligneDao.trouverParId(cnx, ligneCommandeId)
-                    .orElseThrow(() -> new ServiceException("Article introuvable."));
+                    .orElseThrow(() -> new IntrouvableException("Article introuvable."));
             SousCommande sc = sousCommandeDao.trouverParId(cnx, l.getSousCommandeId()).orElseThrow();
             Commande c = commandeDao.trouverParId(cnx, sc.getCommandeId()).orElseThrow();
             if (!client.getId().equals(c.getClientId())) {
-                throw new ServiceException("Vous n'avez pas acheté cet article.");
+                throw new AccesRefuseException("Vous n'avez pas acheté cet article.");
             }
             if (sc.getStatut() != StatutSousCommande.LIVREE) {                        // RG-14
-                throw new ServiceException("Vous pourrez donner un avis après la livraison.");
+                throw new TransitionInterditeException("Vous pourrez donner un avis après la livraison.");
             }
             if (avisDao.existePourLigne(cnx, ligneCommandeId)) {                      // RG-14
                 throw new ServiceException("Vous avez déjà donné un avis sur cet article.");

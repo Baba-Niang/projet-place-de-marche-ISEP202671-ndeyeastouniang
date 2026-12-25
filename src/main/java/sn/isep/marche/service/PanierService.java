@@ -22,7 +22,7 @@ public class PanierService {
         Controle.exigerPositif(quantite, "Quantité");
         Transaction.executer(cnx -> {
             Offre o = offreDao.trouverParId(cnx, offreId)
-                    .orElseThrow(() -> new ServiceException("Offre introuvable."));
+                    .orElseThrow(() -> new IntrouvableException("Offre introuvable."));
             if (!o.isActif()) {
                 throw new ServiceException("Cette offre n'est plus disponible.");
             }
@@ -43,7 +43,7 @@ public class PanierService {
     public void modifier(Utilisateur client, Long offreId, int quantite) {
         Controle.exigerRole(client, "CLIENT");
         if (quantite < 0) {
-            throw new ServiceException("La quantité ne peut pas être négative.");
+            throw new DonneeInvalideException("La quantité ne peut pas être négative.");
         }
         Transaction.executer(cnx -> {
             Long panierId = panierDao.idPanierDuClient(cnx, client.getId());
@@ -85,7 +85,7 @@ public class PanierService {
     private void verifierStock(Offre o, int quantiteVoulue) {
         int dispo = o.calculerStockDisponible();
         if (quantiteVoulue > dispo) {
-            throw new ServiceException("Stock insuffisant : il reste " + dispo + " unité(s).");
+            throw new StockInsuffisantException("Stock insuffisant : il reste " + dispo + " unité(s).");
         }
     }
 }
