@@ -4,7 +4,7 @@ Projet de programmation orientée objet en Java — ISEP Amadou Trawaré de Diam
 
 Réalisé en binôme par **Baba Niang** et **Ndèye Astou Niang**.
 
-**Télécharger l'application :** [version 1.0](https://github.com/Baba-Niang/projet-place-de-marche-ISEP202671-ndeyeastouniang/releases/tag/v1.0)
+**Télécharger l'application :** [dernière version](https://github.com/Baba-Niang/projet-place-de-marche-ISEP202671-ndeyeastouniang/releases/latest)
 
 ---
 
@@ -25,19 +25,39 @@ le client trouve tous les produits au même endroit, et la plateforme se rémun�
 
 | Rôle | Ce qu'il peut faire |
 |---|---|
-| **Client** | rechercher un produit (filtres, tri, pages), voir une fiche produit, gérer son panier, commander, payer, suivre ses commandes, laisser un avis |
-| **Vendeur** | publier ses offres, gérer son stock, préparer et expédier ses sous-commandes, consulter son tableau de bord et son relevé |
+| **Client** | rechercher un produit (catégories, filtres, tri), comparer les prix des vendeurs, gérer son panier, commander, payer, suivre ses commandes, laisser un avis |
+| **Vendeur** | créer un produit avec sa photo, publier ses offres, gérer son stock, préparer et expédier ses sous-commandes, consulter son tableau de bord et son relevé |
 | **Administrateur** | valider ou suspendre les boutiques, gérer les catégories, suivre l'activité de la plateforme |
 
 ## 4. Captures d'écran
 
-**Catalogue (client)**
+**Connexion**
 
-![Catalogue côté client](docs/captures/catalogue-client.png)
+![Écran de connexion](docs/captures/connexion.png)
+
+**Produits (client)**
+
+![Les produits](docs/captures/catalogue-client.png)
+
+**Fiche produit : les prix de chaque vendeur**
+
+![Fiche produit](docs/captures/fiche-produit.png)
+
+**Panier**
+
+![Le panier](docs/captures/panier.png)
+
+**Mes commandes (client) : un colis par vendeur**
+
+![Les commandes du client](docs/captures/commandes.png)
 
 **Tableau de bord (vendeur)**
 
 ![Tableau de bord du vendeur](docs/captures/tableau-de-bord-vendeur.png)
+
+**Mes offres (vendeur)**
+
+![Les offres du vendeur](docs/captures/offres-vendeur.png)
 
 ## 5. Technologies
 
@@ -71,6 +91,7 @@ Points importants :
 - **Pas de survente** : le stock est mis à jour seulement s'il est encore suffisant (verrouillage optimiste).
 - **Commission** : taux de la boutique, sinon taux de la catégorie, sinon 10 % par défaut.
 - **Mots de passe** : jamais gardés en clair, seulement leur empreinte (PBKDF2).
+- **Erreurs métier** : une exception par type d'erreur (`StockInsuffisantException`, `AccesRefuseException`, `TransitionInterditeException`, `IntrouvableException`, `DonneeInvalideException`), toutes filles de `ServiceException` ; l'interface affiche leur message en français.
 - **Performance** : pool de connexions, cache du catalogue, index SQL.
 
 ## 7. Organisation des dossiers
@@ -86,6 +107,8 @@ src/main/java/sn/isep/marche/
 └── perf/       outils de mesure de performance
 src/main/resources/
 ├── sql/base_marche.sql          création de la base et données de test
+├── sql/donnees_demo.sql         produits en plus pour la démonstration
+├── images/                      photo de fond, diapos et photos des produits
 ├── config.properties.example    modèle de configuration
 └── style.css                    couleurs de l'interface
 src/test/java/                   tests JUnit
@@ -98,8 +121,9 @@ mesures/resultats.txt            résultats des mesures de performance
 ### Avec la version téléchargée
 
 1. Installer **Java 17** et **MySQL 8**.
-2. Télécharger les 3 fichiers de la [version 1.0](https://github.com/Baba-Niang/projet-place-de-marche-ISEP202671-ndeyeastouniang/releases/tag/v1.0).
+2. Télécharger les 4 fichiers de la [dernière version](https://github.com/Baba-Niang/projet-place-de-marche-ISEP202671-ndeyeastouniang/releases/latest).
 3. Exécuter `base_marche.sql` dans MySQL : il crée la base `marche` et les données de test.
+   Puis exécuter `donnees_demo.sql` une seule fois : il ajoute 10 produits et la Boutique Khady.
 4. Renommer `config.properties.example` en `config.properties`, puis y mettre son utilisateur et son mot de passe MySQL.
 5. Placer `config.properties` dans le même dossier que `place-de-marche.jar`.
 6. Lancer :
@@ -107,14 +131,37 @@ mesures/resultats.txt            résultats des mesures de performance
    java -jar place-de-marche.jar
    ```
 
+Le `.jar` est fait pour Windows.
+Les photos ajoutées par les vendeurs sont gardées dans un dossier `photos`, à côté du `.jar`.
+
 ### À partir du code source
 
-1. Exécuter `src/main/resources/sql/base_marche.sql` dans MySQL.
+**Prérequis :** JDK 17, Maven 3, MySQL 8.
+
+1. Créer la base : exécuter `src/main/resources/sql/base_marche.sql` dans MySQL.
+   Ce script unique contient la création des tables (schéma) puis les données de test.
+   Puis exécuter `src/main/resources/sql/donnees_demo.sql` une seule fois (produits de démonstration).
 2. Copier `src/main/resources/config.properties.example` en `config.properties` (même dossier) et le compléter.
-3. Lancer :
-   ```
-   mvn javafx:run
-   ```
+3. Utiliser les commandes Maven :
+
+| Commande | Rôle |
+|---|---|
+| `mvn clean compile` | compiler le projet |
+| `mvn test` | lancer les tests JUnit |
+| `mvn package` | fabriquer `target/place-de-marche.jar` |
+| `mvn javafx:run` | lancer l'application |
+
+### Déploiement avec la base sur une autre machine (Docker)
+
+La base MySQL tourne dans un conteneur Docker, avec un utilisateur `marche_app` aux droits limités.
+Le script `deploiement/deployer.sh` crée la base, charge les données et lance l'application.
+
+```
+./deploiement/deployer.sh serveur    # sur la machine qui héberge MySQL
+./deploiement/deployer.sh client     # sur le poste qui lance l'application
+```
+
+Toutes les étapes sont dans le [guide de déploiement](docs/guide-deploiement.md).
 
 ## 9. Comptes de test
 
@@ -125,6 +172,7 @@ Mot de passe pour tous : `passer123`
 | admin@marche.sn | Administrateur |
 | awa@marche.sn | Vendeur (Boutique Awa) |
 | modou@marche.sn | Vendeur (Boutique Modou) |
+| khady@marche.sn | Vendeur (Boutique Khady), après `donnees_demo.sql` |
 | fatou@marche.sn | Client |
 
 ## 10. Tests
@@ -133,7 +181,7 @@ Mot de passe pour tous : `passer123`
 mvn test
 ```
 
-Les tests utilisent une base séparée, `marche_test`, recréée avant chaque test : la base `marche` n'est jamais modifiée.
+Il y a 27 tests. Ils utilisent une base séparée, `marche_test`, recréée avant chaque test : la base `marche` n'est jamais modifiée.
 Ils vérifient les 15 règles de gestion (RG-01 à RG-15 : stock, prix figé, commission, paiement, statuts, avis…), le relevé vendeur et la recherche du catalogue.
 
 ## 11. Performance
@@ -151,9 +199,26 @@ Mesure réalisée avec 100 utilisateurs simultanés pendant 5 minutes, sur une b
 Optimisations appliquées : pool de connexions, cache (catégories, fiches produit, pages de recherche), index SQL, pagination par curseur.
 Le détail de chaque campagne est dans `mesures/resultats.txt`.
 
-## 12. Documents
+## 12. Répartition du travail
+
+Le travail a été fait sur GitHub : chaque membre sur sa branche, fusionnée par pull request.
+
+| Membre | Travail réalisé |
+|---|---|
+| **Baba Niang** | initialisation du projet Maven, script de la base MySQL, connexion et pool, classes du modèle (utilisateurs, adresse), couche DAO JDBC, services et règles de gestion, tests, écrans JavaFX et impression, cache et mesures de performance, déploiement |
+| **Ndèye Astou Niang** | diagrammes UML (cas d'utilisation, classes), énumérations et classes du modèle (commande, paiement, livraison), simulateurs de la passerelle de paiement et du transporteur, rapport de conception, rapport final |
+
+## 13. Documents
 
 - `docs/diagramme-classes.png` : diagramme de classes
 - `docs/cas-utilisation-client.png` et `docs/cas-utilisation-vendeur.png` : cas d'utilisation
 - `docs/Rapport du projet - Place de marché multi-vendeurs.docx` : rapport du projet
 - `docs/Rapport_Conception_Marketplace_UML_SQL.docx` : rapport de conception
+
+## 14. Crédits photos
+
+Les photos des produits sont des images d'exemple, prises dans trois dépôts publics :
+
+- [Online Boutique](https://github.com/GoogleCloudPlatform/microservices-demo) (licence Apache 2.0) : montre, lunettes, mocassins, tasse, sèche-cheveux
+- [Magento 2 Sample Data](https://github.com/magento/magento2-sample-data) (licence OSL 3.0) : sacs
+- [Clothing Dataset](https://github.com/alexeygrigorev/clothing-dataset-small) (utilisation libre) : t-shirt, robe, chemise, casquette
