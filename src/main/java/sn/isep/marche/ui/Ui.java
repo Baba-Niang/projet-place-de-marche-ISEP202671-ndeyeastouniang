@@ -25,6 +25,7 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
+import sn.isep.marche.modele.StatutBoutique;
 import sn.isep.marche.service.ServiceException;
 import sn.isep.marche.util.Format;
 
@@ -105,11 +106,52 @@ public final class Ui {
         return r.isPresent() && r.get() == ButtonType.YES;
     }
 
+    // ---------- statuts lisibles ----------
+
+    /** Un statut du code (EN_ATTENTE) -> un mot simple pour l'utilisateur (À payer). */
+    public static String libelle(Object statut) {
+        if (statut == StatutBoutique.EN_ATTENTE) {
+            return "À valider";
+        }
+        String nom = String.valueOf(statut);
+        return switch (nom) {
+            case "EN_ATTENTE" -> "À payer";
+            case "PAYEE" -> "Payée";
+            case "EN_PREPARATION" -> "En préparation";
+            case "EXPEDIEE" -> "Expédiée";
+            case "LIVREE" -> "Livrée";
+            case "ANNULEE" -> "Annulée";
+            case "EXPIREE" -> "Expirée";
+            case "VALIDEE" -> "Validée";
+            case "PREPAREE" -> "Préparée";
+            case "ECHEC" -> "Échec";
+            case "REUSSI" -> "Réussi";
+            case "ECHOUE" -> "Échoué";
+            case "REMBOURSE" -> "Remboursé";
+            case "ENTREE" -> "Entrée";
+            case "RESERVATION" -> "Réservation";
+            case "LIBERATION" -> "Libération";
+            default -> nom.charAt(0) + nom.substring(1).toLowerCase().replace('_', ' ');
+        };
+    }
+
+    private static Object lisible(Object valeur) {
+        return valeur instanceof Enum<?> ? libelle(valeur) : valeur;
+    }
+
+    /** Petite étiquette de statut. */
+    public static Label etiquette(Object statut) {
+        Label l = new Label(libelle(statut));
+        l.getStyleClass().add("etiquette");
+        l.setMinWidth(Region.USE_PREF_SIZE);
+        return l;
+    }
+
     // ---------- tableaux (triables : clic sur l'en-tête) ----------
 
     public static <T> TableColumn<T, Object> colonne(String titre, Function<T, ?> valeur) {
         TableColumn<T, Object> c = new TableColumn<>(titre);
-        c.setCellValueFactory(d -> new SimpleObjectProperty<>(valeur.apply(d.getValue())));
+        c.setCellValueFactory(d -> new SimpleObjectProperty<>(lisible(valeur.apply(d.getValue()))));
         return c;
     }
 
@@ -295,7 +337,7 @@ public final class Ui {
     /** Conteneur standard d'une vue : titre en haut, marges identiques partout. */
     public static VBox page(String titre, Node... contenu) {
         VBox v = new VBox(12);
-        v.setPadding(new Insets(20));
+        v.setPadding(new Insets(20, 28, 20, 28));
         v.getChildren().add(titre(titre));
         v.getChildren().addAll(contenu);
         return v;

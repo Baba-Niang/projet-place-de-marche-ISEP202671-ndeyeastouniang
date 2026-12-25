@@ -32,6 +32,7 @@ public class VueAdminBoutiques extends VBox {
     }
 
     private VueAdminBoutiques(Fenetre fenetre, StatutBoutique statut, boolean pageComplete) {
+        Ui.afficherAvec(filtre, Ui::libelle);
         filtre.setValue(statut);
         filtre.setOnAction(e -> charger());
         table.getColumns().add(Ui.colonne("Boutique", Boutique::getNom));
@@ -40,10 +41,10 @@ public class VueAdminBoutiques extends VBox {
         table.getColumns().add(Ui.colonne("Commission propre", b -> Format.pourcent(b.getTauxCommission())));
         table.getColumns().add(Ui.colonne("Statut", Boutique::getStatut));
 
-        var valider = Ui.boutonPrincipal("✔ Valider", () -> action("valider"));
-        var suspendre = Ui.bouton("⛔ Suspendre", () -> action("suspendre"));
+        var valider = Ui.boutonPrincipal("Valider", () -> action("valider"));
+        var suspendre = Ui.bouton("Suspendre", () -> action("suspendre"));
         suspendre.getStyleClass().add("danger");
-        var reactiver = Ui.bouton("↺ Réactiver", () -> action("reactiver"));
+        var reactiver = Ui.bouton("Réactiver", () -> action("reactiver"));
         var actions = Ui.ligne(valider, suspendre, reactiver);
         if (pageComplete) {
             VBox page = Ui.page("Boutiques", Ui.ligne(new Label("Statut :"), filtre), table, actions, erreur);

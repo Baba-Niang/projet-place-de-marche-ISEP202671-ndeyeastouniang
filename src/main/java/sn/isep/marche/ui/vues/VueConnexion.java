@@ -1,6 +1,7 @@
 package sn.isep.marche.ui.vues;
 
 import javafx.geometry.Insets;
+import javafx.geometry.Pos;
 import javafx.scene.control.Button;
 import javafx.scene.control.Hyperlink;
 import javafx.scene.control.Label;
@@ -30,6 +31,10 @@ public class VueConnexion extends GridPane {
         carte.setMaxHeight(VBox.USE_PREF_SIZE);
         StackPane droite = new StackPane(carte);
         droite.setPadding(new Insets(28));
+        Button quitter = Ui.bouton("✕  Quitter", Fenetre::quitter);
+        StackPane.setAlignment(quitter, Pos.TOP_RIGHT);
+        StackPane.setMargin(quitter, new Insets(-12, -12, 0, 0));
+        droite.getChildren().add(quitter);
 
         // Deux colonnes : la couverture (55 %) et le formulaire (45 %)
         ColumnConstraints c1 = new ColumnConstraints();

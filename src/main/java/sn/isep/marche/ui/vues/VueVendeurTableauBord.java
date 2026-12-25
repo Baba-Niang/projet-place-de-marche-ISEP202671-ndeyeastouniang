@@ -29,10 +29,10 @@ public class VueVendeurTableauBord extends VBox {
         alertes.getColumns().add(Ui.colonne("Seuil d'alerte", v -> v.offre().getSeuilAlerte()));
         Label boutique = new Label();
         getChildren().add(Ui.page("Tableau de bord", boutique, tuiles,
-                Ui.sousTitre("⚠ Offres sous le seuil d'alerte"), alertes));
+                Ui.sousTitre("Stock bientôt épuisé"), alertes));
 
         Ui.tache(() -> Services.BOUTIQUES.maBoutique(Session.getUtilisateur()), b -> boutique.setText(
-                b.map(x -> "Boutique « " + x.getNom() + " » — " + x.getStatut()).orElse("Vous n'avez pas encore de boutique.")));
+                b.map(x -> "Boutique « " + x.getNom() + " » : " + Ui.libelle(x.getStatut()).toLowerCase()).orElse("Vous n'avez pas encore de boutique.")));
         Ui.tache(() -> {
             LocalDate auj = LocalDate.now();
             List<SousCommande> scs = Services.COMMANDES.sousCommandesDeMaBoutique(Session.getUtilisateur());
@@ -50,8 +50,8 @@ public class VueVendeurTableauBord extends VBox {
         long aTraiter = scs.stream().filter(s -> s.getStatut() == StatutSousCommande.PAYEE
                 || s.getStatut() == StatutSousCommande.EN_PREPARATION).count();
         tuiles.getChildren().setAll(
-                Ui.tuile(String.valueOf(aTraiter), "sous-commande(s) à préparer ou expédier", "bleu"),
-                Ui.tuile(String.valueOf(sousSeuil.size()), "offre(s) sous le seuil d'alerte", "orange"),
+                Ui.tuile(String.valueOf(aTraiter), "colis à préparer ou expédier", "bleu"),
+                Ui.tuile(String.valueOf(sousSeuil.size()), "offre(s) au stock bas", "orange"),
                 Ui.tuile(Format.fcfa(mois.chiffreAffairesBrut()), "chiffre d'affaires du mois", "vert"),
                 Ui.tuile(Format.fcfa(mois.netAReverser()), "net à vous reverser ce mois", "violet"));
         alertes.setItems(FXCollections.observableArrayList(sousSeuil));

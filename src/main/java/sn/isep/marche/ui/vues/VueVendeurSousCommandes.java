@@ -3,7 +3,9 @@ package sn.isep.marche.ui.vues;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import javafx.beans.binding.Bindings;
 import javafx.collections.FXCollections;
+import javafx.scene.control.Button;
 import javafx.scene.control.Dialog;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.Label;
@@ -14,6 +16,7 @@ import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
 import sn.isep.marche.modele.LigneCommande;
 import sn.isep.marche.modele.SousCommande;
+import sn.isep.marche.modele.StatutSousCommande;
 import sn.isep.marche.ui.ApercuImpression;
 import sn.isep.marche.ui.Fenetre;
 import sn.isep.marche.ui.Services;
@@ -45,11 +48,14 @@ public class VueVendeurSousCommandes extends VBox {
         lignes.setPrefHeight(170);
         VBox.setVgrow(lignes, Priority.NEVER);
 
-        var actions = Ui.ligne(
-                Ui.bouton("1. Commencer la préparation", () -> action(sc -> Services.LIVRAISON.commencerPreparation(Session.getUtilisateur(), sc.getId()))),
-                Ui.boutonPrincipal("2. Expédier…", this::expedier),
-                Ui.bouton("3. Simuler la livraison", () -> action(sc -> Services.LIVRAISON.simulerSuiteDuTrajet(Session.getUtilisateur(), sc.getId()))),
-                Ui.espace(),
+        // Un seul bouton est actif : celui de la prochaine étape du colis choisi.
+        Button preparer = Ui.boutonPrincipal("1. Commencer la préparation", () -> action(sc -> Services.LIVRAISON.commencerPreparation(Session.getUtilisateur(), sc.getId())));
+        Button expedier = Ui.boutonPrincipal("2. Expédier", this::expedier);
+        Button livrer = Ui.boutonPrincipal("3. Simuler la livraison", () -> action(sc -> Services.LIVRAISON.simulerSuiteDuTrajet(Session.getUtilisateur(), sc.getId())));
+        activer(preparer, StatutSousCommande.PAYEE);
+        activer(expedier, StatutSousCommande.EN_PREPARATION);
+        activer(livrer, StatutSousCommande.EXPEDIEE);
+        var actions = Ui.ligne(preparer, expedier, livrer, Ui.espace(),
                 Ui.bouton("Bon de préparation", () -> imprimer(true)),
                 Ui.bouton("Étiquette", () -> imprimer(false)));
         VBox page = Ui.page("Commandes à traiter", table, actions, erreur, Ui.sousTitre("Articles du colis"), lignes);
@@ -58,14 +64,29 @@ public class VueVendeurSousCommandes extends VBox {
         charger();
     }
 
+    private void activer(Button b, StatutSousCommande statut) {
+        b.disableProperty().bind(Bindings.createBooleanBinding(() -> {
+            SousCommande sc = table.getSelectionModel().getSelectedItem();
+            return sc == null || sc.getStatut() != statut;
+        }, table.getSelectionModel().selectedItemProperty()));
+    }
+
     private void charger() {
+        SousCommande avant = table.getSelectionModel().getSelectedItem();
         Ui.tache(() -> {
             List<SousCommande> scs = Services.COMMANDES.sousCommandesDeMaBoutique(Session.getUtilisateur());
             List<Long> offres = new ArrayList<>();
             scs.forEach(sc -> sc.getLignesCommande().forEach(l -> offres.add(l.getOffreId())));
             noms = Services.CATALOGUE.nomsProduits(offres);
             return scs;
-        }, l -> table.setItems(FXCollections.observableArrayList(l)), erreur);
+        }, l -> {
+            table.setItems(FXCollections.observableArrayList(l));
+            table.refresh();                 // sinon l'ancien statut reste affiché
+            // on garde le même colis choisi (le premier à l'ouverture)
+            SousCommande suivant = l.stream().filter(x -> avant != null && x.getId().equals(avant.getId()))
+                    .findFirst().orElse(l.isEmpty() ? null : l.get(0));
+            table.getSelectionModel().select(suivant);
+        }, erreur);
     }
 
     private SousCommande choisie() {

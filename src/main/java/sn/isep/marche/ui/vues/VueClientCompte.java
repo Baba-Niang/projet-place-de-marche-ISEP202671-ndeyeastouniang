@@ -1,11 +1,14 @@
 package sn.isep.marche.ui.vues;
 
 import javafx.collections.FXCollections;
+import javafx.geometry.Pos;
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.GridPane;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
 import sn.isep.marche.modele.Adresse;
 import sn.isep.marche.ui.Fenetre;
@@ -24,8 +27,8 @@ public class VueClientCompte extends VBox {
         table.getColumns().add(Ui.colonne("Ville", Adresse::getVille));
         table.getColumns().add(Ui.colonne("Pays", Adresse::getPays));
         table.getColumns().add(Ui.colonne("Par défaut", a -> a.isParDefaut() ? "✔" : ""));
-        table.setPrefHeight(170);
-        VBox.setVgrow(table, javafx.scene.layout.Priority.NEVER);
+        table.setPrefHeight(135);
+        VBox.setVgrow(table, Priority.NEVER);
 
         TextField rue = Ui.champ("Rue, quartier"), ville = Ui.champ("Ville"), pays = Ui.champ("Pays");
         pays.setText("Sénégal");
@@ -57,20 +60,35 @@ public class VueClientCompte extends VBox {
             }
         });
 
-        getChildren().add(Ui.page("Mon compte", Ui.sousTitre("Mes adresses de livraison"), table, parDefaut,
-                g, ajouter, err, Ui.sousTitre("Vendre sur la plateforme"), zoneBoutique));
+        VBox adresses = new VBox(10, Ui.sousTitre("Mes adresses de livraison"), table, parDefaut,
+                Ui.sousTitre("Nouvelle adresse"), g, ajouter, err);
+        VBox boutique = new VBox(10, Ui.sousTitre("Vendre sur la plateforme"), zoneBoutique);
+        adresses.getStyleClass().add("bloc");
+        boutique.getStyleClass().add("bloc");
+        HBox.setHgrow(adresses, Priority.ALWAYS);
+        boutique.setMinWidth(440);
+        HBox colonnes = new HBox(20, adresses, boutique);
+        colonnes.setAlignment(Pos.TOP_LEFT);
+        colonnes.setFillHeight(false);
+        getChildren().add(Ui.page("Mon compte", colonnes));
         charger();
     }
 
     private void charger() {
         Ui.tache(() -> Services.ADRESSES.lister(Session.getUtilisateur()),
-                l -> table.setItems(FXCollections.observableArrayList(l)));
+                l -> {
+                    table.setItems(FXCollections.observableArrayList(l));
+                    table.refresh();
+                });
         Ui.tache(() -> Services.BOUTIQUES.maBoutique(Session.getUtilisateur()), b -> {
             zoneBoutique.getChildren().clear();
             if (b.isPresent()) {
-                zoneBoutique.getChildren().add(new Label("Votre boutique « " + b.get().getNom() + " » : "
-                        + b.get().getStatut() + ". Après validation par l'administrateur, reconnectez-vous "
-                        + "pour accéder à l'espace vendeur."));
+                Label l = new Label("Votre boutique « " + b.get().getNom() + " » : "
+                        + Ui.libelle(b.get().getStatut()) + ". Après validation par l'administrateur, "
+                        + "reconnectez-vous pour accéder à l'espace vendeur.");
+                l.setWrapText(true);
+                l.setMaxWidth(400);
+                zoneBoutique.getChildren().add(l);
             } else {
                 formulaireBoutique();
             }

@@ -3,12 +3,12 @@ package sn.isep.marche.ui.vues;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
-import javafx.collections.FXCollections;
+import javafx.scene.Node;
 import javafx.scene.control.ChoiceDialog;
 import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
-import javafx.scene.control.TableView;
 import javafx.scene.control.TextInputDialog;
+import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
 import sn.isep.marche.modele.Commande;
@@ -28,31 +28,58 @@ import sn.isep.marche.util.Session;
 public class VueClientCommandes extends VBox {
 
     private final Fenetre fenetre;
-    private final TableView<Commande> table = Ui.tableau();
-    private final VBox detail = new VBox(8);
+    private final VBox liste = new VBox(10);
+    private final VBox detail = new VBox(12);
     private final Label erreur = Ui.erreur();
 
     public VueClientCommandes(Fenetre fenetre) {
         this.fenetre = fenetre;
-        table.getColumns().add(Ui.colonne("Numéro", Commande::getNumero));
-        table.getColumns().add(Ui.colonne("Date", c -> Format.dateHeure(c.getDateCreation())));
-        table.getColumns().add(Ui.colonne("Statut", Commande::getStatut));
-        table.getColumns().add(Ui.colonneMontant("Montant", Commande::getMontantTotal));
-        table.setPrefHeight(220);
-        VBox.setVgrow(table, Priority.NEVER);
-        table.getSelectionModel().selectedItemProperty().addListener((o, a, c) -> {
-            if (c != null) {
-                chargerDetail(c.getId());
-            }
-        });
-        ScrollPane defile = new ScrollPane(detail);
-        defile.setFitToWidth(true);
-        VBox.setVgrow(defile, Priority.ALWAYS);
-        VBox page = Ui.page("Mes commandes", table, erreur, defile);
+        ScrollPane gauche = defilant(liste);
+        gauche.setMinWidth(320);
+        gauche.setMaxWidth(320);
+        ScrollPane droite = defilant(detail);
+        HBox.setHgrow(droite, Priority.ALWAYS);
+        HBox colonnes = new HBox(24, gauche, droite);
+        VBox.setVgrow(colonnes, Priority.ALWAYS);
+        VBox page = Ui.page("Mes commandes", erreur, colonnes);
         VBox.setVgrow(page, Priority.ALWAYS);
         getChildren().add(page);
-        Ui.tache(() -> Services.COMMANDES.mesCommandes(Session.getUtilisateur()),
-                liste -> table.setItems(FXCollections.observableArrayList(liste)));
+        Ui.tache(() -> Services.COMMANDES.mesCommandes(Session.getUtilisateur()), this::afficherListe, erreur);
+    }
+
+    private static ScrollPane defilant(VBox contenu) {
+        ScrollPane s = new ScrollPane(contenu);
+        s.setFitToWidth(true);
+        s.getStyleClass().add("page-defilante");
+        return s;
+    }
+
+    /** À gauche : une carte par commande. La première est ouverte. */
+    private void afficherListe(List<Commande> commandes) {
+        if (commandes.isEmpty()) {
+            liste.getChildren().addAll(new Label("Vous n'avez pas encore de commande."),
+                    Ui.boutonPrincipal("Voir les produits", () -> fenetre.ouvrirEntree(0)));
+            return;
+        }
+        for (Commande c : commandes) {
+            Label date = new Label(Format.dateHeure(c.getDateCreation()));
+            date.getStyleClass().add("discret");
+            Label montant = new Label(Format.fcfa(c.getMontantTotal()));
+            montant.getStyleClass().add("carte-prix");
+            Label numero = new Label(c.getNumero());
+            numero.getStyleClass().add("carte-nom");
+            VBox carte = new VBox(4, numero, date, Ui.ligne(montant, Ui.espace(), Ui.etiquette(c.getStatut())));
+            carte.getStyleClass().addAll("bloc", "cliquable");
+            carte.setOnMouseClicked(e -> ouvrir(carte, c));
+            liste.getChildren().add(carte);
+        }
+        ouvrir(liste.getChildren().get(0), commandes.get(0));
+    }
+
+    private void ouvrir(Node carte, Commande c) {
+        liste.getChildren().forEach(x -> x.getStyleClass().remove("ouverte"));
+        carte.getStyleClass().add("ouverte");
+        chargerDetail(c.getId());
     }
 
     private void recharger() {
@@ -75,8 +102,8 @@ public class VueClientCommandes extends VBox {
 
     private void afficherDetail(Commande c, Map<Long, String> noms, Map<Long, String> boutiques) {
         detail.getChildren().clear();
-        detail.getChildren().add(Ui.sousTitre("Commande " + c.getNumero() + " — " + c.getStatut()
-                + " — " + Format.fcfa(c.getMontantTotal())));
+        detail.getChildren().add(Ui.ligne(Ui.sousTitre("Commande " + c.getNumero()),
+                Ui.etiquette(c.getStatut())));
 
         var actions = Ui.ligne(Ui.bouton("Imprimer la facture", () -> Ui.tache(
                 () -> Services.DOCUMENTS.facture(Session.getUtilisateur(), c.getId()), ApercuImpression::ouvrir)));
@@ -103,24 +130,24 @@ public class VueClientCommandes extends VBox {
         detail.getChildren().add(actions);
 
         for (SousCommande sc : c.getSousCommandes()) {
-            VBox bloc = new VBox(6);
-            bloc.getStyleClass().add("panneau");
-            Label t = new Label("Colis n° " + sc.getId() + " — " + boutiques.getOrDefault(sc.getBoutiqueId(), "?")
-                    + " — " + sc.getStatut() + " — " + Format.fcfa(sc.getMontantTotal()));
-            t.setStyle("-fx-font-weight: bold;");
-            TableView<LigneCommande> lignes = Ui.tableau();
-            lignes.setPrefHeight(40 + 28 * sc.getLignesCommande().size());
-            lignes.getColumns().add(Ui.colonne("Article", l -> noms.getOrDefault(l.getOffreId(), "?")));
-            lignes.getColumns().add(Ui.colonneMontant("Prix unitaire", LigneCommande::getPrixUnitaire));
-            lignes.getColumns().add(Ui.colonne("Qté", LigneCommande::getQuantite));
-            lignes.getColumns().add(Ui.colonneMontant("Sous-total", LigneCommande::getSousTotal));
-            lignes.setItems(FXCollections.observableArrayList(sc.getLignesCommande()));
+            VBox bloc = new VBox(10);
+            bloc.getStyleClass().add("bloc");
+            Label boutique = new Label("Colis de " + boutiques.getOrDefault(sc.getBoutiqueId(), "?"));
+            boutique.getStyleClass().add("carte-nom");
+            Label montant = new Label(Format.fcfa(sc.getMontantTotal()));
+            montant.getStyleClass().add("carte-prix");
+            bloc.getChildren().add(Ui.ligne(boutique, Ui.etiquette(sc.getStatut()), Ui.espace(), montant));
+            for (LigneCommande l : sc.getLignesCommande()) {
+                bloc.getChildren().add(Ui.ligne(
+                        new Label(l.getQuantite() + " × " + noms.getOrDefault(l.getOffreId(), "?")),
+                        Ui.espace(), new Label(Format.fcfa(l.getSousTotal()))));
+            }
 
             var boutons = Ui.ligne(Ui.bouton("Suivre le colis", () -> suivi(sc.getId())));
             if (sc.getStatut() == StatutSousCommande.LIVREE) {
-                boutons.getChildren().add(Ui.bouton("★ Donner un avis", () -> avis(sc, noms)));
+                boutons.getChildren().add(Ui.bouton("Donner un avis", () -> avis(sc, noms)));
             }
-            bloc.getChildren().addAll(t, lignes, boutons);
+            bloc.getChildren().add(boutons);
             detail.getChildren().add(bloc);
         }
     }
@@ -133,7 +160,7 @@ public class VueClientCommandes extends VBox {
             }
             StringBuilder sb = new StringBuilder();
             for (EvenementSuivi e : evenements) {
-                sb.append(Format.dateHeure(e.getDate())).append("  —  ").append(e.getType())
+                sb.append(Format.dateHeure(e.getDate())).append("  —  ").append(Ui.libelle(e.getType()))
                   .append("  —  ").append(e.getLieu()).append("\n      ").append(e.getDescription()).append("\n");
             }
             Ui.info(sb.toString());

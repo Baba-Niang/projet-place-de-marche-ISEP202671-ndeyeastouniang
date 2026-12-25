@@ -22,12 +22,13 @@ public class App extends Application {
     @Override
     public void start(Stage stage) {
         Fenetre fenetre = new Fenetre();
-        Scene scene = new Scene(fenetre.getRacine(), 1200, 760);
+        Scene scene = new Scene(fenetre.getRacine(), 1100, 620);
         scene.getStylesheets().add(getClass().getResource("/style.css").toExternalForm());
         stage.setTitle("Place de marché multi-vendeurs");
         stage.setScene(scene);
         stage.setMinWidth(1000);
-        stage.setMinHeight(650);
+        stage.setMinHeight(600);
+        stage.setMaximized(true);          // la fenêtre prend tout l'écran, la barre du haut (✕) reste visible
         stage.show();
 
         minuterie.scheduleAtFixedRate(() -> {

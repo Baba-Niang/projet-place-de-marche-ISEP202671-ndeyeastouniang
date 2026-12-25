@@ -1,61 +1,104 @@
 /* =====================================================================
    Charte graphique de l'application.
-   Pour changer de couleurs : modifier SEULEMENT les 10 lignes de .root
+   Pour changer de couleurs : modifier SEULEMENT les lignes de .root
    ci-dessous. Tout le reste de l'interface les utilise.
    ===================================================================== */
 .root {
-    -couleur-bandeau:        #FFFFFF;   /* barre du haut */
-    -couleur-texte-bandeau:  #0B5551;   /* nom de l'application dans la barre du haut */
-    -couleur-menu:           #EEF3F3;   /* menu de gauche */
-    -couleur-texte-menu:     #23403F;   /* entrées du menu */
-    -couleur-survol-menu:    #DCE8E7;   /* entrée du menu sous la souris */
-    -couleur-principale:     #0E9384;   /* boutons principaux, entrée active, titres */
-    -couleur-principale-fonce: #0B7569; /* bouton principal survolé */
-    -couleur-accent:         #0E9384;   /* détails à faire ressortir */
-    -couleur-fond:           #FFFFFF;   /* fond des pages */
-    -couleur-titre:          #0B5551;   /* titres des pages */
+    -couleur-principale:       #6F4E37;   /* barre du haut, boutons : marron */
+    -couleur-principale-fonce: #523726;   /* bouton survolé, entrée de menu active */
+    -couleur-secondaire:       #0B6B63;   /* « En stock », « Le moins cher » */
+    -couleur-fond:             #F4F4F6;   /* fond des pages */
+    -couleur-titre:            #1C1D22;   /* titres et prix */
+    -couleur-discret:          #5F626B;   /* textes secondaires */
+    -couleur-trait:            #DFE0E5;   /* bordures */
 
     -fx-font-family: "Segoe UI", "Arial", sans-serif;
-    -fx-font-size: 13px;
+    -fx-font-size: 14px;
     -fx-background-color: -couleur-fond;
+    -fx-accent: -couleur-principale;
+    -fx-focus-color: -couleur-principale;
+    -fx-faint-focus-color: transparent;
 }
-.bandeau { -fx-background-color: -couleur-bandeau; }
-.logo { -fx-text-fill: -couleur-texte-bandeau; -fx-font-size: 18px; -fx-font-weight: bold; }
-.utilisateur { -fx-text-fill: -couleur-texte-bandeau; -fx-opacity: 0.85; }
-.bouton-bandeau { -fx-background-color: -couleur-accent; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 4; }
+/* ---------- barre du haut ---------- */
+.bandeau { -fx-background-color: -couleur-principale; -fx-padding: 10 20 10 28; }
+.logo { -fx-text-fill: white; -fx-font-size: 21px; -fx-font-weight: bold; -fx-padding: 0 12 0 0; }
+.utilisateur { -fx-text-fill: white; }
+.button.bouton-bandeau { -fx-background-color: white; -fx-text-fill: -couleur-principale-fonce; -fx-font-weight: bold; }
+.button.bouton-bandeau:hover { -fx-background-color: #F1EAE4; }
+.button.entree-menu { -fx-background-color: transparent; -fx-text-fill: white; -fx-font-size: 15px; -fx-padding: 8 13 8 13; }
+.button.entree-menu:hover { -fx-background-color: derive(-couleur-principale, -12%); }
+.button.entree-menu.actif { -fx-background-color: -couleur-principale-fonce; -fx-font-weight: bold; }
 
-.menu { -fx-background-color: -couleur-menu; }
-.entree-menu {
-    -fx-background-color: transparent; -fx-text-fill: -couleur-texte-menu;
-    -fx-font-size: 14px; -fx-padding: 9 12 9 12; -fx-background-radius: 6; -fx-cursor: hand;
-}
-.entree-menu:hover { -fx-background-color: -couleur-survol-menu; }
-.entree-menu.actif { -fx-background-color: -couleur-principale; -fx-text-fill: white; -fx-font-weight: bold; }
-
-.titre { -fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: -couleur-titre; }
-.sous-titre { -fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: -couleur-principale; -fx-padding: 6 0 0 0; }
-.erreur { -fx-text-fill: #C0392B; -fx-font-size: 12px; }
-.succes { -fx-text-fill: #1E8449; -fx-font-weight: bold; }
+/* ---------- textes ---------- */
+.titre { -fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: -couleur-titre; }
+.sous-titre { -fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: -couleur-titre; -fx-padding: 6 0 0 0; }
+.discret { -fx-text-fill: -couleur-discret; -fx-font-size: 13px; }
+.texte { -fx-font-size: 15px; }
+.erreur { -fx-text-fill: #B42318; -fx-font-size: 13px; }
+.succes { -fx-text-fill: -couleur-secondaire; -fx-font-weight: bold; }
 .facette-titre { -fx-font-weight: bold; -fx-text-fill: -couleur-titre; -fx-padding: 8 0 2 0; }
-.panneau { -fx-background-color: white; -fx-background-radius: 8; -fx-border-color: derive(-couleur-fond, -8%); -fx-border-radius: 8; -fx-padding: 14; }
+.panneau { -fx-background-color: white; -fx-background-radius: 8; -fx-border-color: -couleur-trait; -fx-border-radius: 8; -fx-padding: 14; }
 
-.button { -fx-background-radius: 4; -fx-cursor: hand; }
-.button.principal { -fx-background-color: -couleur-principale; -fx-text-fill: white; -fx-font-weight: bold; }
-.button.principal:hover { -fx-background-color: -couleur-principale-fonce; }
-.button.danger { -fx-background-color: #C0392B; -fx-text-fill: white; }
+/* ---------- boutons ---------- */
+.button, .toggle-button { -fx-background-color: -couleur-trait, white; -fx-background-insets: 0, 1; -fx-background-radius: 6, 5;
+    -fx-text-fill: -couleur-titre; -fx-padding: 8 14 8 14; -fx-cursor: hand; }
+.button:hover, .toggle-button:hover { -fx-background-color: -couleur-discret, white; }
+.button:focused, .toggle-button:focused { -fx-background-color: -couleur-principale, white; }
+.toggle-button:selected { -fx-background-color: -couleur-titre, -couleur-titre; -fx-text-fill: white; }
+.button.principal { -fx-background-color: -couleur-principale; -fx-background-insets: 0; -fx-background-radius: 6; -fx-text-fill: white; -fx-font-weight: bold; }
+.button.principal:hover, .button.principal:focused { -fx-background-color: -couleur-principale-fonce; }
+.button.danger { -fx-background-color: #B42318; -fx-background-insets: 0; -fx-text-fill: white; }
+.button.rond { -fx-font-size: 16px; -fx-font-weight: bold; -fx-padding: 3 11 3 11; }
+.hyperlink { -fx-text-fill: -couleur-principale; }
 
-.tuile { -fx-background-radius: 8; }
+.combo-box, .text-field, .password-field { -fx-background-color: -couleur-trait, white; -fx-background-insets: 0, 1; -fx-background-radius: 6, 5; }
+.combo-box:focused, .text-field:focused, .password-field:focused { -fx-background-color: -couleur-principale, white; }
+.combo-box { -fx-padding: 2 4 2 4; }
+
+/* ---------- la boutique ---------- */
+.barre-recherche { -fx-padding: 18 28 12 28; }
+.grande-recherche { -fx-font-size: 16px; -fx-padding: 9 14 9 14; }
+.button.categorie { -fx-background-radius: 18, 17; -fx-padding: 6 15 6 15; }
+.button.categorie.choisie { -fx-background-color: -couleur-titre, -couleur-titre; -fx-text-fill: white; -fx-font-weight: bold; }
+.page-defilante, .page-defilante > .viewport { -fx-background-color: transparent; }
+.page-defilante { -fx-padding: 0; -fx-background-insets: 0; }
+.carte { -fx-background-color: white; -fx-background-radius: 10; -fx-border-color: -couleur-trait; -fx-border-radius: 10; -fx-padding: 9; -fx-cursor: hand; }
+.carte:hover { -fx-border-color: -couleur-principale; }
+.carte-nom { -fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: -couleur-titre; }
+.carte-prix { -fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: -couleur-titre; }
+.photo { -fx-background-color: #E9EAEE; }
+.bloc { -fx-background-color: white; -fx-background-radius: 10; -fx-border-color: -couleur-trait; -fx-border-radius: 10; -fx-padding: 14; }
+.stock-ok { -fx-text-fill: -couleur-secondaire; -fx-font-size: 13px; }
+.stock-bas { -fx-text-fill: #B42318; -fx-font-size: 13px; -fx-font-weight: bold; }
+.stock-vide { -fx-text-fill: -couleur-discret; -fx-font-size: 13px; }
+.cliquable { -fx-cursor: hand; }
+.cliquable:hover, .ouverte { -fx-border-color: -couleur-principale; }
+.etiquette { -fx-background-color: #ECEDF1; -fx-background-radius: 6; -fx-padding: 4 10 4 10; -fx-font-size: 13px; }
+.bonne-affaire { -fx-background-color: -couleur-secondaire; -fx-text-fill: white; -fx-font-weight: bold; }
+.quantite { -fx-font-size: 16px; -fx-font-weight: bold; -fx-min-width: 26; -fx-alignment: center; }
+.total { -fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: -couleur-titre; }
+.message { -fx-background-color: -couleur-titre; -fx-background-radius: 10; -fx-padding: 12 14 12 20; }
+.message .label { -fx-text-fill: white; -fx-font-size: 15px; }
+
+/* ---------- tableaux de bord ---------- */
+.tuile { -fx-background-radius: 10; }
 .tuile-valeur { -fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: white; }
-.tuile-libelle { -fx-text-fill: white; -fx-font-size: 13px; }
+.tuile-libelle { -fx-text-fill: white; -fx-font-size: 14px; }
 .bleu { -fx-background-color: -couleur-principale; }
-.vert { -fx-background-color: #1E8449; }
-.orange { -fx-background-color: derive(-couleur-accent, -25%); }
+.vert { -fx-background-color: -couleur-secondaire; }
+.orange { -fx-background-color: -couleur-principale-fonce; }
 .violet { -fx-background-color: -couleur-titre; }
 
-.table-view .column-header { -fx-font-weight: bold; }
-.table-view:focused .table-row-cell:selected { -fx-background-color: -couleur-principale; }
+.table-view { -fx-background-color: -couleur-trait, white; -fx-background-insets: 0, 1; -fx-fixed-cell-size: 32; -fx-min-height: 135; }
+.table-view .column-header, .table-view .filler, .table-view .column-header-background { -fx-background-color: white; }
+.table-view .column-header { -fx-font-weight: bold; -fx-size: 34; -fx-border-color: transparent transparent -couleur-trait transparent; }
+.table-view.avec-photos { -fx-fixed-cell-size: 56; }
+.table-cell { -fx-alignment: center-left; -fx-border-color: transparent; -fx-padding: 0 10 0 10; }
+.table-row-cell { -fx-background-color: -couleur-trait, white; -fx-background-insets: 0, 0 0 1 0; }
+.table-row-cell:empty { -fx-background-color: white; }
+.table-row-cell:selected { -fx-background-color: #EDE3DB; }
+.table-row-cell:selected .table-cell { -fx-text-fill: -couleur-titre; }
 .table-row-cell.alerte { -fx-background-color: #FADBD8; }
-.table-row-cell.alerte:selected { -fx-background-color: #C0392B; }
 
 /* ---------- Écran de connexion : couverture à gauche, formulaire à droite ---------- */
 .ecran-connexion {
@@ -63,10 +106,10 @@
     -fx-background-size: cover;
     -fx-background-position: center;
 }
-/* vert transparent : on devine la photo derrière, le texte reste lisible */
-.couverture { -fx-background-color: linear-gradient(to bottom right, rgba(11,85,81,0.92), rgba(11,100,92,0.68)); }
+/* couleur transparente : on devine la photo derrière, le texte reste lisible */
+.couverture { -fx-background-color: linear-gradient(to bottom right, rgba(58,38,26,0.95), rgba(111,78,55,0.80)); }
 .carte-connexion { -fx-background-color: rgba(255,255,255,0.96); -fx-background-radius: 12; -fx-padding: 30; }
-.couverture-nom { -fx-text-fill: white; -fx-font-size: 50px; -fx-font-weight: bold; }
+.couverture-nom { -fx-text-fill: white; -fx-font-size: 46px; -fx-font-weight: bold; }
 .couverture-phrase { -fx-text-fill: white; -fx-font-size: 22px; }
 .couverture-image { -fx-background-color: white; -fx-background-radius: 8; -fx-padding: 10; }
 .couverture-point { -fx-fill: white; }

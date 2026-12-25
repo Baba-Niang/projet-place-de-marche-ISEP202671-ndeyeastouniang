@@ -3,16 +3,14 @@ package sn.isep.marche.ui;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Supplier;
-import javafx.geometry.Insets;
+import javafx.application.Platform;
 import javafx.geometry.Pos;
 import javafx.scene.Node;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
-import javafx.scene.layout.Priority;
-import javafx.scene.layout.Region;
-import javafx.scene.layout.VBox;
+import sn.isep.marche.modele.LignePanier;
 import sn.isep.marche.modele.Utilisateur;
 import sn.isep.marche.ui.vues.VueAdminBoutiques;
 import sn.isep.marche.ui.vues.VueAdminCategories;
@@ -29,13 +27,14 @@ import sn.isep.marche.ui.vues.VueVendeurTableauBord;
 import sn.isep.marche.util.Session;
 
 /**
- * La fenêtre principale : bandeau en haut, menu à gauche (toujours au même endroit),
- * la vue choisie au centre. Le menu dépend du rôle (EF-29).
+ * La fenêtre principale : une seule barre en haut (nom, menu, compte, quitter),
+ * la vue choisie en dessous. Le menu dépend du rôle (EF-29).
  */
 public class Fenetre {
 
     private final BorderPane racine = new BorderPane();
     private final List<Button> boutonsMenu = new ArrayList<>();
+    private final HBox menu = new HBox(4);
 
     public Fenetre() {
         afficherConnexion();
@@ -49,53 +48,55 @@ public class Fenetre {
     public void afficherConnexion() {
         Session.fermer();
         racine.setTop(null);
-        racine.setLeft(null);
         racine.setCenter(new VueConnexion(this));
     }
 
-    /** Après connexion (ou visite sans compte) : bandeau + menu selon le rôle. */
+    /** Ferme l'application, après confirmation. */
+    public static void quitter() {
+        if (Ui.confirmer("Voulez-vous fermer l'application ?")) {
+            Platform.exit();
+        }
+    }
+
+    /** Après connexion (ou visite sans compte) : barre du haut selon le rôle. */
     public void ouvrirEspace() {
         Utilisateur u = Session.getUtilisateur();
-        racine.setTop(bandeau(u));
-        VBox menu = new VBox(4);
-        menu.getStyleClass().add("menu");
-        menu.setPadding(new Insets(16, 10, 16, 10));
-        menu.setPrefWidth(210);
+        menu.getChildren().clear();
+        menu.setAlignment(Pos.CENTER_LEFT);
         boutonsMenu.clear();
 
         String role = (u == null) ? "VISITEUR" : u.getRole();
         switch (role) {
             case "CLIENT" -> {
-                entree(menu, "Catalogue", () -> new VueCatalogue(this));
-                entree(menu, "Mon panier", () -> new VueClientPanier(this));
-                entree(menu, "Mes commandes", () -> new VueClientCommandes(this));
-                entree(menu, "Mon compte", () -> new VueClientCompte(this));
+                entree("Produits", () -> new VueCatalogue(this));
+                entree("Mon panier", () -> new VueClientPanier(this));
+                entree("Mes commandes", () -> new VueClientCommandes(this));
+                entree("Mon compte", () -> new VueClientCompte(this));
+                actualiserPanier();
             }
             case "VENDEUR" -> {
-                entree(menu, "Tableau de bord", () -> new VueVendeurTableauBord(this));
-                entree(menu, "Mes offres", () -> new VueVendeurOffres(this));
-                entree(menu, "Commandes à traiter", () -> new VueVendeurSousCommandes(this));
-                entree(menu, "Relevé", () -> new VueVendeurReleve(this));
-                entree(menu, "Catalogue", () -> new VueCatalogue(this));
+                entree("Tableau de bord", () -> new VueVendeurTableauBord(this));
+                entree("Mes offres", () -> new VueVendeurOffres(this));
+                entree("Commandes à traiter", () -> new VueVendeurSousCommandes(this));
+                entree("Relevé", () -> new VueVendeurReleve(this));
+                entree("Produits", () -> new VueCatalogue(this));
             }
             case "ADMIN" -> {
-                entree(menu, "Tableau de bord", () -> new VueAdminTableauBord(this));
-                entree(menu, "Boutiques", () -> new VueAdminBoutiques(this));
-                entree(menu, "Catégories", () -> new VueAdminCategories(this));
-                entree(menu, "Catalogue", () -> new VueCatalogue(this));
+                entree("Tableau de bord", () -> new VueAdminTableauBord(this));
+                entree("Boutiques", () -> new VueAdminBoutiques(this));
+                entree("Catégories", () -> new VueAdminCategories(this));
+                entree("Produits", () -> new VueCatalogue(this));
             }
-            default -> entree(menu, "Catalogue", () -> new VueCatalogue(this));
+            default -> entree("Produits", () -> new VueCatalogue(this));
         }
-        racine.setLeft(menu);
+        racine.setTop(bandeau(u));
         boutonsMenu.get(0).fire();                 // première entrée ouverte par défaut
     }
 
     /** Ajoute une entrée de menu ; la vue est créée à chaque clic (données fraîches). */
-    private void entree(VBox menu, String texte, Supplier<Node> vue) {
-        Button b = new Button(texte);
+    private void entree(String texte, Supplier<Node> vue) {
+        Button b = Ui.bouton(texte, () -> { });
         b.getStyleClass().add("entree-menu");
-        b.setMaxWidth(Double.MAX_VALUE);
-        b.setAlignment(Pos.CENTER_LEFT);
         b.setOnAction(e -> {
             boutonsMenu.forEach(x -> x.getStyleClass().remove("actif"));
             b.getStyleClass().add("actif");
@@ -112,28 +113,26 @@ public class Fenetre {
         }
     }
 
-    private HBox bandeau(Utilisateur u) {
-        Label logo = new Label("Place de marché ISEP");
-        logo.getStyleClass().add("logo");
-        Region espace = new Region();
-        HBox.setHgrow(espace, Priority.ALWAYS);
-        Label qui = new Label(u == null ? "Visiteur" : u.getNomComplet() + "  ·  " + libelleRole(u.getRole()));
-        qui.getStyleClass().add("utilisateur");
-        Button sortir = new Button(u == null ? "Se connecter" : "Déconnexion");
-        sortir.getStyleClass().add("bouton-bandeau");
-        sortir.setOnAction(e -> afficherConnexion());
-        HBox h = new HBox(16, logo, espace, qui, sortir);
-        h.setAlignment(Pos.CENTER_LEFT);
-        h.setPadding(new Insets(10, 20, 10, 20));
-        h.getStyleClass().add("bandeau");
-        return h;
+    /** Écrit le nombre d'articles dans le menu : « Mon panier (3) ». */
+    public void actualiserPanier() {
+        Ui.tache(() -> Services.PANIER.contenu(Session.getUtilisateur()).stream()
+                .mapToInt(LignePanier::getQuantite).sum(),
+                n -> boutonsMenu.get(1).setText(n == 0 ? "Mon panier" : "Mon panier (" + n + ")"));
     }
 
-    private static String libelleRole(String role) {
-        return switch (role) {
-            case "ADMIN" -> "Administrateur";
-            case "VENDEUR" -> "Vendeur";
-            default -> "Client";
-        };
+    private HBox bandeau(Utilisateur u) {
+        Label logo = new Label("Place de marché");
+        logo.getStyleClass().add("logo");
+        logo.setMinWidth(Label.USE_PREF_SIZE);
+        Label qui = new Label(u == null ? "Visiteur" : u.getNomComplet());
+        qui.getStyleClass().add("utilisateur");
+        Button sortir = Ui.bouton(u == null ? "Se connecter" : "Déconnexion", this::afficherConnexion);
+        sortir.getStyleClass().add("bouton-bandeau");
+        Button quitter = Ui.bouton("✕  Quitter", Fenetre::quitter);
+        quitter.getStyleClass().add("bouton-bandeau");
+        HBox h = new HBox(12, logo, menu, Ui.espace(), qui, sortir, quitter);
+        h.setAlignment(Pos.CENTER_LEFT);
+        h.getStyleClass().add("bandeau");
+        return h;
     }
 }

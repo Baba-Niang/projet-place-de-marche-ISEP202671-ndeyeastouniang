@@ -41,10 +41,10 @@ public class Couverture extends VBox {
 
         // La 1re diapo est répétée à la fin : le retour au début ne se voit pas.
         Pane piste = new Pane(
-                diapo("Plusieurs vendeurs, un seul panier", "accueil-catalogue.png"),
-                diapo("Filtrez, comparez, choisissez", "accueil-filtres.png"),
-                diapo("Suivez les ventes de votre boutique", "accueil-vendeur.png"),
-                diapo("Plusieurs vendeurs, un seul panier", "accueil-catalogue.png"));
+                diapo("Trouvez votre produit en un clic", "accueil-produits.png"),
+                diapo("Comparez les prix des vendeurs", "accueil-prix.png"),
+                diapo("Plusieurs vendeurs, un seul panier", "accueil-panier.png"),
+                diapo("Trouvez votre produit en un clic", "accueil-produits.png"));
         piste.setMinSize(0, 0);
         for (int i = 0; i < piste.getChildren().size(); i++) {
             Region d = (Region) piste.getChildren().get(i);
